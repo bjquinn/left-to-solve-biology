@@ -6,6 +6,8 @@ Start with DNA-in-one-page.pdf for an illustrated introduction. The third draft 
 In an extracted copy, use Python 3.12 with assertions enabled. No installation or network access is required to run the checks.
 
     python -I counterexample-16-1/run.py
+    python -I binary-optimum/verify.py
+    python -I binary-optimum/obstruction.py
     python -I check_choices.py
     python -I run_bias.py
     python -I check_run_bias.py
@@ -15,7 +17,7 @@ In an extracted copy, use Python 3.12 with assertions enabled. No installation o
     python -I evidence-13-14/run.py
     python -I evidence-14-15/run.py
 
-The counterexample checker replays the exact 0-1 proof and outputs a rigorous lower bound on the minimum, strictly greater than the proposed value. The upper endpoint 1 is trivial. The five evidence folders each explain their own finite reduction. The Python replay checks do not replace scrutiny of the mathematical arguments.
+The counterexample checker replays the exact 0-1 proof and outputs a rigorous lower bound on the minimum, strictly greater than the proposed value. The upper endpoint 1 in the original candidate is trivial. The separate binary-optimum supplement gives the improved DNA upper bound 2021161878 / 17179869184, exact in its stated family. For a second implementation run node binary-optimum/crosscheck.mjs. Its optional search.py requires python-sat. The five evidence folders each explain their own finite reduction. The Python replay checks do not replace scrutiny of the mathematical arguments.
 
 The choice checker verifies 321091678, 2933666758 and 734406335048 independent binary decisions on actual DNA windows, respectively. An optional run of 'python -I switches.py' regenerates the three options files in place from the included seed files. SHA256SUMS covers the full package except the checksum list itself. All masks use zero for letters equal to the window minimum, one for larger letters, most significant bit first. Each options byte has the smaller offset in the high nibble and the larger offset in the low nibble. If they coincide the choice is forced. A seed byte is one offset. The all-one mask has no corresponding DNA window.
 

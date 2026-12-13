@@ -4,6 +4,8 @@
 
 [One-page illustrated introduction](DNA-in-one-page.pdf) · [Research paper](Forward-Sampling.pdf) · [Complete replay package](downloads/Forward-Sampling-Research.zip) · [LaTeX source](main.tex)
 
+**Exact binary optimum at (16,1).** [Proof, lookup table and code](binary-optimum/). A 64 KiB rule changes 15,423 times on all 131,072 binary inputs. For DNA it changes 2,021,161,878 times, the minimum among rules seeing only the smallest letter and its positions. A rule seeing all four letters could save at most 788 more changes in 17,179,869,184 inputs.
+
 **Reference benchmark.** [Results on two complete assemblies](reference-evaluation/) · [Offline explorer](reference-evaluation/Explore.html). The original (8,9) comparison gave 9.04% and 9.58% fewer flagged windows on roundworm and fruit fly. Newly selected flagged positions fell by 0.24% and 0.37%. Mean list length for a query drawn from the sampled positions decreased by less than one in both assemblies. No speed or accuracy claim is made.
 
 **Research supplement.** [Choosing better fragments while preserving optimal density](score-optimal/) gives a rule for any fixed fragment score. For (8,9) the new rule reduces windows selecting five identical letters in a row by 9.87% and newly selected positions containing such a run by 0.46%. For (14,15) the corresponding improvements are 15.25% and 0.032%. Both measures assume uniform DNA. [Proof and counts](score-optimal/Proof.md) · [Try the Python selector](score-optimal/picker.py) · [Download the supplement](downloads/Score-Optimal.zip).
@@ -14,7 +16,7 @@ A DNA sampler chooses a short fragment from each sliding window. How rarely can 
 
 ### A strict gap at (16,1)
 
-Choosing one letter out of sixteen meets the arithmetic condition. The [binary infeasibility proof](counterexample-16-1/) shows that any forward sampler on DNA has at least **2,021,161,090** charged contexts among all 17,179,869,184 possible length-17 strings. The proposed minimum is 2,021,161,084. The original lower bound still holds. This does not give the exact optimum.
+Choosing one letter out of sixteen meets the arithmetic condition. The [binary infeasibility proof](counterexample-16-1/) shows that any forward sampler on DNA has at least **2,021,161,090** charged contexts among all 17,179,869,184 possible length-17 strings. The proposed minimum is 2,021,161,084. The original lower bound still holds. The [new construction](binary-optimum/) leaves the unrestricted DNA optimum in the interval from 2,021,161,090 to 2,021,161,878 changes.
 
 ### Many ways to reach the optimum
 

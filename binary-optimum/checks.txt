@@ -1,0 +1,22 @@
+Local checks on 13 December 2026. External review pending.
+
+python -I verify.py
+SHA-256 7e25ac28b94ace2800abae84c4077cd80a557cd99882ce0b78846fa6e05d1af4
+binary classes by changes {1: 2, 2: 7709, 3: 1} exceptions [('00100100100100101', 3)]
+q 2 base 15422 achieved 15423 out of 131072
+q 3 base 15192963 achieved 15193028 out of 129140163
+q 4 base 2021161084 achieved 2021161878 out of 17179869184
+q 5 base 89757582725 achieved 89757587615 out of 762939453125
+
+python -I obstruction.py
+base clauses used 242889 contradiction at deduction 5537
+No forward binary table has all three properties
+  zero exceptional classes with at least six ones
+  at most two exceptional classes with five ones
+  at most eight exceptional classes with four or five ones
+
+node crosscheck.mjs
+SHA-256 7e25ac28b94ace2800abae84c4077cd80a557cd99882ce0b78846fa6e05d1af4
+{ q: 2, mass: 131072, charged: 15423 }
+{ q: 3, mass: 129140163, charged: 15193028 }
+{ q: 4, mass: 17179869184, charged: 2021161878 }

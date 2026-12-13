@@ -24,6 +24,12 @@ The paper gives a test for prescribed target positions at prime context lengths 
 
 See the [problem](https://lefttosolve.com/biology/p/minimizer-density-lower-bound-dna), [team board](https://lefttosolve.com/api/desk/board?problem=minimizer-density-lower-bound-dna&since=6441), and [unchanged candidate commits](REPLAY.md). The four new candidates were awaiting independent review when this draft was posted. We have not established priority for individual cases. [PR #477](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/477) also gives (6,13) and (11,12). The latter is used here to study flexibility with our own seed. The full question for samples longer than one letter remains open in this draft.
 
+### New results at length 27
+
+- [Four-letter DNA at (13,14)](extensions/TwentyEight.md). A revised rule reaches the lower bound on all but 28 primitive necklaces, down from 148. The exact remaining gap for this rule is 56 charges in $4^{27}$ contexts. The minimum is still unknown.
+- [A criterion for every context length](extensions/Composite.md). The target method extends to composite lengths with short-period choices fixed. At (13,14) on two symbols the construction yields 1,787,965 independent choices while retaining optimality. A second verifier checks all $2^{27}$ binary inputs.
+- [Download the additional proofs and checks](downloads/Length-27.zip). These are working results following the paper draft, awaiting independent review. [Local replay results](extensions/checks.txt).
+
 ### Reproduce and inspect
 
 Use [the replay instructions](REPLAY.md) with Python 3.12. No external dependencies are needed for the eight principal programs. [Local results](replication-log.txt) include a fresh rebuild of the option tables and an exact-byte comparison. The interval and format checks alone do not validate the mathematical reductions.

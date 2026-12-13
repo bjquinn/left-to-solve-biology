@@ -1,0 +1,50 @@
+Checks by the author on 13 December 2026.
+
+python -I -B skew-16/obstruction.py
+base clauses used 233335 contradiction at deduction 7669
+Some circle with six or more ones costs extra, or the
+circles with five ones have at least four extra moves.
+
+python -I -B skew-16/measure.py
+excess by weight 1 to 6 [0, 0, 0, 0, 0, 1] high classes {18725: 3}
+excess by weight 1 to 6 [1, 3, 12, 7, 4, 0] high classes {4681: 5, 9289: 3}
+[1, 1, 1, 1] pair floor 6 old 794 hybrid 794 base 2021161084 denominator 17179869184
+drop in density 0.0
+[1, 5] pair floor 12500 old 15625 hybrid 15625 base 2664553569786 denominator 16926659444736
+drop in density 0.0
+[1, 6] pair floor 31104 old 46656 hybrid 42882 base 42303583508557 denominator 232630513987207
+drop in density 1.6223151190765724e-11
+[1, 7] pair floor 67228 old 117649 hybrid 88305 base 470179843363448 denominator 2251799813685248
+drop in density 1.3031353773840237e-11
+[1, 9] pair floor 236196 old 531441 hybrid 291123 base 26479866205588150 denominator 100000000000000000
+drop in density 2.40318e-12
+[1, 99] pair floor 38039601996 old 941480149401 hybrid 38723692293 base 8614204647505237205134390598801500 denominator 10000000000000000000000000000000000
+drop in density 9.02756457108e-23
+[1, 1, 1, 7] pair floor 201687 old 911234 hybrid 545516 base 11969968100576950 denominator 100000000000000000
+drop in density 3.65718e-12
+[1, 1, 1, 97] pair floor 103048083087 old 2660294535194 hybrid 110517551486 base 6433759210518868823483397167734300 denominator 10000000000000000000000000000000000
+drop in density 2.549776983708e-22
+[1, 1, 1, 1, 1, 1, 1] pair floor 21 old 67171 hybrid 63397 base 27368295763207 denominator 232630513987207
+drop in density 1.6223151190765724e-11
+[1, 1, 1, 1, 1, 1, 1, 1] pair floor 28 old 184820 hybrid 151702 base 264917625139448 denominator 2251799813685248
+drop in density 1.4707346451814374e-11
+uniform alphabet 4 priority floor 794 hybrid 794 old 794
+uniform alphabet 5 priority floor 4890 hybrid 4890 old 4890
+uniform alphabet 6 priority floor 17390 hybrid 20515 old 20515
+uniform alphabet 7 priority floor 48494 hybrid 63397 old 67171
+uniform alphabet 8 priority floor 115722 hybrid 151702 old 184820
+uniform alphabet 16 priority floor 9196490 hybrid 10614706 old 30482920
+uniform alphabet 20 priority floor 36532890 hybrid 40905744 old 152455810
+uniform alphabet 256 priority floor 185458119474890 hybrid 186995243655290 old 10153754270080640
+
+node skew-16/direct.mjs
+1,1,1,1 6 794 794
+1,9 236196 531441 291123
+1,99 38039601996 941480149401 38723692293
+1,1,1,7 201687 911234 545516
+1,1,1,97 103048083087 2660294535194 110517551486
+1,1,1,1,1,1,1 21 67171 63397
+1,1,1,1,1,1,1,1 28 184820 151702
+
+python -I -B skew-16/audit.py (python-sat 1.9.dev27)
+MiniSat contradiction at deduction 7669 of 7670

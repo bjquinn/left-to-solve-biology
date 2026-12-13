@@ -20,6 +20,10 @@ The [counterexample certificate](counterexample-16-1/) rules out equality on two
 
 **Can one save any of the 788 moves?** Our table is optimal when only the smallest letter and its locations are visible. [Weighted inputs](weighted-16/) allow unequal letter frequencies. For unrestricted rules, see [two tests on selected windows](support-16/), a [smaller comparison set](support-16/five-copies/), [how many choices must change](edit-bound/) and [a necessary condition independent of the table](projection/). None settles the unrestricted minimum.
 
+## When one letter dominates
+
+[The new proof, selector and two replay programs](skew-16/) extend the weighted analysis. When a single letter approaches probability one, we determine the leading term of the minimum excess over the weighted lower bound for **all** forward rules. In a 70%, 10%, 10%, 10% model, the new rule saves about one move per 273 billion shifts compared with the earlier table. It also improves our previous count on every uniform alphabet of seven or more symbols. The four-letter uniform gap stays open.
+
 ## What changes in an index?
 
 With eight overlapping choices of a nine-letter fragment, we can choose differently in at least 321,091,678 windows independently while retaining minimum density under uniform DNA. We tried two ways to use this freedom.

@@ -21,6 +21,20 @@ The choice checker verifies 321091678, 2933666758 and 734406335048 independent b
 
 The function pick(window,C) in run_bias.py uses the bytes of options-8-9.bin to avoid selecting a 9-mer with a run of five identical letters when the other option is clean. Each of the two counting scripts reproduces the reduction from 78992294 to 73724118 flagged windows out of 4294967296. A flagged window is not a count of unique sampled sites. This is an exact calculation on the uniform model, without a claim about measured genome-index performance.
 
+## Research supplement on scoring fragments
+
+Read score-optimal/README.md for the updated window and entry counts. The selector and its four compressed tables work without external packages. From the archive root run the following.
+
+    python -I score-optimal/picker.py
+    python -I score-optimal/test_picker.py
+
+To replay all four counts, first generate selected29.bin using the length-29 instructions below. Then run the following from a writable copy of the archive root.
+
+    node score-optimal/replay.mjs
+    python -I score-optimal/test_picker.py --compare
+
+This supplement extends the families in the paper and distinguishes windows from newly selected positions. The PDF records the earlier, more restricted calculations.
+
 ## Length 29 in the third draft
 
 The last Python command checks every binary transition and the exact DNA multiplicities. See evidence-14-15/README.md for the reduction. For the alternative choices and two uniform-source counts use a writable copy, with 512 MiB available for generated files and extra room for the programs. The first three supplementary checks use Node.js. The last comparison uses Python with NumPy.

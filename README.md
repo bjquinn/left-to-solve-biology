@@ -4,7 +4,9 @@
 
 [One-page illustrated introduction](DNA-in-one-page.pdf) · [Research paper](Forward-Sampling.pdf) · [Complete replay package](downloads/Forward-Sampling-Research.zip) · [LaTeX source](main.tex)
 
-**New in draft 3.** Section 9 gives an exact rule for (14,15). Two checks show a 5.23% relative reduction in windows selecting a sample with a long run under uniform DNA. [Read the result and replay it](length-29/).
+**New research supplement.** [Choosing better fragments while preserving optimal density](score-optimal/) gives a rule for any fixed fragment score. For (8,9) the new rule reduces windows selecting five identical letters in a row by 9.87% and newly selected positions containing such a run by 0.46%. For (14,15) the corresponding improvements are 15.25% and 0.032%. Both measures assume uniform DNA. [Proof and counts](score-optimal/Proof.md) · [Try the Python selector](score-optimal/picker.py) · [Download the supplement](downloads/Score-Optimal.zip).
+
+**In draft 3.** Section 9 gives an exact rule for (14,15). Two checks show a 5.23% relative reduction in windows selecting a sample with a long run under uniform DNA. [Read the result and replay it](length-29/).
 
 A DNA sampler chooses a short fragment from each sliding window. How rarely can it change its choice without ever moving backwards? Kille et al. proved a lower bound in [Bioinformatics](https://doi.org/10.1093/bioinformatics/btae736) and asked in Conjecture 1 whether a particular arithmetic condition guarantees equality.
 

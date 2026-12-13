@@ -37,6 +37,10 @@ With eight overlapping choices of a nine-letter fragment, we can choose differen
 
 Open the HTML files locally after downloading the replay package. These measurements establish no improvement in search speed or accuracy.
 
+## Fifteen overlapping 16-mers
+
+A [new construction and two checks](length-31/) narrow the possible density at (15,16) to an interval of width less than **3.68 × 10⁻¹³** on uniform DNA. The rule misses the lower bound on 31 binary circles. The note gives their exact contribution for every alphabet size. Exact attainment at this pair remains open in this work.
+
 ## Evidence on Left to Solve
 
 Each pair gives the number of possible starts and the length of the chosen fragment. A charge is one move to a new position.

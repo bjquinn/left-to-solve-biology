@@ -18,6 +18,13 @@ Start with the [illustrated overview](DNA-in-one-page.pdf) or [fourth draft](For
 
 To build the documents, use `tectonic main.tex` with a TeX bundle and `python -I overview.py` with ReportLab installed. The latter checks the illustrated example and writes to output/pdf/. Neither renderer is needed to verify the proofs. The fourth draft links to an earlier fixed revision containing the same computational evidence.
 
+## Fifteen choices at length 31
+
+See [the proof and two output logs](length-31/). The first command runs a standalone Python check on a shared tree. The second uses only Node.js built-ins and expands the table in memory. It needs a 1 GiB buffer. It lists 31 exceptional binary circles. This is an upper bound on the optimum.
+
+    python -I -B length-31/run.py
+    node length-31/direct.mjs
+
 ## Core checks
 
 In an extracted copy, use Python 3.12 with assertions enabled. The following standard library checks require no installation or network access. The long proof for the infinite family requires an additional run described below.

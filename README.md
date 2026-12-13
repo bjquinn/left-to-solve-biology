@@ -1,6 +1,6 @@
 # When the necklace bound fails for forward sampling
 
-**bjquinn · Working draft 4 · 13 December 2026**
+**bjquinn · Working draft 5 · 13 December 2026**
 
 [Illustrated overview](DNA-in-one-page.pdf) · [Paper](Forward-Sampling.pdf) · [Complete replay package](downloads/Forward-Sampling-Research.zip) · [Reproduce the results](REPLAY.md)
 
@@ -41,7 +41,7 @@ Open the HTML files locally after downloading the replay package. These measurem
 
 The [new rule](evidence-15-16/) attains the bound on all 69,273,666 nonconstant binary circles. On uniform DNA it moves 446,292,195,331,682,704 times across all 4³¹ contexts. See the [second check, the repair and the result for unequal frequencies](optimal-31/). This supersedes the [earlier upper bound](length-31/).
 
-For correlated letters we give [a simple rule with a provable gap](optimal-31/Repeated.md) at every width when the sample length is one more than a multiple of the width. It attains the optimum through second order as the repeat probability tends to one. This supplement postdates the PDFs.
+For correlated letters we give [a simple rule with a provable gap](optimal-31/Repeated.md) at every width when the sample length is one more than a multiple of the width. It attains the optimum through second order as the repeat probability tends to one.
 
 ## Using the order of the letters
 

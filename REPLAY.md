@@ -2,11 +2,11 @@
 
 Working draft under the handle bjquinn, 13 December 2026. The [evidence table](README.md) links to the submitted contributions and their contributor review records. The research supplements are checked locally. No peer review, Lean formalization, settlement or priority is claimed. The paper discloses use of Codex. Source article https://doi.org/10.1093/bioinformatics/btae736
 
-Start with the [illustrated overview](DNA-in-one-page.pdf) or [fourth draft](Forward-Sampling.pdf). Run commands from the directory containing this guide. Check SHA256SUMS before regenerating any outputs. On a system with GNU coreutils, use `sha256sum -c SHA256SUMS`.
+Start with the [illustrated overview](DNA-in-one-page.pdf) or [fifth draft](Forward-Sampling.pdf). Run commands from the directory containing this guide. Check SHA256SUMS before regenerating any outputs. On a system with GNU coreutils, use `sha256sum -c SHA256SUMS`.
 
 ## Find a check by section
 
-| Draft 4 | What to inspect |
+| Draft 5 | What to inspect |
 |---|---|
 | 1–3 | [Infeasibility trace](counterexample-16-1/), [exact binary rule](binary-optimum/) and [weighted bound](weighted-16/) |
 | 4 | [Infinite family](multiples-of-17/). Its long proof needs Python-SAT. |
@@ -14,9 +14,12 @@ Start with the [illustrated overview](DNA-in-one-page.pdf) or [fourth draft](For
 | 7–10 | [Choice checker](check_choices.py), [weighted rule](evidence-3-16/), [runs](run_bias.py), [independent count](check_run_bias.py), [width 10](evidence-10-11/) and [width 12](evidence-12-13/) |
 | 11–13 | [Composite lengths](extensions/Composite.md), [width 13](evidence-13-14/), [width 14](evidence-14-15/) and [alternative choices](length-29/) |
 | 14–16 | [Scores](score-optimal/), [edits](stability/), [reference scans](reference-evaluation/) and [distinct entries](stability/Census.md) |
-| 17 | Original submission links and disclosure. Fixed public candidates are listed below. |
+| 17 | [Exact binary threshold](threshold-16/) and [first exclusion](skew-16/) |
+| 18 | [Width 15](evidence-15-16/) and [independent program](optimal-31/) |
+| 19 | [Third-order bound](three-runs/Proof.md), [numerical intervals](three-runs/scan.txt) and [comparison rule](ordered-31/) |
+| 20 | Submission links, disclosures and replay instructions. |
 
-To build the documents, use `tectonic main.tex` with a TeX bundle and `python -I overview.py` with ReportLab installed. The latter checks the illustrated example and writes to output/pdf/. Neither renderer is needed to verify the proofs. The fourth draft links to an earlier fixed revision containing the same computational evidence.
+To build the documents, use `tectonic main.tex` with a TeX bundle and `python -I overview.py` with ReportLab installed. The latter checks the illustrated example and writes to output/pdf/. Neither renderer is needed to verify the proofs. The fifth draft links to an earlier fixed revision containing the same computational evidence.
 
 ## Exact solution for fifteen choices at length 31
 

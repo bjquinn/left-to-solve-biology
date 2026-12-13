@@ -11,13 +11,13 @@ pdftitle={When the necklace bound fails for forward sampling},pdfauthor={bjquinn
 \newcommand{\topic}[1]{\noindent{\small\color{teal}\sffamily\bfseries #1}\par\medskip}
 \newcommand{\code}[1]{\texttt{\small #1}}
 \newcommand{\repo}[3]{\href{https://github.com/bjquinn/left-to-solve-biology/tree/#1/evidence/minimizer-density-lower-bound-dna/bjquinn-#2}{#3}}
-\newcommand{\supp}[2]{\href{https://github.com/bjquinn/left-to-solve-biology/tree/24ee809fbb3f0e7099159a22c4078ec23e6a1c8f/#1/}{#2}}
+\newcommand{\supp}[2]{\href{https://github.com/bjquinn/left-to-solve-biology/tree/2d5df8659361301ab928219468d325edae1d5402/#1/}{#2}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt plus 1pt minus 1pt}
 \setlength{\emergencystretch}{1em}
 \raggedbottom
 \pagestyle{myheadings}
-\markboth{Forward sampling}{\small\color{ink}\sffamily FORWARD SAMPLING\hfill Draft 4\qquad}
+\markboth{Forward sampling}{\small\color{ink}\sffamily FORWARD SAMPLING\hfill Draft 5\qquad}
 \begin{document}
 \thispagestyle{plain}
 \topic{COMBINATORIAL BIOINFORMATICS \quad / \quad WORKING DRAFT}
@@ -25,10 +25,10 @@ pdftitle={When the necklace bound fails for forward sampling},pdfauthor={bjquinn
 \smallskip
 {\large A strict gap, exact constructions and stability under edits\par}
 \medskip
-{\sffamily bjquinn \quad $\cdot$ \quad 13 December 2026 \quad $\cdot$ \quad Independent review pending\par}
+{\sffamily bjquinn \quad $\cdot$ \quad 13 December 2026 \quad $\cdot$ \quad Working paper\par}
 \medskip\hrule\medskip
 \textbf{Abstract.}
-Kille et al.\ conjectured that a forward sampler can attain the necklace lower bound whenever $k\equiv 1\bmod w$. We give a computer-assisted counterexample at $(w,k)=(16,1)$ and extend it to all $(17s-1,1)$ for $s\ge1$. At width 16 the exact binary minimum is 15,423 charges on $2^{17}$ inputs. Over DNA we bound the minimum within 788 charges on $4^{17}$ inputs. For longer fragments we construct families attaining the bound, including cases with $k=14$ and $15$. We give a rule minimizing a fixed fragment score on each window with prescribed targets. Two reference sequences illustrate why the effect on distinct stored positions can be much smaller. The general case $k>1$ remains open here.
+Kille et al.\ conjectured that a forward sampler can attain the necklace lower bound whenever $k\equiv 1\bmod w$. We give a computer-assisted counterexample at $(w,k)=(16,1)$ and extend it to all $(17s-1,1)$ for $s\ge1$. At width 16 the exact binary minimum is 15,423 charges on $2^{17}$ inputs. Over DNA we bound the minimum within 788 charges on $4^{17}$ inputs. For longer fragments we construct families attaining the bound, including $(15,16)$. We also determine the binary optimum at width 16 for every independent letter bias and give bounds for correlated inputs. The general case $k>1$ remains open here.
 
 \section{The question and the obstruction}
 A sampler chooses one of $w$ adjacent length-$k$ substrings. Let $n=w+k$, $|\Sigma|=q\ge2$, and $f:\Sigma^{n-1}\to\{0,\ldots,w-1\}$ be the chosen starting offset. For a length-$n$ word with prefix $U$ and suffix $V$ of length $n-1$, the absolute advance is $J=1+f(V)-f(U)$. Forwardness requires $J\ge0$. The uniform density $d(f)$ is the number of words with $J>0$ divided by $q^n$.
@@ -446,12 +446,90 @@ Fruit fly & 427,719,072 & 716,304,174 & 716,037,352 & 0.03725\%\\
 \end{center}
 For $W$ windows and $P$ distinct stored starts, total losses are $(q-1)kP+E$ with $0\le E\le(q-1)(wP-W)$. Each internal substitution loses that entry. An external edit must hit all $h$ windows selecting it. They are consecutive and intersect in $w+k-h$ letters, leaving $w-h$ possible external sites. Sum using $\sum h=W$.
 
-The internal term accounted for over 95\% of original losses in each file. The \href{https://github.com/bjquinn/left-to-solve-biology/blob/24ee809fbb3f0e7099159a22c4078ec23e6a1c8f/stability/Census.md}{two counting methods} agree. These measurements concern exact pairs under isolated substitutions. They establish no gain in alignment sensitivity, speed or memory use.
+The internal term accounted for over 95\% of original losses in each file. The \href{https://github.com/bjquinn/left-to-solve-biology/blob/2d5df8659361301ab928219468d325edae1d5402/stability/Census.md}{two counting methods} agree. These measurements concern exact pairs under isolated substitutions. They establish no gain in alignment sensitivity, speed or memory use.
+
+\newpage
+\topic{UNEQUAL LETTER FREQUENCIES}
+\section{An exact frequency threshold at width 16}
+Suppose the letters are independent with probabilities $p_i$. For $(16,1)$ every nonconstant rotation class still requires two moves, and all its rotations have the same mass. The weighted necklace bound is
+\[
+ L=\sum_i p_i^{17}+\frac{2}{17}\left(1-\sum_i p_i^{17}\right).
+\]
+On two letters of masses $0<x\le y$ set $z=y/x$. Write $E_j$ for the number of moves above two, summed over the nonconstant circles with $j$ occurrences of the heavier letter. The excess over $L$, divided by $x^{17}$, is $\sum_{j=1}^{16} E_j z^j$.
+
+\begin{theorem}
+For two letters the minimum scaled excess is
+\[
+ \min\{z^6,\,4z^5+5z^4+3z^3\}.
+\]
+The preferred table changes at the unique positive root of $z^3=4z^2+5z+3$, between $5.096551836360$ and $5.096551836361$.
+\end{theorem}
+
+\textbf{Certificate and proof.}
+If any $E_j$ with $j\ge6$ is positive, the excess is at least $z^6$ in these units. Otherwise four finite exclusions in the \supp{threshold-16}{threshold supplement} rule out the following simultaneous upper bounds. A dash leaves the entry unrestricted.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Excluded case & 3 & 44 & 51 & 452\\
+\midrule
+$E_5$ &3&4&5&4\\
+$E_4$ &--&4&1&5\\
+$E_3$ &--&--&--&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+The certificates use threshold variables for offsets and count distinct choices on a circle. The latter count equals the number of moves since the nonnegative advances make one complete turn. The supplement supplies the encoding, deduction traces and two checks.
+
+For $1\le z\le5$ either $E_5\ge5$ or $E_5=4$ and $E_4\ge5$. Both imply the bound $z^6$. For $z\ge5$ and $E_5=4$, the last column gives the claimed second polynomial if $E_4=5$, and $6z^4\ge5z^4+3z^3$ covers $E_4\ge6$. If $E_5=5$ then $E_4\ge2$ and $z^2-3z-3>0$. Larger $E_5$ suffices alone. The two supplied tables attain the two polynomials, as checked on all $2^{17}$ inputs. Their ratio $4/z+5/z^2+3/z^3$ decreases strictly.
+
+\newpage
+\topic{FIFTEEN OVERLAPPING 16-MERS}
+\section{Attaining the bound at length 31}
+A 30-letter window has fifteen possible starts for a fragment of length 16. The \repo{9cd97bf5ecad5838eeabe361ffec2ee609e02096}{8}{certificate} gives a deterministic offset for every window. It makes exactly
+\[
+ 4+3\frac{4^{31}-4}{31}=446{,}292{,}195{,}331{,}682{,}704
+\]
+moves on the $4^{31}$ uniform DNA contexts. The proof also gives optimality for every independent common letter distribution on any finite ordered alphabet.
+
+\textbf{Two boundary checks.}
+Write a zero at each occurrence of the minimum letter and a one elsewhere. Use the resulting window mask as a table index, first letter least significant. For counting, form one mask on the whole context. Both windows agree with its restrictions unless the minimum is unique and at one end. If only the first letter is minimal, the prefix offset is zero. If only the last letter is minimal, the suffix offset is 14. The embedded table is checked at both indices. In each case forwardness and a positive move follow regardless of the other window's true offset.
+
+\textbf{Checking a billion entries.}
+An offset table on 30 bits is represented by a binary tree with identical subtrees shared. Write a context as $aUb$ with $|U|=29$. Track a node for the prefix with $a$ undecided and one node for each suffix choice $b=0,1$. Read $U$ in reverse, following each bit in all three trees. Equal node triples have identical remaining decisions. Add their multiplicities by number of ones, then test all four endpoint pairs. Storing the counts as digits in base $2^{32}$ is exact since even their sum is at most $2^{31}$. The histogram of all masks is checked against $(1+X)^{31}$. A mask with $j<31$ ones represents $\sum_{b=0}^3 b^j$ DNA contexts, with $0^0=1$. The all-ones mask has weight zero.
+
+\textbf{A second traversal.}
+The \supp{optimal-31}{independent implementation} expands the entire table. Every one of the $69{,}273{,}666$ nonconstant binary circles costs exactly three, with no backward step. Since 31 is prime, every nonconstant word gives a nonconstant mask of period 31. The boundary checks transfer the cost to each such word's circle. Constants cost one. This proves optimality separately on every circle and hence for every distribution invariant under rotation.
+
+\textbf{Repair.}
+The earlier table failed on 31 binary circles. A search reopening ties near these failures changed 17,000 entries on 14,015 circles. The final table alone suffices for verification. The earlier table remains available for comparison.
+
+\newpage
+\topic{CORRELATED INPUTS}
+\section{A bound for sequences with repeated letters}
+Start uniformly on $q$ letters. At each step repeat with probability $p$, otherwise choose uniformly among the other letters. This source need not give equal mass to rotations. For $k=w+1$ let $C_h$ sum the charges over placements of $h$ changes among the $2w$ gaps, averaging over the $q(q-1)^h$ possible lists of run labels. Then $d(p)=\sum_h C_h(1-p)^hp^{2w-h}$.
+
+\textbf{Through three changes.}
+Put $N=\binom{w-1}2$, $R=\binom{2w-1}2+N$, $K=R-(3N+w)/2$ and $\theta=(q-2)/(q-1)^2$. For any deterministic forward rule,
+\[
+ (C_0,C_1,C_2,C_3)\ \ge_{\rm lex}\
+ (1,2,3w-2,(1-\theta)K+2\theta(w-1)^2).
+\]
+Each bound assumes equality in all preceding entries. For two letters one rule attains all four entries at every width. Thus its density differs from the optimum by $O((1-p)^4)$ as $p\to1$ at fixed width.
+
+\textbf{Proof idea.}
+Slide the changes through the window at fixed spacings. The total advance between endpoints, divided by $w$ and rounded up, bounds the moves along each such path. Equality for one change fixes all one-change offsets up to reversal. On paths with two changes, unused advance on paid steps accumulates monotonically. For three changes the endpoints are on two such paths. Rotating the three spacings cancels the whole-step terms. Monotonicity limits the remaining savings, with a stronger constraint when the first and last run labels agree. The \supp{three-runs}{full proof and programs} include the construction attaining the binary bound and the correction when an earlier coefficient is larger.
+
+\textbf{Four letters.}
+At width 15 our rule reads at most the first four runs, making a binary decision on each successive triple of run labels. An exhaustive cut calculation on 36 vertices optimizes the third-order term within this family. At $p=0.995$ we obtain the following bounds on the unrestricted minimum, rounded outwards.
+\[
+ 0.870006016155 < d_* < 0.870008627132 .
+\]
+The construction is within 2.62 expected moves per million shifts of optimal in this model. It overtakes the \supp{ordered-31}{first descent rule} near $p=0.98978$. The exact four-letter optimum in this regime remains open. Section 18's table is much better on independent uniform inputs. These model comparisons make no claim about measured storage or search time.
 
 \newpage
 \topic{REPRODUCIBILITY AND SCOPE}
 \section{Replaying the evidence}\label{sec:replay}
-Use Python 3.12 with assertions enabled. The original certificate programs use the standard library. The \href{https://github.com/bjquinn/left-to-solve-biology/tree/24ee809fbb3f0e7099159a22c4078ec23e6a1c8f}{companion revision} fixes the programs and measured results used here. Its \href{https://github.com/bjquinn/left-to-solve-biology/blob/24ee809fbb3f0e7099159a22c4078ec23e6a1c8f/REPLAY.md}{replay guide} predates this integrated text. The long trace in Section~\ref{sec:infinite} requires Python-SAT. The reference experiments use Node.js, NumPy and separate reference downloads. Successful replay still requires a reader to check the mathematical reductions.
+Use Python 3.12 with assertions enabled. The original certificate programs use the standard library. The \href{https://github.com/bjquinn/left-to-solve-biology/tree/2d5df8659361301ab928219468d325edae1d5402}{companion revision} fixes the programs and measured results used here. Its \href{https://github.com/bjquinn/left-to-solve-biology/blob/2d5df8659361301ab928219468d325edae1d5402/REPLAY.md}{replay guide} lists the checks by topic. The long trace in Section~\ref{sec:infinite} requires Python-SAT. The reference experiments use Node.js, NumPy and separate reference downloads. Successful replay still requires a reader to check the mathematical reductions.
 
 \textbf{Counterexample.}
 Run \code{python -I counterexample-16-1/run.py} from the archive. The
@@ -473,10 +551,10 @@ Run \code{python -I run\_bias.py} and \code{python -I check\_run\_bias.py} for S
 are supplied with their own \code{run.py} scripts. The former checks 154 ordered spacing lists. The latter includes a 2,354-entry tie table and checks 308,684 boundary representatives. The reductions in their accompanying notes explain the coverage.
 
 \textbf{Open question.}
-Does equality hold for DNA whenever $w\ge2$ and $k=1+mw$ with $m\ge1$? The target criterion separates finding the targets from testing them. The general construction remains open.
+Does equality hold for DNA whenever $w\ge2$ and $k=1+mw$ with $m\ge1$? A general construction remains open.
 
 \textbf{Disclosure.}
-This is a working draft under a contributor handle. OpenAI Codex (GPT-6) was used extensively for mathematical reasoning, program generation, computational checks and drafting. These are author checks. Independent review and Lean formalization remain outstanding.
+This is a working draft under a contributor handle. OpenAI Codex (GPT-6) was used extensively for mathematical reasoning, program generation, computational checks and drafting. Separate contributors replayed the eight \href{https://github.com/bjquinn/left-to-solve-biology/tree/2d5df8659361301ab928219468d325edae1d5402#evidence-on-left-to-solve}{submitted certificates}. This paper and the additional results have no peer review or Lean formalization.
 
 \begingroup\raggedright
 \begin{thebibliography}{1}

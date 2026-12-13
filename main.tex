@@ -16,7 +16,7 @@ pdftitle={When the necklace bound fails for forward sampling},pdfauthor={bjquinn
 \setlength{\emergencystretch}{1em}
 \raggedbottom
 \pagestyle{myheadings}
-\markboth{Forward sampling}{\small\color{ink}\sffamily FORWARD SAMPLING\hfill Research draft\qquad}
+\markboth{Forward sampling}{\small\color{ink}\sffamily FORWARD SAMPLING\hfill Draft 2\qquad}
 \begin{document}
 \thispagestyle{plain}
 \topic{COMBINATORIAL BIOINFORMATICS \quad / \quad WORKING DRAFT}
@@ -27,7 +27,7 @@ pdftitle={When the necklace bound fails for forward sampling},pdfauthor={bjquinn
 {\sffamily bjquinn \quad $\cdot$ \quad 13 December 2026 \quad $\cdot$ \quad Independent review pending\par}
 \medskip\hrule\medskip
 \textbf{Abstract.}
-Kille et al.\ conjectured that the necklace lower bound for forward sampling is attained whenever $k\equiv 1\bmod w$. We give a computer-assisted counterexample at $w=16$, $k=1$. A proof of integer infeasibility over two symbols forces at least six excess charged contexts on DNA. In the positive direction we characterize attainment with prescribed target positions at prime context lengths. We construct families of optimal selectors for three parameter pairs. At $(8,9)$ at least $321\,091\,678$ DNA windows can each be assigned either of two offsets independently. This freedom reduces exposure to long runs of identical letters in an exact uniform-source calculation. The case $k>1$ of the general conjecture remains open here.
+Kille et al.\ conjectured that the necklace lower bound for forward sampling is attained whenever $k\equiv 1\bmod w$. We give a computer-assisted counterexample at $w=16$, $k=1$. A proof of integer infeasibility over two symbols forces at least six excess charged contexts on DNA. In the positive direction we characterize attainment with prescribed target positions, treating short periods separately. We also give an exact DNA rule at $(13,14)$. We construct families of optimal selectors for three parameter pairs. At $(8,9)$ at least $321\,091\,678$ DNA windows can each be assigned either of two offsets independently. This freedom reduces exposure to long runs of identical letters in an exact uniform-source calculation. The case $k>1$ of the general conjecture remains open here.
 
 \section{The question and the obstruction}
 A sampler chooses one of $w$ adjacent length-$k$ substrings. Let $n=w+k$, $|\Sigma|=q\ge2$, and $f:\Sigma^{n-1}\to\{0,\ldots,w-1\}$ be the chosen starting offset. For a length-$n$ word with prefix $U$ and suffix $V$ of length $n-1$, the absolute advance is $J=1+f(V)-f(U)$. Forwardness requires $J\ge0$. The uniform density $d(f)$ is the number of words with $J>0$ divided by $q^n$.
@@ -180,6 +180,49 @@ As a separate check, a length-five block mixing bit values cannot consist of equ
 
 \textbf{Interpretation.}
 The example separates the density objective from a sequence preference. A uniform-source guarantee alone says little about memory, sensitivity, sequencing errors or query performance on real data. A useful next experiment would compare the modified selector with the original on a fixed genomic benchmark, measuring distinct sampled positions, repeated seeds, query recall and time. No such measurements enter this paper.
+
+\newpage
+\topic{EXTENSION TO COMPOSITE LENGTHS}
+\section{Short periods and independent choices}
+The target test extends to arbitrary $n>w$ if very short periods are treated separately. Specify $\ceil{p/w}$ target residues modulo each least period $p$, with gaps at most $w$. Repeat these marks every $p$ positions, and again take lists of offsets marked in every completion. This definition includes constants, for which every position is marked.
+
+\begin{theorem}
+For each class with $2p<w$, fix a pattern of allowed offsets around its period, with one advance of size $p$ and all others zero. Restrict its windows to these values. The inequalities of Theorem~\ref{thm:criterion}, with nonempty lists, are necessary and sufficient for extension to an optimum with the given targets and patterns. Theorem~\ref{thm:switch} holds for the restricted lists.
+\end{theorem}
+\begin{proof}
+Over one period the advances of a forward rule sum to $p$, so positive advances traverse distinct residues before returning to the initial one. This also covers a single jump of size $p$. Thus membership in the target lists is sufficient for a forward rule to attain equality.
+
+Every window has a primitive completion. Otherwise two distinct completions differing only at a hole $h$ have proper periods $p,s$. If $p+s=n$, both equal $n/2$, and the opposite letter determines the missing letter. If $p+s<n$, the three sites $h+p,h+p+s,h+s$ agree across completions. Traveling from $h$ through them and back to $h$, alternately using the period of the first and second completion, again forces agreement. The primitive completion gives the two-entry bound on each list.
+
+The only additional issue is whether the shared completion on an edge can have three marks in a block of $w$ sites. For $p>w$ the span proof of Lemma~\ref{lem:two} applies with $p$ replacing $n$. For $p\le w$ there is one marked residue, so three copies require $2p<w$. Those edges have fixed endpoints. The proofs in Sections 3 and 4 now apply verbatim to the remaining flexible lists.
+\end{proof}
+
+To test prescribed targets without prescribed patterns one may try at most $2p$ possibilities per short class, choosing the initial offset and the one positive step. This is a finite test. It makes no assertion about the feasibility of finding targets efficiently.
+
+\textbf{Binary illustration.}
+At $(13,14)$ only periods 1 and 3 require these patterns, fixing eight windows. With the \href{https://github.com/bjquinn/left-to-solve-biology/tree/26401aaa3427c95e360ff21fb2f26f17c4653920/extensions}{included construction}, level 9 gives $1\,787\,965$ independent choices. A separate checker tests all $2^{27}$ edges and the charge change under each possible local switch. The following four-letter construction uses a different method.
+
+\newpage
+\topic{AN EXACT DNA CONSTRUCTION AT LENGTH 27}
+\section{Breaking ties by visible spacings}
+\begin{theorem}
+For DNA at $(w,k)=(13,14)$ a forward rule makes exactly $2\,001\,599\,834\,386\,904$ charges among $4^{27}$ contexts. It attains $g_4(13,14)$.
+\end{theorem}
+The \repo{e2e5f69792ec83087f258fd8bc23ad96d5872126}{6}{full proof, programs and finite tables} accompany this statement. We summarize the new tie argument here. A token begins at each occurrence of the smallest visible letter and ends just before the next, taking the final token as seen. A candidate is ranked by its token, then by a short list of smaller preceding tokens. A backward list ends before a token as large as its own. This makes the supporting intervals of tied greatest candidates disjoint. The earlier construction missed 28 primitive classes, all involving tied five-letter supports.
+
+\textbf{An ordered list of gaps.}
+In the affected case a two-letter token at $a$ has three letters of backward support. In a window starting at $s$ it is fully visible precisely when $3\le(a-s)\bmod27\le24$. Given at least two full maxima on the circle, the missing letter damages at most one. Record the spacings between consecutive intact maxima in the window. These spacings are at least five and sum to at most 21. The empty tuple is allowed. A table of 185 keys specifies which of the tied starts to use. It obeys a one-sided consistency condition. Appending a tied candidate either leaves the winner unchanged or selects the new candidate. Thus a longer token that becomes partially visible at the end of the window cannot cause a switch between two other candidates.
+
+\textbf{Finite check.}
+For a winning window index $i$, take $i\bmod13$ and add one if $i\ge13$ and a two-letter token starts at $i-12$. For each circular spacing list, the five-letter supports force some correction bits. Both values are tested for every undetermined bit. The 1,629 resulting cases all have nonnegative advances and three charges per turn. Their possible least periods are 9 and 27, both requiring three per turn. The accompanying proof also treats the unique-maximum case, ordinary weighted comparisons, and the separate short-list table with 815,993 boundary representatives and 351 odd spacing lists.
+
+\textbf{Exact count.}
+The class counts for periods 1, 3, 9 and 27 give
+\[
+ 4+\frac{4^3-4}{3}+\frac{4^9-4^3}{9}+3\,\frac{4^{27}-4^9}{27}
+ =2\,001\,599\,834\,386\,904 .
+\]
+Run \code{python -I evidence-13-14/run.py} in the archive. The optional JavaScript implementation independently checks the earlier exceptions. The coverage argument uses an exact partition of the input space and remains subject to external review.
 
 \newpage
 \topic{REPRODUCIBILITY AND SCOPE}

@@ -1,8 +1,10 @@
 # When the necklace bound fails for forward sampling
 
-**Research draft by bjquinn Â· 13 December 2026 Â· Independent review pending**
+**Second research draft by bjquinn · 13 December 2026 · Independent review pending**
 
-[One-page illustrated introduction](DNA-in-one-page.pdf) Â· [Research paper](Forward-Sampling.pdf) Â· [Complete replay package](downloads/Forward-Sampling-Research.zip) Â· [LaTeX source](main.tex)
+[One-page illustrated introduction](DNA-in-one-page.pdf) · [Research paper](Forward-Sampling.pdf) · [Complete replay package](downloads/Forward-Sampling-Research.zip) · [LaTeX source](main.tex)
+
+**New in draft 2.** Sections 7 and 8 extend the target criterion to composite lengths and describe the exact four-letter construction for (13,14). The replay package now includes the tables and checks for both results.
 
 A DNA sampler chooses a short fragment from each sliding window. How rarely can it change its choice without ever moving backwards? Kille et al. proved a lower bound in [Bioinformatics](https://doi.org/10.1093/bioinformatics/btae736) and asked in Conjecture 1 whether a particular arithmetic condition guarantees equality.
 
@@ -12,7 +14,7 @@ Choosing one letter out of sixteen meets the arithmetic condition. The [binary i
 
 ### Many ways to reach the optimum
 
-The paper gives a test for prescribed target positions at prime context lengths and constructs large families of equally sparse DNA samplers. We found independent choices for 321,091,678 different 16-letter DNA windows in the original (8,9) case. By choosing an alternative whenever it avoids five identical consecutive letters, the number of windows selecting such a run falls from 78,992,294 to 73,724,118. Two exact counting methods agree. This 6.67% relative decrease uses uniformly weighted windows. It says nothing yet about performance on real genomes.
+The paper gives a test for prescribed target positions at arbitrary context lengths, with short-period patterns fixed, and constructs large families of equally sparse DNA samplers. We found independent choices for 321,091,678 different 16-letter DNA windows in the original (8,9) case. By choosing an alternative whenever it avoids five identical consecutive letters, the number of windows selecting such a run falls from 78,992,294 to 73,724,118. Two exact counting methods agree. This 6.67% relative decrease uses uniformly weighted windows. It says nothing yet about performance on real genomes.
 
 | Width and sample length | Main result | Left to Solve record |
 |---|---|---|
@@ -21,8 +23,9 @@ The paper gives a test for prescribed target positions at prime context lengths 
 | (3,16) | [Optimal rule with weighted enumeration](evidence-3-16/) | Candidate #6443 |
 | (10,11) | [Optimal ordered-token rule](evidence-10-11/) | Candidate #6447 |
 | (12,13) | [Optimal ordered-token rule with tie table](evidence-12-13/) | Candidate #6448 |
+| (13,14) | [Optimal rule using visible gaps](evidence-13-14/) | Candidate #6514 |
 
-See the [problem](https://lefttosolve.com/biology/p/minimizer-density-lower-bound-dna), [team board](https://lefttosolve.com/api/desk/board?problem=minimizer-density-lower-bound-dna&since=6441), and [unchanged candidate commits](REPLAY.md). The four original candidates and the later (13,14) candidate were awaiting independent review when posted. We have not established priority for individual cases. [PR #477](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/477) also gives (6,13) and (11,12). The latter is used here to study flexibility with our own seed. The full question for samples longer than one letter remains open in this draft.
+See the [problem](https://lefttosolve.com/biology/p/minimizer-density-lower-bound-dna), [team board](https://lefttosolve.com/api/desk/board?problem=minimizer-density-lower-bound-dna&since=6441), and [unchanged candidate commits](REPLAY.md). All five candidates were awaiting independent review when posted. We have not established priority for individual cases. [PR #477](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/477) also gives (6,13) and (11,12). The latter is used here to study flexibility with our own seed. The full question for samples longer than one letter remains open in this draft.
 
 ### Exact DNA construction at length 27
 
@@ -34,7 +37,7 @@ The [new standalone proof](evidence-13-14/) removes all 28 remaining exceptions 
 
 - [Four-letter DNA at (13,14)](extensions/TwentyEight.md). A revised rule reaches the lower bound on all but 28 primitive necklaces, down from 148. The exact remaining gap for this rule is 56 charges in $4^{27}$ contexts. The newer construction above supersedes that upper bound.
 - [A criterion for every context length](extensions/Composite.md). The target method extends to composite lengths with short-period choices fixed. At (13,14) on two symbols the construction yields 1,787,965 independent choices while retaining optimality. A second verifier checks all $2^{27}$ binary inputs.
-- [Download the additional proofs and checks](downloads/Length-27.zip). These are working results following the paper draft, awaiting independent review. [Local replay results](extensions/checks.txt).
+- [Download the additional proofs and checks](downloads/Length-27.zip). This earlier package preserves the intermediate result with 28 exceptions. Use the complete replay package for the exact DNA construction. [Local replay results](extensions/checks.txt).
 
 ### Reproduce and inspect
 

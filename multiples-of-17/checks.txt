@@ -1,0 +1,92 @@
+Local validation of the scaled result, 13 December 2026. Independent review pending.
+Python 3.12, python-sat 1.9.dev27, MiniSat22 propagation only.
+All five ranges used the identical proof compressed with gzip.
+SHA-256 29c2e223ce9fa650dd06b8efe94ac212eb197e45c9539fcaf3c8f0dd25df390c
+
+Range 1 through 150000 checked with CardEnc sequential counters. The first
+worker also checked past its range before it was stopped to avoid duplicate work.
+For later ranges the replay used the explicit counter implementation after
+comparing it clause by clause to CardEnc on a sample of 17 consecutive labels.
+Their clause counts and variable numbering agree. Each range treated preceding
+lines as assumptions. These ranges cover the whole trace in order.
+
+built 17 1410948 5740110 3.4172067642211914
+10000 20.2
+20000 38.2
+30000 59.9
+40000 89.4
+50000 109.3
+60000 129.2
+70000 153.9
+80000 175.6
+90000 204.1
+100000 242.5
+110000 289.3
+120000 321.7
+130000 357.0
+140000 414.2
+150000 473.7
+
+base 5740110 range 150001 230000
+160000 69.4
+170000 146.1
+180000 231.5
+190000 340.6
+200000 432.2
+210000 509.7
+220000 602.6
+230000 675.7
+checked 150001 230000 seconds 675.7
+
+base 5740110 range 230001 315000
+240000 87.1
+250000 168.6
+260000 264.6
+270000 389.1
+280000 487.6
+290000 579.1
+300000 671.3
+310000 745.2
+checked 230001 315000 seconds 777.7
+
+base 5740110 range 315001 405000
+320000 50.6
+330000 121.7
+340000 210.6
+350000 332.0
+360000 440.8
+370000 545.8
+380000 654.2
+390000 718.7
+400000 773.3
+checked 315001 405000 seconds 804.3
+
+base 5740110 range 405001 505109
+410000 40.2
+420000 116.3
+430000 215.9
+440000 359.0
+450000 484.1
+460000 577.1
+470000 688.5
+480000 760.3
+490000 820.0
+500000 871.0
+contradiction at 505108
+checked 405001 505109 seconds 942.5
+
+Full comparison of both generators, in addition to the counter sample.
+All 5740110 clauses identical. SHA-256 over little-endian signed 32-bit words
+0ce1e7c89c273c3eac06bb1b6b9e1fa019ffb04906f723be297f18883bd41c53
+SHA-256 compressed proof 29c2e223ce9fa650dd06b8efe94ac212eb197e45c9539fcaf3c8f0dd25df390c
+Checked proof syntax 505109 lines
+
+python -I counts.py
+width 16 base, extra, bound, denominator 2021161084 6 2021161090 17179869184
+width 33 base, extra, bound, denominator 17361641481138401530 24 17361641481138401554 295147905179352825856
+width 50 base, extra, bound, denominator 198847152976977161019427559084 96 198847152976977161019427559180 5070602400912917605986812821504
+width 67 base, extra, bound, denominator 2562126056816477842547761750074995353060 384 2562126056816477842547761750074995353444 87112285931760246646623899502532662132736
+width 84 base, extra, bound, denominator 35213592391219872664484076910622913226534133972212 1536 35213592391219872664484076910622913226534133973748 1496577676626844588240573268701473812127674924007424
+expanded classes 4 1 46260
+expanded classes 4 2 185040
+expanded classes 4 3 740160

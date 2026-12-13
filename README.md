@@ -4,6 +4,10 @@
 
 [One-page illustrated introduction](DNA-in-one-page.pdf) · [Research paper](Forward-Sampling.pdf) · [Complete replay package](downloads/Forward-Sampling-Research.zip) · [LaTeX source](main.tex)
 
+**An infinite family.** [A separate proof for widths 16, 33, 50, 67 and every further step of 17](multiples-of-17/) gives strict gaps with single-letter samples. The argument works on every alphabet of at least two letters. The long proof replay needs python-sat.
+
+**Which letter should take priority?** [Weighted result and code](weighted-16/). For independent DNA letters each occurring with probability at least 20%, checking the rarer letters first is optimal among all width-16 rules that see just the highest-priority letter present and its positions. This supplement also settles the corresponding uniform five-letter problem in the same family.
+
 **Exact binary optimum at (16,1).** [Proof, lookup table and code](binary-optimum/). A 64 KiB rule changes 15,423 times on all 131,072 binary inputs. For DNA it changes 2,021,161,878 times, the minimum among rules seeing only the smallest letter and its positions. A rule seeing all four letters could save at most 788 more changes in 17,179,869,184 inputs.
 
 **Reference benchmark.** [Results on two complete assemblies](reference-evaluation/) · [Offline explorer](reference-evaluation/Explore.html). The original (8,9) comparison gave 9.04% and 9.58% fewer flagged windows on roundworm and fruit fly. Newly selected flagged positions fell by 0.24% and 0.37%. Mean list length for a query drawn from the sampled positions decreased by less than one in both assemblies. No speed or accuracy claim is made.

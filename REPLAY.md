@@ -3,11 +3,14 @@
 Working draft under the handle bjquinn, 13 December 2026. These are locally verified research candidates awaiting independent review. No peer review, Lean formalization, settlement or priority is claimed. The paper discloses use of Codex. Source article https://doi.org/10.1093/bioinformatics/btae736
 
 Start with DNA-in-one-page.pdf for an illustrated introduction. The third draft is Forward-Sampling.pdf. The typesetting source is main.tex.
-In an extracted copy, use Python 3.12 with assertions enabled. No installation or network access is required to run the checks.
+In an extracted copy, use Python 3.12 with assertions enabled. The following standard library checks require no installation or network access. The long proof for the infinite family requires an additional run described below.
 
     python -I counterexample-16-1/run.py
     python -I binary-optimum/verify.py
     python -I binary-optimum/obstruction.py
+    python -I weighted-16/obstruction.py
+    python -I weighted-16/weights.py
+    python -I multiples-of-17/counts.py
     python -I check_choices.py
     python -I run_bias.py
     python -I check_run_bias.py
@@ -22,6 +25,10 @@ The counterexample checker replays the exact 0-1 proof and outputs a rigorous lo
 The choice checker verifies 321091678, 2933666758 and 734406335048 independent binary decisions on actual DNA windows, respectively. An optional run of 'python -I switches.py' regenerates the three options files in place from the included seed files. SHA256SUMS covers the full package except the checksum list itself. All masks use zero for letters equal to the window minimum, one for larger letters, most significant bit first. Each options byte has the smaller offset in the high nibble and the larger offset in the low nibble. If they coincide the choice is forced. A seed byte is one offset. The all-one mask has no corresponding DNA window.
 
 The function pick(window,C) in run_bias.py uses the bytes of options-8-9.bin to avoid selecting a 9-mer with a run of five identical letters when the other option is clean. Each of the two counting scripts reproduces the reduction from 78992294 to 73724118 flagged windows out of 4294967296. A flagged window is not a count of unique sampled sites. This is an exact calculation on the uniform model, without a claim about measured genome-index performance.
+
+## Separate proof for multiples of 17
+
+The counts.py example check above does not replay the scaled theorem. For its full 505109-line proof, install python-sat==1.9.dev27 in a dedicated environment, then run python -I multiples-of-17/replay.py. This can take tens of minutes or longer. See multiples-of-17/README.md. No extra dependencies are needed for weighted-16.
 
 ## Reference assemblies
 

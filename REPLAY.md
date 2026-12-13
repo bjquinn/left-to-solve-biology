@@ -4,6 +4,14 @@ Working draft under the handle bjquinn, 13 December 2026. The [evidence table](R
 
 Start with the [illustrated overview](DNA-in-one-page.pdf) or [fifth draft](Forward-Sampling.pdf). Run commands from the directory containing this guide. Check SHA256SUMS before regenerating any outputs. On a system with GNU coreutils, use `sha256sum -c SHA256SUMS`.
 
+## Supplement to draft 5 on universal hitting sets
+
+The [coverage result](hitting-17/) uses the original binary table to construct a 16 KiB membership file. The second program needs only that file. The third verifies the minimum edit count from the specified binary starting set. Use the Python 3.12 standard library with assertions enabled. The strict comparison to forward sampling also uses the original counterexample check listed below.
+
+    python -I -B hitting-17/flags.py
+    python -I -B hitting-17/audit.py
+    python -I -B hitting-17/distance.py
+
 ## Find a check by section
 
 | Draft 5 | What to inspect |

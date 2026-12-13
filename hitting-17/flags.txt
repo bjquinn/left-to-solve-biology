@@ -1,0 +1,9 @@
+flags SHA-256 214fbd75c82aa57e2209a62de2223e6b6ad4e80fa00903abc994758c0604f01d
+surviving starts at lengths 1 through 16 60376 56050 51911 47276 42452 37624 32687 27807 23061 18391 14302 10739 8080 4695 1505 0
+binary words 131072 binary hits 15422
+alphabet 2 hits 15422 total 131072 removed 4 added 3
+alphabet 3 hits 15192963 total 129140163 removed 292 added 227
+alphabet 4 hits 2021161084 total 17179869184 removed 4180 added 3386
+alphabet 5 hits 89757582725 total 762939453125 removed 29780 added 24890
+alphabet 8 hits 264917625139448 total 2251799813685248 removed 1598952 added 1414132
+T^15 A T^16 has its only hit at offset 15

@@ -1,0 +1,67 @@
+Local checks on 13 December 2026 by the author. Separate from external review.
+
+python -I -B verify.py
+width 8 flexible windows 578573784
+{"w": 8, "kind": "seed", "charged": 3031741624, "trials": 206158430208, "offset": 48321083772, "fragment": 123627697518, "flexible": 578573784, "certificates": []}
+{"w": 8, "kind": "offset", "charged": 3031741624, "trials": 206158430208, "offset": 46436087654, "fragment": 122251298514, "flexible": 578573784, "certificates": [[1, 85127, 4066844, 25248], [2, 85736, 1572861760, 18550376], [3, 86043, 43205153400, 1635429942]]}
+{"w": 8, "kind": "fragment", "charged": 3031741624, "trials": 206158430208, "offset": 46602703342, "fragment": 122148917390, "flexible": 578573784, "certificates": [[1, 74161, 4817884, 15028], [2, 75487, 2186716900, 10595240], [3, 75426, 119055331386, 891440856]]}
+width 16 flexible windows 815727654
+{"w": 16, "kind": "seed", "charged": 2021161878, "trials": 206158430208, "offset": 40910845316, "fragment": 40997069832, "flexible": 815727654, "certificates": []}
+{"w": 16, "kind": "offset", "charged": 2021161878, "trials": 206158430208, "offset": 37670233440, "fragment": 37756457956, "flexible": 815727654, "certificates": [[1, 79897, 4237190, 30080], [2, 80379, 1561751730, 31717280], [3, 80605, 32696783082, 3375713988]]}
+All tables and flow bounds agree.
+
+python -I -B escape.py
+Sliding-window charges unchanged on the eight affected comparisons in total.
+Additional unordered disagreements 3 directed 6
+support-16 C {'mask': '1001000000001000', 'first': ('GCCGCCCCCCCCTCCC', 1), 'second': ('GCCTCCCCCCCCTCCC', 13), 'thresholds': [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]}
+support-16 G {'mask': '0000000000000111', 'first': ('GGGGGGGGGGGGGCCT', 13), 'second': ('GGGGGGGGGGGGGTCC', 14), 'thresholds': [14]}
+support-16 T {'mask': '0000000000000111', 'first': ('TTTTTTTTTTTTTCCG', 13), 'second': ('TTTTTTTTTTTTTGCC', 14), 'thresholds': [14]}
+five-copies C {'mask': '1001000000001000', 'first': ('GCCGCCCCCCCCTCCC', 1), 'second': ('GCCTCCCCCCCCTCCC', 13), 'thresholds': [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]}
+five-copies G {'mask': '0000000000000111', 'first': ('GGGGGGGGGGGGGCCT', 13), 'second': ('GGGGGGGGGGGGGTCC', 14), 'thresholds': [14]}
+five-copies T {'mask': '0000000000000111', 'first': ('TTTTTTTTTTTTTCCG', 13), 'second': ('TTTTTTTTTTTTTGCC', 14), 'thresholds': [14]}
+
+node benchmark.mjs
+Direct substitution checks per rule 587568
+{"name":"ce11","orientation":"reference","w":8,"kind":"seed","windows":100286296,"segments":7,"positions":17889328,"checks":4813742208,"offset":1186822609,"fragment":2878840194}
+{"name":"ce11","orientation":"reference","w":8,"kind":"offset","windows":100286296,"segments":7,"positions":17887985,"checks":4813742208,"offset":1137643350,"fragment":2845814746}
+{"name":"ce11","orientation":"reference","w":8,"kind":"fragment","windows":100286296,"segments":7,"positions":17887766,"checks":4813742208,"offset":1142999019,"fragment":2842848853}
+{"name":"ce11","orientation":"reference","w":16,"kind":"seed","windows":100286296,"segments":7,"positions":11681377,"checks":4813742208,"offset":956298605,"fragment":957977238}
+{"name":"ce11","orientation":"reference","w":16,"kind":"offset","windows":100286296,"segments":7,"positions":11681652,"checks":4813742208,"offset":868250388,"fragment":869928566}
+Direct substitution checks per rule 587568
+{"name":"ce11","orientation":"reverse","w":8,"kind":"seed","windows":100286296,"segments":7,"positions":17888158,"checks":4813742208,"offset":1186791042,"fragment":2878775677}
+{"name":"ce11","orientation":"reverse","w":8,"kind":"offset","windows":100286296,"segments":7,"positions":17886973,"checks":4813742208,"offset":1137551563,"fragment":2845734593}
+{"name":"ce11","orientation":"reverse","w":8,"kind":"fragment","windows":100286296,"segments":7,"positions":17886764,"checks":4813742208,"offset":1142927886,"fragment":2842777562}
+{"name":"ce11","orientation":"reverse","w":16,"kind":"seed","windows":100286296,"segments":7,"positions":11679092,"checks":4813742208,"offset":956102649,"fragment":957778502}
+{"name":"ce11","orientation":"reverse","w":16,"kind":"offset","windows":100286296,"segments":7,"positions":11679258,"checks":4813742208,"offset":867992262,"fragment":869667372}
+Direct substitution checks per rule 834720
+{"name":"dm6","orientation":"reference","w":8,"kind":"seed","windows":142536394,"segments":2442,"positions":25374711,"checks":6841746912,"offset":1688900315,"fragment":4111994690}
+{"name":"dm6","orientation":"reference","w":8,"kind":"offset","windows":142536394,"segments":2442,"positions":25371886,"checks":6841746912,"offset":1620608955,"fragment":4065789263}
+{"name":"dm6","orientation":"reference","w":8,"kind":"fragment","windows":142536394,"segments":2442,"positions":25371472,"checks":6841746912,"offset":1626432912,"fragment":4061646602}
+{"name":"dm6","orientation":"reference","w":16,"kind":"seed","windows":142536394,"segments":2442,"positions":16873350,"checks":6841746912,"offset":1409460084,"fragment":1413797542}
+{"name":"dm6","orientation":"reference","w":16,"kind":"offset","windows":142536394,"segments":2442,"positions":16873506,"checks":6841746912,"offset":1297409314,"fragment":1301746030}
+Direct substitution checks per rule 834720
+{"name":"dm6","orientation":"reverse","w":8,"kind":"seed","windows":142536394,"segments":2442,"positions":25372101,"checks":6841746912,"offset":1688777254,"fragment":4112059013}
+{"name":"dm6","orientation":"reverse","w":8,"kind":"offset","windows":142536394,"segments":2442,"positions":25369778,"checks":6841746912,"offset":1620526536,"fragment":4065888285}
+{"name":"dm6","orientation":"reverse","w":8,"kind":"fragment","windows":142536394,"segments":2442,"positions":25369228,"checks":6841746912,"offset":1626383575,"fragment":4061777763}
+{"name":"dm6","orientation":"reverse","w":16,"kind":"seed","windows":142536394,"segments":2442,"positions":16871785,"checks":6841746912,"offset":1409541109,"fragment":1413899417}
+{"name":"dm6","orientation":"reverse","w":16,"kind":"offset","windows":142536394,"segments":2442,"positions":16871807,"checks":6841746912,"offset":1297501197,"fragment":1301859470}
+
+node isolated.mjs
+{"name":"ce11","orientation":"reference","kind":"seed","sites":992934,"substitutions":2978802,"lost":1953310,"gained":1931338,"missing":4987530,"uncovered":19467639,"bruteChecksPerRule":729}
+{"name":"ce11","orientation":"reference","kind":"offset","sites":992934,"substitutions":2978802,"lost":1952313,"gained":1930807,"missing":4986431,"uncovered":19467171,"bruteChecksPerRule":729}
+{"name":"ce11","orientation":"reference","kind":"fragment","sites":992934,"substitutions":2978802,"lost":1952306,"gained":1930715,"missing":4986242,"uncovered":19467092,"bruteChecksPerRule":729}
+{"name":"ce11","orientation":"reverse","kind":"seed","sites":992934,"substitutions":2978802,"lost":1957407,"gained":1933917,"missing":4989355,"uncovered":19479521,"bruteChecksPerRule":729}
+{"name":"ce11","orientation":"reverse","kind":"offset","sites":992934,"substitutions":2978802,"lost":1956523,"gained":1933231,"missing":4988548,"uncovered":19478380,"bruteChecksPerRule":729}
+{"name":"ce11","orientation":"reverse","kind":"fragment","sites":992934,"substitutions":2978802,"lost":1956440,"gained":1933153,"missing":4988253,"uncovered":19478753,"bruteChecksPerRule":729}
+{"name":"dm6","orientation":"reference","kind":"seed","sites":1410914,"substitutions":4232742,"lost":2760415,"gained":2720153,"missing":7091711,"uncovered":27739618,"bruteChecksPerRule":1035}
+{"name":"dm6","orientation":"reference","kind":"offset","sites":1410914,"substitutions":4232742,"lost":2758181,"gained":2718221,"missing":7089607,"uncovered":27735928,"bruteChecksPerRule":1035}
+{"name":"dm6","orientation":"reference","kind":"fragment","sites":1410914,"substitutions":4232742,"lost":2758102,"gained":2718331,"missing":7089102,"uncovered":27737449,"bruteChecksPerRule":1035}
+{"name":"dm6","orientation":"reverse","kind":"seed","sites":1410914,"substitutions":4232742,"lost":2759351,"gained":2719111,"missing":7089380,"uncovered":27726111,"bruteChecksPerRule":1035}
+{"name":"dm6","orientation":"reverse","kind":"offset","sites":1410914,"substitutions":4232742,"lost":2756996,"gained":2717095,"missing":7087070,"uncovered":27722809,"bruteChecksPerRule":1035}
+{"name":"dm6","orientation":"reverse","kind":"fragment","sites":1410914,"substitutions":4232742,"lost":2756963,"gained":2717079,"missing":7086689,"uncovered":27723779,"bruteChecksPerRule":1035}
+
+python -I -B recheck.py
+ce11 reference 100286296 windows, all 5 rules agree
+ce11 reverse 100286296 windows, all 5 rules agree
+dm6 reference 142536394 windows, all 5 rules agree
+dm6 reverse 142536394 windows, all 5 rules agree

@@ -26,6 +26,22 @@ The choice checker verifies 321091678, 2933666758 and 734406335048 independent b
 
 The function pick(window,C) in run_bias.py uses the bytes of options-8-9.bin to avoid selecting a 9-mer with a run of five identical letters when the other option is clean. Each of the two counting scripts reproduces the reduction from 78992294 to 73724118 flagged windows out of 4294967296. A flagged window is not a count of unique sampled sites. This is an exact calculation on the uniform model, without a claim about measured genome-index performance.
 
+## Single-letter edits
+
+For the [proof and results](stability/) use Python 3.10 or later with assertions on. The two checks need only the standard library.
+
+    python -I -B stability/verify.py
+    python -I -B stability/escape.py
+
+To reproduce the separate reference counts on ce11 and dm6, use a scratch checkout with Node.js, Python and NumPy. The preparation step can reuse previously downloaded inputs. See the supplement for details.
+
+    python -I reference-evaluation/prepare.py --fetch
+    node stability/benchmark.mjs
+    node stability/isolated.mjs
+    python -I -B stability/recheck.py
+
+Open stability/Explore.html locally to compare individual edits without installing software.
+
 ## Screening tests for width 16
 
 Run these commands with Python 3.10 or later and assertions enabled. The two obstruction checks can take several minutes apiece. Each directory contains a separate proof and test. The first counting program serves both.

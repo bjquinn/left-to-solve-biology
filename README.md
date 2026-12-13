@@ -4,6 +4,8 @@
 
 [One-page illustrated introduction](DNA-in-one-page.pdf) · [Research paper](Forward-Sampling.pdf) · [Complete replay package](downloads/Forward-Sampling-Research.zip) · [LaTeX source](main.tex)
 
+**What survives a one-letter edit?** [Proof, results and code](stability/) · [Offline demo](stability/Explore.html). The new rules minimize single-edit losses within specified choice lists at fixed uniform density. For nine-letter samples, fragment losses fell by 1.20% relative to the original on uniform windows. In two reference experiments counting each position once per isolated edit, the decreases were only 0.026% and 0.037%. A separate width-16 example evades both screening tests while tying the known count.
+
 **A test for better width-16 DNA rules.** [Proof and screening tool](support-16/) · [Five-copy variant](support-16/five-copies/). The second test compares choices on 25,362,577 distinct sixteen-letter windows, about 0.59% of all possible windows. A forward sampler passing those comparisons cannot beat the public table, even with complete freedom on the remaining windows subject to forwardness. A disagreement is necessary to improve the count. The unrestricted gap remains 788 changes.
 
 **An infinite family.** [A separate proof for widths 16, 33, 50, 67 and every further step of 17](multiples-of-17/) gives strict gaps with single-letter samples. The argument works on every alphabet of at least two letters. The long proof replay needs python-sat.

@@ -2,7 +2,24 @@
 
 Working draft under the handle bjquinn, 13 December 2026. These are locally verified research candidates awaiting independent review. No peer review, Lean formalization, settlement or priority is claimed. The paper discloses use of Codex. Source article https://doi.org/10.1093/bioinformatics/btae736
 
-Start with DNA-in-one-page.pdf for an illustrated introduction. The third draft is Forward-Sampling.pdf. The typesetting source is main.tex.
+Start with the [illustrated overview](DNA-in-one-page.pdf) or [fourth draft](Forward-Sampling.pdf). Run commands from the directory containing this guide. Check SHA256SUMS before regenerating any outputs. On a system with GNU coreutils, use `sha256sum -c SHA256SUMS`.
+
+## Find a check by section
+
+| Draft 4 | What to inspect |
+|---|---|
+| 1–3 | [Infeasibility trace](counterexample-16-1/), [exact binary rule](binary-optimum/) and [weighted bound](weighted-16/) |
+| 4 | [Infinite family](multiples-of-17/). Its long proof needs Python-SAT. |
+| 5–6 | [Sorting](projection/) and [necessary changes](edit-bound/) |
+| 7–10 | [Choice checker](check_choices.py), [weighted rule](evidence-3-16/), [runs](run_bias.py), [independent count](check_run_bias.py), [width 10](evidence-10-11/) and [width 12](evidence-12-13/) |
+| 11–13 | [Composite lengths](extensions/Composite.md), [width 13](evidence-13-14/), [width 14](evidence-14-15/) and [alternative choices](length-29/) |
+| 14–16 | [Scores](score-optimal/), [edits](stability/), [reference scans](reference-evaluation/) and [distinct entries](stability/Census.md) |
+| 17 | Original submission links and disclosure. Fixed public candidates are listed below. |
+
+To build the documents, use `tectonic main.tex` with a TeX bundle and `python -I overview.py` with ReportLab installed. The latter checks the illustrated example and writes to output/pdf/. Neither renderer is needed to verify the proofs. The fourth draft links to an earlier fixed revision containing the same computational evidence.
+
+## Core checks
+
 In an extracted copy, use Python 3.12 with assertions enabled. The following standard library checks require no installation or network access. The long proof for the infinite family requires an additional run described below.
 
     python -I counterexample-16-1/run.py
@@ -101,7 +118,7 @@ To replay all four counts, first generate selected29.bin using the length-29 ins
 
 This supplement extends the families in the paper and distinguishes windows from newly selected positions. The PDF records the earlier, more restricted calculations.
 
-## Length 29 in the third draft
+## Length 29 (Section 13)
 
 The last Python command checks every binary transition and the exact DNA multiplicities. See evidence-14-15/README.md for the reduction. For the alternative choices and two uniform-source counts use a writable copy, with 512 MiB available for generated files and extra room for the programs. The first three supplementary checks use Node.js. The last comparison uses Python with NumPy.
 
@@ -114,7 +131,7 @@ The last Python command checks every binary transition and the exact DNA multipl
 
 See length-29/README.md and length-29/checks.txt for the scope and replay output.
 
-## Length 27 in the second draft
+## Length 27 (Sections 11 and 12)
 
 The command for evidence-13-14 verifies the four-letter case (13,14) by a finite partition of the inputs. Read the proof in evidence-13-14/README.md to review coverage. The Python checker embeds both required tables. The 28 exceptions described in extensions/TwentyEight.md belong to an earlier rule.
 

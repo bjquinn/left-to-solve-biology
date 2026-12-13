@@ -11,23 +11,24 @@ pdftitle={When the necklace bound fails for forward sampling},pdfauthor={bjquinn
 \newcommand{\topic}[1]{\noindent{\small\color{teal}\sffamily\bfseries #1}\par\medskip}
 \newcommand{\code}[1]{\texttt{\small #1}}
 \newcommand{\repo}[3]{\href{https://github.com/bjquinn/left-to-solve-biology/tree/#1/evidence/minimizer-density-lower-bound-dna/bjquinn-#2}{#3}}
+\newcommand{\supp}[2]{\href{https://github.com/bjquinn/left-to-solve-biology/tree/24ee809fbb3f0e7099159a22c4078ec23e6a1c8f/#1/}{#2}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt plus 1pt minus 1pt}
 \setlength{\emergencystretch}{1em}
 \raggedbottom
 \pagestyle{myheadings}
-\markboth{Forward sampling}{\small\color{ink}\sffamily FORWARD SAMPLING\hfill Draft 3\qquad}
+\markboth{Forward sampling}{\small\color{ink}\sffamily FORWARD SAMPLING\hfill Draft 4\qquad}
 \begin{document}
 \thispagestyle{plain}
 \topic{COMBINATORIAL BIOINFORMATICS \quad / \quad WORKING DRAFT}
 {\color{ink}\LARGE\bfseries When the necklace bound fails for forward sampling\par}
 \smallskip
-{\large A certificate at $(16,1)$ and families of optimal DNA selectors\par}
+{\large A strict gap, exact constructions and stability under edits\par}
 \medskip
 {\sffamily bjquinn \quad $\cdot$ \quad 13 December 2026 \quad $\cdot$ \quad Independent review pending\par}
 \medskip\hrule\medskip
 \textbf{Abstract.}
-Kille et al.\ conjectured that the necklace lower bound for forward sampling is attained whenever $k\equiv 1\bmod w$. We give a computer-assisted counterexample at $w=16$, $k=1$. A proof of integer infeasibility over two symbols forces at least six excess charged contexts on DNA. In the positive direction we characterize attainment with prescribed target positions, treating short periods separately. Exact rules at $(13,14)$ and $(14,15)$ extend the positive results. We construct families of optimal selectors. At $(8,9)$ at least $321\,091\,678$ DNA windows can each be assigned either of two offsets independently. At $(8,9)$ and $(14,15)$ this freedom reduces exposure to long runs on a uniform source. The case $k>1$ of the general conjecture remains open here.
+Kille et al.\ conjectured that a forward sampler can attain the necklace lower bound whenever $k\equiv 1\bmod w$. We give a computer-assisted counterexample at $(w,k)=(16,1)$ and extend it to all $(17s-1,1)$ for $s\ge1$. At width 16 the exact binary minimum is 15,423 charges on $2^{17}$ inputs. Over DNA we bound the minimum within 788 charges on $4^{17}$ inputs. For longer fragments we construct families attaining the bound, including cases with $k=14$ and $15$. We give a rule minimizing a fixed fragment score on each window with prescribed targets. Two reference sequences illustrate why the effect on distinct stored positions can be much smaller. The general case $k>1$ remains open here.
 
 \section{The question and the obstruction}
 A sampler chooses one of $w$ adjacent length-$k$ substrings. Let $n=w+k$, $|\Sigma|=q\ge2$, and $f:\Sigma^{n-1}\to\{0,\ldots,w-1\}$ be the chosen starting offset. For a length-$n$ word with prefix $U$ and suffix $V$ of length $n-1$, the absolute advance is $J=1+f(V)-f(U)$. Forwardness requires $J\ge0$. The uniform density $d(f)$ is the number of words with $J>0$ divided by $q^n$.
@@ -36,7 +37,7 @@ Partition the words into rotation classes, or necklaces. A class of least period
 \[
  q^n d(f) \ \ge\ q^n g_q(w,k)=\sum_{p\mid n} M_q(p)\ceil{p/w}.
 \]
-Equality requires equality in \emph{every} class. Conjecture 1 of that paper includes $k=1$.
+Equality requires equality in \emph{every} class. Conjecture 1 in their Section 5.1 includes $k=1$.
 
 \begin{theorem}\label{thm:main}
 For every forward selector at $(w,k)=(16,1)$,
@@ -45,7 +46,7 @@ For every forward selector at $(w,k)=(16,1)$,
 \]
 In particular, $4^{17}d(f)\ge 2\,021\,161\,090>2\,021\,161\,084=4^{17}g_4(16,1)$.
 \end{theorem}
-The strict gap answers the universal attainment question. It leaves the actual minimum undetermined. The statement concerns all deterministic forward selectors, including those that use no ordering of the sampled substrings.
+Equality already fails at $k=1$. Section~\ref{sec:binary} gives the exact binary optimum and an upper bound on DNA. Sections~\ref{sec:infinite}--\ref{sec:edits} extend and delimit the result. Sections~\ref{sec:choose}--\ref{sec:data} turn to constructions and measurements.
 
 \newpage
 \topic{PROOF OF THEOREM 1}
@@ -74,8 +75,114 @@ The supplied program reconstructs these rows and retains 156,360 of them. For ea
 Restrict any $q$-letter rule to each unordered pair of letters. At least one nonconstant class on that pair exceeds its minimum of two. Such a class uses both letters and belongs to only one pair. The $q$ constants each cost one. Summing gives Theorem~\ref{thm:main}.\hfill$\square$
 
 \newpage
+\topic{A MATCHING BINARY CONSTRUCTION}
+\section{Exact on two letters, an interval on four}\label{sec:binary}
+Write $B(q)=q+2(q^{17}-q)/17$. A \supp{binary-optimum}{65,536-byte table} $T$ gives an offset $0,\ldots,15$ on every binary window, with the leftmost bit most significant. Checking $1+T[V]-T[U]$ for the prefix and suffix of every 17-bit word yields no negative value. Of the 7,710 nonconstant binary circles, 7,709 cost two. The sole exception, with least rotation
+\[
+\texttt{00100100100100101},
+\]
+costs three. With the two constants the count is $15\,423=B(2)+1$. Theorem~\ref{thm:main} proves optimality.
+
+\textbf{Using the same table on larger alphabets.}
+Choose a fixed letter order. In a window write zero wherever its least letter occurs and one elsewhere. Return $T$ on this mask. On a nonconstant circle with two copies or more of its minimum every window sees this minimum. If there is just one copy, a window can hide it. The two adjacent windows have the minimum first and last, respectively. The table returns $T[32767]=0$ and $T[65534]=15$ there. Any offset $a$ in the window hiding the minimum gives two positive advances, $1+a$ and $16-a$. Hence the circle's cost equals its binary mask cost even when its minimum disappears.
+
+For a fixed minimum with $b$ larger letters, an oriented mask circle with $r$ ones represents $b^r$ different circles. The least rotation of the mask fixes the orientation uniquely. The exceptional mask has six ones. Thus the construction costs $B(q)+\sum_{b=1}^{q-1} b^6$.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Letters & Universal lower bound & Constructed count & Difference\\
+\midrule
+2 & 15,423 & 15,423 & 0\\
+3 & 15,192,966 & 15,193,028 & 62\\
+4 & 2,021,161,090 & 2,021,161,878 & 788\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{A restricted optimum.}
+Suppose a rule sees only the minimum and its positions. For each minimum it defines a binary table. At the all-one mask choose an offset realizing the least cost among the actual completions with a hidden unique minimum. This preserves forwardness, since only the two adjacent comparisons can change. The \supp{weighted-16}{weighted obstruction} used in Section~\ref{sec:sort} forces at least $b^6$ excess in this layer for $1\le b\le4$. The displayed construction is therefore exact in this family through five letters. The last column above concerns unrestricted rules.
+
+\newpage
+\topic{A STRICT GAP AT INFINITELY MANY WIDTHS}
+\section{Repeating a filler between variable letters}\label{sec:infinite}
+\begin{theorem}
+For $q\ge2$, $n=17s$, $s\ge1$, and $\ceil{n/2}\le w<n$, put $k=n-w$. Every forward rule satisfies
+\[
+q^n d(f)\ \ge\ \sum_{p\mid n}M_q(p)\ceil{p/w}+\binom q2 q^{s-1}.
+\]
+In particular the conjectured equality fails at $(17s-1,1)$ for every $s$.
+\end{theorem}
+
+\textbf{A separate finite lemma.}
+Allow a table $F$ on 16-bit windows the enlarged range $0,\ldots,16$. Assume $D=1+F(v)-F(u)\ge0$ on each binary transition. Some nonconstant binary circle has at least three positive steps. The extra offset allows a step of 17, so the two-target argument alone cannot establish this assertion.
+
+The \supp{multiples-of-17}{separate certificate} uses 16 nested thresholds per window. A Boolean flag per edge permits a positive step. Without the flag, require $F(u)\ge1$, $F(v)\le15$, and $F(v)\ge j-1\Rightarrow F(u)\ge j$ for $2\le j\le16$. Together with forwardness this gives $D=0$. A sequential counter on each nonconstant circle permits two flags, tracking whether each prefix has at least one or at least two. A third flag is forbidden. Any counterexample to the lemma would satisfy these clauses by recording actual positive steps and prefix counts. The verifier reconstructs 5,740,110 clauses and checks a 505,109-line contradiction trace by unit propagation.
+
+\begin{proof}[Proof of the theorem given the lemma]
+Fix a pair of letters as binary symbols and a word $B$ of length $s-1$. For $u=u_1\cdots u_{16}$ put
+\[
+ W(u)=B u_1 B u_2 B\cdots B u_{16} B,\qquad
+ F(u)=\lfloor f(W(u))/s\rfloor .
+\]
+Write $f(W(u))=sF(u)+r_u$, $0\le r_u<s$. The range is as in the lemma. The $s$ ordinary shifts from $W(u)$ to $W(v)$ advance by $sD+r_v-r_u$. Nonnegativity implies $D\ge0$, and $D>0$ requires at least one charge. Expand the offending binary circle into groups $u_i B$. Its 17 disjoint blocks of shifts cost at least three in total.
+
+Only one residue class modulo $s$ varies. Any period must preserve it, hence is a multiple of $s$. The varying letters have period 17, so the full period is $17s$. Its ordinary lower bound is two. Rotation preserves the varying letter pair and recovers $B$ by reading after any varying site. Different choices therefore give disjoint excesses.
+\end{proof}
+
+\newpage
+\topic{A CONDITION THAT DOES NOT REQUIRE THE TABLE}
+\section{When grouping letters preserves a lower bound}\label{sec:sort}
+Partition an alphabet into two groups. On each 16-bit group pattern sort the offsets on its concrete fillings. Choose the same quantile $\theta\in(0,1)$ in every list, using rank $\ceil{\theta m}$ for length $m$. This yields a binary rule. For each mixed 17-bit pattern, let $X$ be the old absolute position and $Y$ the new one on its fillings, with $X\le Y$. Their marginal lists repeat each prefix or suffix answer according to the size of the missing letter's group. Sorting both lists preserves $X\le Y$ at every rank, including for constant patterns. Thus every quantile rule is forward.
+
+\begin{lemma}
+Let $T_j$ count fillings with $X=Y=j$ and $S_j$ count fillings with $X<j<Y$. Put $D=\sum\min(T_j,S_j)$ over interior positions and mixed oriented patterns. The mean charge count of the quantile rules, weighting each mixed pattern by its number of fillings, equals the actual mixed count plus $D$.
+\end{lemma}
+\begin{proof}
+Sorted ties at $j$ occupy exactly the ranks where $Y\le j$ but $X\not<j$. Their count is $\max(0,\#\{Y\le j\}-\#\{X<j\})=\max(0,T_j-S_j)$. Subtract from the original ties. Summing the lost ties proves the claim.
+\end{proof}
+
+\textbf{The weighted input to the argument.}
+For group sizes $l\le h$ and $z=h/l\le4$, orient the larger group as one. A \supp{weighted-16}{binary certificate} proves that either a circle with at least six ones costs extra, or $E_3+4E_4+16E_5\ge64$, where $E_i$ counts exceptional circles with $i$ ones. The first case costs at least $l^{11}h^6$. The second costs at least $64 l^{17}\min(z^3,z^4/4,z^5/16)\ge l^{11}h^6$. Hence actual mixed excess plus $D$ is at least $l^{11}h^6$.
+
+\textbf{On four letters.}
+Split A from CGT, then C from GT inside CGT, then G from T. These steps partition nonconstant circles, with respective bounds $729,64,1$. The last split has $D=0$. Thus any gain $g$ over Section~\ref{sec:binary} requires $D_1+D_2\ge g$ for every ordering. The table has $D_1=D_2=0$ in its own order because at least one of the two choices is fixed on a mixed pattern. This proves an exact optimum even for rules using all letters subject to that zero condition.
+
+For any split into two pairs the mixed bound is $2^{17}$. Each pure pair contributes at least one excess. Thus $D\ge130\,280+g$ on each balanced split. See the \supp{projection}{counts and tests}.
+
+\newpage
+\topic{HOW MANY DECISIONS MUST CHANGE?}
+\section{A quantitative test for a proposed improvement}\label{sec:edits}
+Fix the order A, C, G, T. Compare any forward rule with Section~\ref{sec:binary} on two lists of concrete windows. Each list specifies masks and includes every filling with the stated minimum. Write $D_b$ for the number of disagreements in the list. These are table differences, distinct from the paired counts in Section~\ref{sec:sort}.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Minimum & $b$ & Windows tested & $R_b$ & First possible gain\\
+\midrule
+C & 2 & 295,686 & 193,625,000 & 194 differences\\
+A & 3 & 4,061,700 & 259,209,877 & 260 differences\\
+\bottomrule
+\end{tabular}
+\end{center}
+The \supp{edit-bound}{integer certificates} bound the saving $g_b$ in each layer by
+\[
+g_b\le\min\{b^6-b,\lfloor 1\,000\,004 D_b/R_b\rfloor\}.
+\]
+The $b$ pairs containing the minimum and one larger letter each force one excess, proving the first term. The layer $b=1$ cannot improve. Any strict improvement therefore changes at least 194 of these 4,357,386 windows. Attaining the lower endpoint requires gains of 62 and 726, hence at least $12\,005+188\,186=200\,191$ differences in the two lists.
+
+\textbf{Why the second term holds.}
+For a listed mask $u$ with $r$ ones and chosen offset $p$, assign signed integers $A_0(u,p)$ and $A_1(u,p)$ to the two possible hidden bits. They vanish for the reference offset and sum to $1\,000\,004 b^r$ for any other choice. Unlisted windows receive zero. For each nonconstant mask circle with $t$ ones, reference cost $c_0$ and any forward choices of cost $c$, the finite check verifies
+\[
+ \sum_{\text{holes}} A_{\text{hidden bit}}(u,p)\ \ge\ R_b b^t(c_0-c).
+\]
+The missing-minimum window receives zero. Its circle has reference cost two and all other amounts there are nonnegative. One checker tests two-charge choices by splitting the circle into arcs and bounds other costs by independent minima. A second minimizes the signed sum plus $R_b b^t c$ over closed walks by fixing the initial offset and propagating costs.
+
+Average this inequality over fillings of each mask circle and sum over circles. The two completions of each listed window project to the same uniform distribution on its $b^r$ fillings. The rule uses the same offset in both completions of a given concrete word. Their amounts therefore contribute exactly $1\,000\,004$ per disagreement. The right side sums to $R_b g_b$, proving the bound.
+
+\newpage
 \topic{A CONSTRUCTION PRINCIPLE}
-\section{Choosing targets before choosing offsets}
+\section{Choosing targets before choosing offsets}\label{sec:choose}
 Let $n>w$ be prime. On each nonconstant circle specify $c=\ceil{n/w}$ target positions, consistently under rotation, with cyclic gaps at most $w$. For a window $U$ form a list $L(U)$ of offsets $0\le i<w$ whose position is a target in \emph{every} nonconstant completion $Ua$, $a\in\Sigma$. Index each completion from zero. A constant completion imposes no constraint. Lists may be narrowed further to impose prescribed choices.
 
 Every optimal forward selector yields such targets. Along a nonconstant circle the positive advances sum to $n$, so before the full turn the successive distinct positions occur in strict circular order. Conversely, a forward choice from every list visits at most $c$ distinct positions, and the same sum forces at least $c$ visits. It is therefore optimal.
@@ -119,7 +226,7 @@ Thus choosing the upper value at $U$ can require choosing the upper value at $V$
 Fix an integer $H$. Use $B$ where $B<H$, and $A$ where $B>H$. At each flexible window with $B=H$, choose either value independently. All resulting selectors are forward and attain the necklace bound.
 \end{theorem}
 \begin{proof}
-If $B(U)$ is chosen on an edge that could violate forwardness, then $B(V)<B(U)\le H$, forcing the compatible choice $B(V)$. All offsets belong to the prescribed lists. Section 3 gives attainment.
+If $B(U)$ is chosen on an edge that could violate forwardness, then $B(V)<B(U)\le H$, forcing the compatible choice $B(V)$. All offsets belong to the prescribed lists. Section 7 gives attainment.
 \end{proof}
 
 \textbf{Lifting from a binary alphabet.}
@@ -129,7 +236,7 @@ Mark positions of the smallest visible letter by zero and other positions by one
 If the unique minimum falls outside a window, the preceding and following offsets are $0$ and $w-1$. Every replacement $a$ gives positive advances $1+a$ and $w-a$, preserving both charges. A constant DNA window repeated around a constant circle has one charge per least period. Hence we can even choose separately for \emph{different DNA words having the same mask}. The selector must use a fixed choice for each actual word.
 
 \section{Finite certificates and a second check}
-The constructions start from binary selectors. We record each position they visit on each circle, form the lists in Section 3 and pin the two singleton endpoints. The family takes $H=w-1$. Each flexible mask at that level with $r$ one-bits represents $\sum_{b=0}^{3}b^r$ DNA windows. Fix the minimum and let $b$ count larger letters, with $0^0=1$. The all-one window mask is omitted.
+The constructions start from binary selectors. We record each position they visit on each circle, form the lists in Section 7 and pin the two singleton endpoints. The family takes $H=w-1$. Each flexible mask at that level with $r$ one-bits represents $\sum_{b=0}^{3}b^r$ DNA windows. Fix the minimum and let $b$ count larger letters, with $0^0=1$. The all-one window mask is omitted.
 \begin{center}\small
 \begin{tabular}{@{}rrrrr@{}}
 \toprule
@@ -179,7 +286,7 @@ For each 16-bit minimum mask and each possible minimum, track five counts of str
 As a separate check, a length-five block mixing bit values cannot consist of equal letters, while a block of zeroes always does. Each all-one block imposes four equalities between neighboring letters. For a set of such blocks with $e$ distinct edges in their union, the number of compatible assignments is $b^{r-e}$. This follows because a subgraph of a path is a forest. Inclusion and exclusion over the forbidden starts gives identical original and optimized totals.
 
 \textbf{Interpretation.}
-The example separates the density objective from a sequence preference. A uniform-source guarantee alone says little about memory, sensitivity, sequencing errors or query performance on real data. A useful next experiment would compare the modified selector with the original on a fixed genomic benchmark, measuring distinct sampled positions, repeated seeds, query recall and time. No such measurements enter this paper.
+The example separates the density objective from a sequence preference. A uniform-source guarantee alone says little about memory, sensitivity, sequencing errors or query performance on real data. Section~\ref{sec:score} enlarges the family using a fragment score. Section~\ref{sec:data} measures the effect on two fixed references and distinguishes changes to a window from changes to a stored index.
 
 \newpage
 \topic{EXTENSION TO COMPOSITE LENGTHS}
@@ -194,7 +301,7 @@ Over one period the advances of a forward rule sum to $p$, so positive advances 
 
 Every window has a primitive completion. Otherwise two distinct completions differing only at a hole $h$ have proper periods $p,s$. If $p+s=n$, both equal $n/2$, and the opposite letter determines the missing letter. If $p+s<n$, the three sites $h+p,h+p+s,h+s$ agree across completions. Traveling from $h$ through them and back to $h$, alternately using the period of the first and second completion, again forces agreement. The primitive completion gives the two-entry bound on each list.
 
-The only additional issue is whether the shared completion on an edge can have three marks in a block of $w$ sites. For $p>w$ the span proof of Lemma~\ref{lem:two} applies with $p$ replacing $n$. For $p\le w$ there is one marked residue, so three copies require $2p<w$. Those edges have fixed endpoints. The proofs in Sections 3 and 4 now apply verbatim to the remaining flexible lists.
+The only additional issue is whether the shared completion on an edge can have three marks in a block of $w$ sites. For $p>w$ the span proof of Lemma~\ref{lem:two} applies with $p$ replacing $n$. For $p\le w$ there is one marked residue, so three copies require $2p<w$. Those edges have fixed endpoints. The proofs in Sections 7 and 8 now apply to the remaining flexible lists.
 \end{proof}
 
 To test prescribed targets without prescribed patterns one may try at most $2p$ possibilities per short class, choosing the initial offset and the one positive step. This is a finite test. It makes no assertion about the feasibility of finding targets efficiently.
@@ -233,10 +340,10 @@ For DNA at $(14,15)$ an explicit forward rule attains the necklace bound. At lea
 \textbf{Certificate.}
 Run \code{python -I evidence-14-15/run.py}. The
 \repo{d3a6c75e963fe16ed8178b89dc902e49e8334e65}{7}{standalone certificate}
-expands a concatenation table to $2^{28}$ offsets. Mark each smallest letter with zero. The first position occupies the low bit in this table. The program checks the offset range, the two pinned singleton endpoints from Section~4, and all $2^{29}$ binary transitions. For a suffix mask $j$ the prefix indices are $2j\bmod 2^{28}$ and the following index. No advance is negative.
+expands a concatenation table to $2^{28}$ offsets. Mark each smallest letter with zero. The first position occupies the low bit in this table. The program checks the offset range, the two pinned singleton endpoints from Section~8, and all $2^{29}$ binary transitions. For a suffix mask $j$ the prefix indices are $2j\bmod 2^{28}$ and the following index. No advance is negative.
 
 \textbf{Counting.}
-A mask with $r<29$ ones represents $\sum_{b=0}^3 b^r$ DNA strings, with $0^0=1$. The all-one mask represents none. Section~4 shows that even when a unique minimum is hidden, the charge bit is unchanged. The recorded charge counts are one on each constant mask and $3\binom{29}{r}/29$ at every interior weight $r$. Applying the multiplicities gives
+A mask with $r<29$ ones represents $\sum_{b=0}^3 b^r$ DNA strings, with $0^0=1$. The all-one mask represents none. Section~8 shows that even when a unique minimum is hidden, the charge bit is unchanged. The recorded charge counts are one on each constant mask and $3\binom{29}{r}/29$ at every interior weight $r$. Applying the multiplicities gives
 \[
 4+3(4^{29}-4)/29=29\,816\,935\,463\,970\,184.
 \]
@@ -250,17 +357,106 @@ In \code{length-29/runs29.mjs} use high-bit-first indexing. Traverse the masks i
 Take the first successful change. No two selected masks share an edge, so these checks apply simultaneously. Every nonconstant circle visits a given mask at most once. A hidden singleton minimum still has both incident edges charged. Thus distinct DNA words represented by the same mask may also choose independently. The program verifies both neighbors again for all $18\,776\,409$ selected masks. Weighting as above at length 28 gives the stated count.
 
 \textbf{Five-letter runs.}
-Switch exactly when this clears a flagged sample as in Section~6. Two counting programs agree on a drop from $2\,797\,902\,454\,524\,144$ to $2\,651\,574\,430\,650\,480$ flagged windows out of $4^{28}$, a relative reduction of $5.23\%$. This calculation assumes uniform DNA. It measures no performance on genome data.
+Switch exactly when this clears a flagged sample as in Section~10. Two counting programs agree on a drop from $2\,797\,902\,454\,524\,144$ to $2\,651\,574\,430\,650\,480$ flagged windows out of $4^{28}$, a relative reduction of $5.23\%$. These counts assume uniform DNA. Section~14 allows linked choices as well.
+
+\newpage
+\topic{A FIXED PREFERENCE ON THE SELECTED TEXT}
+\section{Optimizing a score at every window}\label{sec:score}
+\begin{theorem}
+Fix rotation-consistent targets as in Section~11 and suppose the lists admit a forward selector. Give each length-$k$ string a score in a totally ordered set. At each window take the lowest-scoring sample among offsets realized by some feasible selector, preferring the leftmost on ties. These choices together form an optimal-density forward selector.
+\end{theorem}
+\begin{proof}
+On a step $U\to V$, suppose the chosen offsets satisfy $x>1+y$. In coordinates relative to $U$, both $x$ and $1+y$ lie in the overlap of the two blocks of candidate starts. A feasible witness for $x$ chooses at least $x$ on $V$. A witness for $y$ chooses at most $1+y$ on $U$.
+
+If the shared completion has period $p>w$, at most two targets occur in either block by Lemma~\ref{lem:two} applied to the period. Both witnesses therefore choose the same absolute positions on both windows, one at $x$ and one at $1+y$. Both samples are available in both windows. The fixed score and the leftmost tie rule cannot order them differently.
+
+For $p\le w$ there is one target residue. All candidate samples on this completion are identical, so the witness for $y$ contradicts leftmost choice on $U$. Forwardness follows. The target count implies optimality.
+\end{proof}
+
+\textbf{Realizable offsets.}
+On each edge remove tail values exceeding one plus the head maximum, and head values below the tail minimum minus one. At a fixed point with no empty list, all minima together and all maxima together satisfy forwardness. No feasible value was deleted. By the primitive completion argument of Section~11 the lists contain at most two values.
+
+\textbf{Why the window and entry scores differ.}
+Use the prime-length lift of Section~8. For two rules in the same lifted family let $g(U)$ be their score difference on $U$. Sum scores only when entering a new position, over all length-$n$ contexts. The difference equals
+\[
+ \sum_{U\in\Sigma^{n-1}} \#\{a\in\Sigma:a<\min U\}\,g(U).
+\]
+Both rules visit the same targets on each nonconstant circle if the minimum is never hidden. If it is hidden, temporarily use the same allowed offset in that window. The two adjacent steps remain charged, so restoring the actual choices changes only the entering score there. Each such circle corresponds to one pair $(U,a)$ with $a<\min U$. Constants cancel. The \supp{score-optimal}{full construction} also verifies the linked choices on the binary masks.
+
+\newpage
+\topic{A SECONDARY OBJECTIVE ON PAIRS OF WINDOWS}
+\section{Sensitivity to a single substitution}\label{sec:stab}
+On each 16-letter DNA window change any of its letters to any other. Across $48\cdot4^{16}=206\,158\,430\,208$ directed edits, count a \emph{move} when the start changes. Count a \emph{fragment loss} when the start changes or the text there changes. Keep the original uniform sliding count fixed.
+
+\begin{center}\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+$(w,k)$ & Rule & Moves & Fragment losses\\
+\midrule
+$(8,9)$ & Original & 48,321,083,772 & 123,627,697,518\\
+ & Stable position & \textbf{46,436,087,654} & 122,251,298,514\\
+ & Stable fragment & 46,602,703,342 & \textbf{122,148,917,390}\\
+$(16,1)$ & Original & 40,910,845,316 & 40,997,069,832\\
+ & Stable position & \textbf{37,670,233,440} & \textbf{37,756,457,956}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Bold counts are minima within the \supp{stability}{specified lists}. These lists intersect the original targets over both binary completions with at least two zeros, fix the constant and unique-minimum windows, then prune by forwardness. At width 16 three singleton choices force all three targets on the exceptional mask. There are 578,573,784 flexible DNA windows at width 8 and 815,727,654 at width 16.
+
+\textbf{Proof outline.}
+Fix the least letter and write $t_x$ for the fraction of fillings of mask $x$ choosing its high option. On an edge forbidding high then low, uniform fillings have uniform marginals, so $t_x\le t_y$. A change introducing a new lower letter at $j$ selects $j\bmod w$ and contains the edit. Each start occurs $16/w$ times, making the summed loss constant. Inside one mask the fragment loss includes every edit inside the original sample. A common choice attains this lower bound and incurs zero moves.
+
+For an edit between masks $x,y$ at the same minimum, list the four losses in low-low, low-high, high-low, high-high order as $a,c,d,e$. Write $s_x,s_y$ for binary choices. The loss is
+\[
+ a+(e-c)s_x+(c-a)s_y+(c+d-a-e)\,s_x(1-s_y).
+\]
+The checker verifies $c+d-a-e\ge0$ in every case. A common uniform threshold for the $t_x$ preserves forwardness and attains the lower bound $\max(0,t_x-t_y)$ on each high-low probability. Some threshold is therefore at least as good as the initial rule. A directed cut represents the resulting binary objective. Integral flows match all reported optimum values by weak duality. At width 16 the selected symbol is always a minimum, making the additional cost of text loss at an unchanged start constant in this family.
+
+\newpage
+\topic{EXACT COUNTS ON TWO PUBLIC REFERENCE FILES}
+\section{From individual choices to stored entries}\label{sec:data}
+We use the UCSC \href{https://hgdownload.soe.ucsc.edu/goldenPath/ce11/bigZips/}{roundworm ce11} and \href{https://hgdownload.soe.ucsc.edu/goldenPath/dm6/bigZips/}{fruit fly dm6} assemblies, treating records as linear and breaking at every non-ACGT symbol. Count the first position in each valid segment and every later change of position. Forwardness ensures each position is counted once. Results below use reference orientations at $(8,9)$. The supplementary tables also cover the reverse complements separately.
+
+\textbf{Avoiding runs.}
+Flag a selected fragment if it contains five identical consecutive letters. Section~\ref{sec:score} allows linked choices, enlarging the family in Section~10. Relative decreases from the original rule differ sharply by counting unit.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Input & Flagged windows & Flagged positions on entry\\
+\midrule
+Uniform DNA & 9.8724\% & 0.4636\%\\
+Roundworm & 9.0367\% & 0.2431\%\\
+Fruit fly & 9.5778\% & 0.3703\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two files contain 100,286,296 and 142,536,394 valid windows. Total emitted positions, including clean fragments, fell by 3,508 and 8,169. See the \supp{reference-evaluation}{reference benchmark} for file digests, count definitions and other lengths.
+
+\textbf{Preserving entries after an edit.}
+Use the separate stable-fragment rule from Section~\ref{sec:stab}. Try all substitutions on segments long enough for a window, resetting after each trial. An old entry is lost if the same position and text no longer occur together in the index. Many entries may be lost in one trial.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Input & Edits & Original losses & Revised losses & Decrease\\
+\midrule
+Roundworm & 300,859,203 & 503,797,838 & 503,681,494 & 0.02309\%\\
+Fruit fly & 427,719,072 & 716,304,174 & 716,037,352 & 0.03725\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $W$ windows and $P$ distinct stored starts, total losses are $(q-1)kP+E$ with $0\le E\le(q-1)(wP-W)$. Each internal substitution loses that entry. An external edit must hit all $h$ windows selecting it. They are consecutive and intersect in $w+k-h$ letters, leaving $w-h$ possible external sites. Sum using $\sum h=W$.
+
+The internal term accounted for over 95\% of original losses in each file. The \href{https://github.com/bjquinn/left-to-solve-biology/blob/24ee809fbb3f0e7099159a22c4078ec23e6a1c8f/stability/Census.md}{two counting methods} agree. These measurements concern exact pairs under isolated substitutions. They establish no gain in alignment sensitivity, speed or memory use.
 
 \newpage
 \topic{REPRODUCIBILITY AND SCOPE}
 \section{Replaying the evidence}\label{sec:replay}
-Use Python 3.12 with assertions enabled. The programs below use the standard library. The associated archive contains the inputs and SHA-256 checksums. The linked commits are fixed snapshots on the author's GitHub fork. Review of the mathematical reductions remains necessary even after a successful run.
+Use Python 3.12 with assertions enabled. The original certificate programs use the standard library. The \href{https://github.com/bjquinn/left-to-solve-biology/tree/24ee809fbb3f0e7099159a22c4078ec23e6a1c8f}{companion revision} fixes the programs and measured results used here. Its \href{https://github.com/bjquinn/left-to-solve-biology/blob/24ee809fbb3f0e7099159a22c4078ec23e6a1c8f/REPLAY.md}{replay guide} predates this integrated text. The long trace in Section~\ref{sec:infinite} requires Python-SAT. The reference experiments use Node.js, NumPy and separate reference downloads. Successful replay still requires a reader to check the mathematical reductions.
 
 \textbf{Counterexample.}
 Run \code{python -I counterexample-16-1/run.py} from the archive. The
 \repo{35fbcea2df232e981750e2eef93984af98b49af1}{2}{full reduction and certificate}
-specify every variable and row. The mask selecting base rows and the reverse unit propagation trace are embedded compressed data. No SAT solver is used in replay. The proof was found using Glucose via PySAT and shortened by tracing propagation reasons. The lower endpoint is $1010580545/8589934592$. The upper endpoint 1 follows from a constant-offset rule.
+specify every variable and row. The mask selecting base rows and the reverse unit propagation trace are embedded compressed data. No SAT solver is used in replay. The proof was found using Glucose via PySAT and shortened by tracing propagation reasons. The lower endpoint is $1010580545/8589934592$. The original upper endpoint 1 is trivial. Section~\ref{sec:binary} improves it.
 
 \textbf{Families.}
 Run \code{python -I check\_choices.py} beside the three option files. The optional \code{switches.py} regenerates them from the three seed tables. The
@@ -271,16 +467,16 @@ also verifies its single rule by integer-weighted enumeration. For $(11,12)$, se
 \href{https://github.com/lefttosolve-bio/left-to-solve-biology/pull/46}{the contribution by sobrien032}.
 
 \textbf{Other checks.}
-Run \code{python -I run\_bias.py} and \code{python -I check\_run\_bias.py} for Section 6. The separate proofs for
+Run \code{python -I run\_bias.py} and \code{python -I check\_run\_bias.py} for Section 10. The separate proofs for
 \repo{e0685d5e7f6b0992f1c53ce09c0678b4986bb88a}{4}{$(10,11)$} and
 \repo{3ddc8a50d68bd67ca727df75a6adacc54ce485de}{5}{$(12,13)$}
 are supplied with their own \code{run.py} scripts. The former checks 154 ordered spacing lists. The latter includes a 2,354-entry tie table and checks 308,684 boundary representatives. The reductions in their accompanying notes explain the coverage.
 
 \textbf{Open question.}
-Does equality hold for DNA whenever $w\ge2$ and $k=1+mw$ with $m\ge1$? The target criterion separates finding the targets from testing them. It supplies neither a universal choice of targets nor an answer for all composite lengths.
+Does equality hold for DNA whenever $w\ge2$ and $k=1+mw$ with $m\ge1$? The target criterion separates finding the targets from testing them. The general construction remains open.
 
 \textbf{Disclosure.}
-This is a working draft under a contributor handle. OpenAI Codex (GPT-6) was used extensively for mathematical reasoning, program generation, computational checks and drafting. The checks reported here are local. They do not constitute independent peer review or a formal proof in Lean.
+This is a working draft under a contributor handle. OpenAI Codex (GPT-6) was used extensively for mathematical reasoning, program generation, computational checks and drafting. These are author checks. Independent review and Lean formalization remain outstanding.
 
 \begingroup\raggedright
 \begin{thebibliography}{1}

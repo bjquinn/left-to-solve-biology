@@ -37,9 +37,11 @@ With eight overlapping choices of a nine-letter fragment, we can choose differen
 
 Open the HTML files locally after downloading the replay package. These measurements establish no improvement in search speed or accuracy.
 
-## Fifteen overlapping 16-mers
+## Exact density for fifteen overlapping 16-mers
 
-A [new construction and two checks](length-31/) narrow the possible density at (15,16) to an interval of width less than **3.68 × 10⁻¹³** on uniform DNA. The rule misses the lower bound on 31 binary circles. The note gives their exact contribution for every alphabet size. Exact attainment at this pair remains open in this work.
+The [new rule](evidence-15-16/) attains the bound on all 69,273,666 nonconstant binary circles. On uniform DNA it moves 446,292,195,331,682,704 times across all 4³¹ contexts. See the [second check, the repair and the result for unequal frequencies](optimal-31/). This supersedes the [earlier upper bound](length-31/).
+
+For correlated letters we give [a simple rule with a provable gap](optimal-31/Repeated.md) at every width when the sample length is one more than a multiple of the width. It attains the optimum through second order as the repeat probability tends to one. This supplement postdates the PDFs.
 
 ## Evidence on Left to Solve
 
@@ -54,8 +56,9 @@ Each pair gives the number of possible starts and the length of the chosen fragm
 | (12,13) | [Optimal ordered-token rule with tie table](evidence-12-13/) | Candidate #6448 |
 | (13,14) | [Optimal rule using visible gaps](evidence-13-14/) | Candidate #6514 |
 | (14,15) | [Exact weighted enumeration of every binary mask](evidence-14-15/) | Candidate #6565 |
+| (15,16) | [Exact density with a shared lookup tree](evidence-15-16/) | Candidate #6841 |
 
-See the [problem](https://lefttosolve.com/biology/p/minimizer-density-lower-bound-dna), [team board](https://lefttosolve.com/api/desk/board?problem=minimizer-density-lower-bound-dna&since=6441), and [unchanged candidate commits](REPLAY.md). The six numbered candidates await a separate contributor’s check. The check of the original (8,9) submission covers that submission only. We have not established priority for individual cases. [PR #477](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/477) also gives (6,13) and (11,12). The latter is used here to study flexibility with our own seed. The full question for samples longer than one letter remains open in this draft.
+See the [problem](https://lefttosolve.com/biology/p/minimizer-density-lower-bound-dna), [team board](https://lefttosolve.com/api/desk/board?problem=minimizer-density-lower-bound-dna&since=6441), and [unchanged candidate commits](REPLAY.md). The seven numbered candidates await a separate contributor’s check. The check of the original (8,9) submission covers that submission only. We have not established priority for individual cases. [PR #477](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/477) also gives (6,13) and (11,12). The latter is used here to study flexibility with our own seed. The full question for samples longer than one letter remains open in this draft.
 
 The [composite-length argument](extensions/Composite.md) treats short periods separately. Further checks cover [length 27](length-27/) and [length 29](length-29/). The minimum-mask construction builds on [sobrien032’s PR #46](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/46). The historical search notes use reference digits from [sobrien032’s PR #107](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/107).
 

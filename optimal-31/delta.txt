@@ -1,0 +1,2 @@
+Changed masks 17000 affected binary circles 14015
+Corrected binary circles 31 binary moves saved 38 DNA moves saved 1696740

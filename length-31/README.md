@@ -1,5 +1,7 @@
 # A forward sampler for fifteen overlapping 16-mers
 
+**Update.** The [exact table](../evidence-15-16/) now resolves all 31 exceptions. The [comparison](../optimal-31/) checks every affected circle. This note preserves the earlier calculation.
+
 Research note by bjquinn, 13 December 2026. Independent review is pending.
 
 If we slide one letter along a DNA sequence, how often must a rule choose a new fragment? We give an explicit rule whose density on uniformly random DNA falls within **3.68 × 10⁻¹³** of the [Kille et al. lower bound](https://doi.org/10.1093/bioinformatics/btae736). We leave exact attainment open at this pair. Our [counterexample at (16,1)](../counterexample-16-1/) concerns different parameters.

@@ -18,7 +18,17 @@ Start with the [illustrated overview](DNA-in-one-page.pdf) or [fourth draft](For
 
 To build the documents, use `tectonic main.tex` with a TeX bundle and `python -I overview.py` with ReportLab installed. The latter checks the illustrated example and writes to output/pdf/. Neither renderer is needed to verify the proofs. The fourth draft links to an earlier fixed revision containing the same computational evidence.
 
-## Fifteen choices at length 31
+## Exact solution for fifteen choices at length 31
+
+[The certificate](evidence-15-16/) and [separate checks](optimal-31/) replace the earlier upper bound. The first program is the standalone submission. Each other program is optional. Node.js needs space for a 1 GiB table. The Python programs use only the standard library.
+
+    python -I -B evidence-15-16/run.py
+    node optimal-31/direct.mjs
+    python -I -B optimal-31/delta.py
+    python -I -B optimal-31/markov.py
+    python -I -B optimal-31/repeated.py
+
+## Earlier upper bound at length 31
 
 See [the proof and two output logs](length-31/). The first command runs a standalone Python check on a shared tree. The second uses only Node.js built-ins and expands the table in memory. It needs a 1 GiB buffer. It lists 31 exceptional binary circles. This is an upper bound on the optimum.
 
@@ -176,3 +186,4 @@ The additional log files are extensions/checks.txt and the logs in length-27/. T
 * evidence-12-13 https://github.com/bjquinn/left-to-solve-biology/tree/3ddc8a50d68bd67ca727df75a6adacc54ce485de/evidence/minimizer-density-lower-bound-dna/bjquinn-5
 * evidence-13-14 https://github.com/bjquinn/left-to-solve-biology/tree/e2e5f69792ec83087f258fd8bc23ad96d5872126/evidence/minimizer-density-lower-bound-dna/bjquinn-6
 * evidence-14-15 https://github.com/bjquinn/left-to-solve-biology/tree/d3a6c75e963fe16ed8178b89dc902e49e8334e65/evidence/minimizer-density-lower-bound-dna/bjquinn-7
+* evidence-15-16 https://github.com/bjquinn/left-to-solve-biology/tree/9cd97bf5ecad5838eeabe361ffec2ee609e02096/evidence/minimizer-density-lower-bound-dna/bjquinn-8

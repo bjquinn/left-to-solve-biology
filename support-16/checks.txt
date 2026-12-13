@@ -1,0 +1,44 @@
+Local checks on 13 December 2026. External review pending.
+
+python -I obstruction.py
+base clauses used 559613 contradiction at deduction 8405
+The 89-unit budget is impossible under the stated conditions.
+
+python -I counts.py
+Other letters 2 target 62
+r 3 all 6 witnesses preserved 2 all repeated 0
+r 4 all 14 witnesses preserved 10 all repeated 6
+r 5 all 30 witnesses preserved 26 all repeated 20
+r 6 all 62 witnesses preserved 58 all repeated 50
+r 7 all 126 witnesses preserved 122 all repeated 112
+Other letters 3 target 540
+r 3 all 6 witnesses preserved 0 all repeated 0
+r 4 all 36 witnesses preserved 6 all repeated 0
+r 5 all 150 witnesses preserved 72 all repeated 0
+r 6 all 540 witnesses preserved 366 all repeated 90
+r 7 all 1806 witnesses preserved 1440 all repeated 630
+alphabet 2 extra 1 charged 15423 inputs 131072
+alphabet 3 extra 65 charged 15193028 inputs 129140163
+alphabet 4 extra 794 charged 2021161878 inputs 17179869184
+
+python -I crosscheck.py
+Mask and threshold sets match in all 18073 cases
+
+python -I screen.py
+symbols 3 number of supports 4 windows per support 2014286
+symbols 4 number of supports 1 windows per support 18721535
+windows tested 26778679 unrestricted 4268188617 out of 4294967296
+fraction tested 0.006234897067770362
+
+python -I demo.py
+Control disagreement {'mask': '0000000000000111', 'first': ('AAAAAAAAAAAAACGT', 13), 'second': ('AAAAAAAAAAAAAGCT', 14), 'thresholds': [14]}
+table agrees on ACG with anchor A
+table agrees on ACT with anchor A
+table agrees on AGT with anchor A
+table agrees on CGT with anchor C
+table agrees on ACGT with anchor A
+
+node audit.mjs
+{ b: 2, count: 2014286 }
+{ b: 3, count: 18721535 }
+Independent window count 26778679

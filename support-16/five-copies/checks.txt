@@ -1,0 +1,28 @@
+Local checks on 13 December 2026. External review pending.
+
+python -I obstruction.py
+base clauses used 492489 contradiction at deduction 10554
+The 89-unit budget is impossible under the stated conditions.
+
+python -I crosscheck.py
+Mask and threshold sets match in all 16713 cases
+
+python -I screen.py
+symbols 3 number of supports 4 windows per support 1914222
+symbols 4 number of supports 1 windows per support 17705689
+windows tested 25362577 unrestricted 4269604719 out of 4294967296
+fraction tested 0.00590518512763083
+
+python -I demo.py
+Control disagreement {'mask': '0000000000000111', 'first': ('AAAAAAAAAAAAACGT', 13), 'second': ('AAAAAAAAAAAAAGCT', 14), 'thresholds': [14]}
+table agrees on ACG with anchor A
+table agrees on ACT with anchor A
+table agrees on AGT with anchor A
+table agrees on CGT with anchor C
+table agrees on ACGT with anchor A
+
+node audit.mjs
+shared masks 16713
+{ b: 2, count: 1914222 }
+{ b: 3, count: 17705689 }
+Independent window count 25362577

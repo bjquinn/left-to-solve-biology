@@ -4,6 +4,8 @@
 
 [One-page illustrated introduction](DNA-in-one-page.pdf) · [Research paper](Forward-Sampling.pdf) · [Complete replay package](downloads/Forward-Sampling-Research.zip) · [LaTeX source](main.tex)
 
+**A test for better width-16 DNA rules.** [Proof and screening tool](support-16/) · [Five-copy variant](support-16/five-copies/). The second test compares choices on 25,362,577 distinct sixteen-letter windows, about 0.59% of all possible windows. A forward sampler passing those comparisons cannot beat the public table, even with complete freedom on the remaining windows subject to forwardness. A disagreement is necessary to improve the count. The unrestricted gap remains 788 changes.
+
 **An infinite family.** [A separate proof for widths 16, 33, 50, 67 and every further step of 17](multiples-of-17/) gives strict gaps with single-letter samples. The argument works on every alphabet of at least two letters. The long proof replay needs python-sat.
 
 **Which letter should take priority?** [Weighted result and code](weighted-16/). For independent DNA letters each occurring with probability at least 20%, checking the rarer letters first is optimal among all width-16 rules that see just the highest-priority letter present and its positions. This supplement also settles the corresponding uniform five-letter problem in the same family.

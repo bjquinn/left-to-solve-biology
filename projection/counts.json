@@ -1,0 +1,122 @@
+[
+  {
+    "kind": "seed",
+    "split": "AC|GT",
+    "contexts": 17179607040,
+    "mixedExtra": 792,
+    "projectionExtra": 5322672942,
+    "paired": 5322672150
+  },
+  {
+    "kind": "seed",
+    "split": "AG|CT",
+    "contexts": 17179607040,
+    "mixedExtra": 792,
+    "projectionExtra": 5506895766,
+    "paired": 5506894974
+  },
+  {
+    "kind": "seed",
+    "split": "AT|CG",
+    "contexts": 17179607040,
+    "mixedExtra": 792,
+    "projectionExtra": 5507190152,
+    "paired": 5507189360
+  },
+  {
+    "kind": "seed",
+    "split": "A|CGT",
+    "contexts": 17050729020,
+    "mixedExtra": 729,
+    "projectionExtra": 729,
+    "paired": 0
+  },
+  {
+    "kind": "seed",
+    "split": "C|GT",
+    "contexts": 129009090,
+    "mixedExtra": 64,
+    "projectionExtra": 64,
+    "paired": 0
+  },
+  {
+    "kind": "stable",
+    "split": "AC|GT",
+    "contexts": 17179607040,
+    "mixedExtra": 792,
+    "projectionExtra": 4979432238,
+    "paired": 4979431446
+  },
+  {
+    "kind": "stable",
+    "split": "AG|CT",
+    "contexts": 17179607040,
+    "mixedExtra": 792,
+    "projectionExtra": 5162745574,
+    "paired": 5162744782
+  },
+  {
+    "kind": "stable",
+    "split": "AT|CG",
+    "contexts": 17179607040,
+    "mixedExtra": 792,
+    "projectionExtra": 5163010854,
+    "paired": 5163010062
+  },
+  {
+    "kind": "stable",
+    "split": "A|CGT",
+    "contexts": 17050729020,
+    "mixedExtra": 729,
+    "projectionExtra": 729,
+    "paired": 0
+  },
+  {
+    "kind": "stable",
+    "split": "C|GT",
+    "contexts": 129009090,
+    "mixedExtra": 64,
+    "projectionExtra": 64,
+    "paired": 0
+  },
+  {
+    "kind": "alternate",
+    "split": "AC|GT",
+    "contexts": 17179607040,
+    "mixedExtra": 792,
+    "projectionExtra": 4979432206,
+    "paired": 4979431414
+  },
+  {
+    "kind": "alternate",
+    "split": "AG|CT",
+    "contexts": 17179607040,
+    "mixedExtra": 792,
+    "projectionExtra": 5162745576,
+    "paired": 5162744784
+  },
+  {
+    "kind": "alternate",
+    "split": "AT|CG",
+    "contexts": 17179607040,
+    "mixedExtra": 792,
+    "projectionExtra": 5163010860,
+    "paired": 5163010068
+  },
+  {
+    "kind": "alternate",
+    "split": "A|CGT",
+    "contexts": 17050729020,
+    "mixedExtra": 729,
+    "projectionExtra": 729,
+    "paired": 0
+  },
+  {
+    "kind": "alternate",
+    "split": "C|GT",
+    "contexts": 129009090,
+    "mixedExtra": 64,
+    "projectionExtra": 64,
+    "paired": 0
+  }
+]

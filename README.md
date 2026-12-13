@@ -4,6 +4,8 @@
 
 [One-page illustrated introduction](DNA-in-one-page.pdf) · [Research paper](Forward-Sampling.pdf) · [Complete replay package](downloads/Forward-Sampling-Research.zip) · [LaTeX source](main.tex)
 
+**Grouping the letters.** [Identity, proof and experiments](projection/). Sorting choices by rank gives a necessary condition on any improvement, even when every decision can change. The optimum is exactly 2,021,161,878 for a broader class that includes a rule that escapes both earlier support tests. The unrestricted gap stays open.
+
 **How far away is a better width-16 rule?** [Bound, proof and test](edit-bound/). A forward rule that beats our table must change at least 194 decisions among 4,357,386 specified inputs, about 0.1% of all windows. Reaching the current lower bound would require at least 200,191 such differences. The gap of 788 charges stays open.
 
 **What survives a one-letter edit?** [Proof, results and code](stability/) · [Offline demo](stability/Explore.html). The new rules minimize single-edit losses within specified choice lists at fixed uniform density. For nine-letter samples, fragment losses fell by 1.20% relative to the original on uniform windows. [Counting distinct stored entries across 728,578,275 isolated edits](stability/Census.md) gave decreases of only 0.023% and 0.037%. Over 95% of the original losses came from edits inside the stored text. A separate width-16 example evades both screening tests while tying the known count.

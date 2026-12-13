@@ -1,0 +1,28 @@
+Checks by the author on 13 December 2026.
+
+python -I -B verify.py
+Seed 2021161878 charges. Only exceptional binary mask 18725
+Layer 2 rows 3315 other masks requiring two-charge check 483
+Concrete windows tested 295686
+Certified changes per saved charge 48406250/250001
+Layer 3 rows 2042 other masks requiring two-charge check 310
+Concrete windows tested 4061700
+Certified changes per saved charge 259209877/1000004
+Minimum number of changed windows for a strict improvement 194
+
+python -I -B audit.py
+Layer 2 active circles 1694 windows 295686 nonconstant seed charges 15177604 payment 193625000 unit 1000004
+Layer 3 active circles 1166 windows 4061700 nonconstant seed charges 2005968849 payment 259209877 unit 1000004
+Any gain of one or more requires at least 194 changed entries.
+
+python -I -B screen.py --demo
+Layer 2 checked windows 295686 first possible gain needs 194 full layer gain needs 12005
+Layer 3 checked windows 4061700 first possible gain needs 260 full layer gain needs 188186
+Total tested 4357386 among 4294967296
+Upper bound with 193 changed entries in layer 2 and 259 in layer 3 0
+select {'windows': {2: 295686, 3: 4061700}, 'differences': {2: 0, 3: 0}, 'max_gain': 0}
+alternate {'windows': {2: 295686, 3: 4061700}, 'differences': {2: 24651, 3: 331191}, 'max_gain': 788}
+
+Regeneration with Python 3.12, highspy 1.16.1 and NumPy 2.2.6
+SHA-256 a53026c5f3d853e9465831c9d432e1b72fc0ed67b0efa3040a945dc8b92d2b71  layer-2.xz reproduced byte for byte
+SHA-256 d7f681497b8018acaddee683538b0dabee170f2f4e3395e82535cc91d4f68b54  layer-3.xz reproduced byte for byte

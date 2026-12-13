@@ -26,6 +26,14 @@ The choice checker verifies 321091678, 2933666758 and 734406335048 independent b
 
 The function pick(window,C) in run_bias.py uses the bytes of options-8-9.bin to avoid selecting a 9-mer with a run of five identical letters when the other option is clean. Each of the two counting scripts reproduces the reduction from 78992294 to 73724118 flagged windows out of 4294967296. A flagged window is not a count of unique sampled sites. This is an exact calculation on the uniform model, without a claim about measured genome-index performance.
 
+## Distance from the width-16 rule
+
+The [new distance bound](edit-bound/) uses the original binary contradiction and the reference table verified above. Run the following with Python 3.10 or later and assertions enabled. These use only the standard library. The optional discovery program needs additional packages and is described in the note.
+
+    python -I -B edit-bound/verify.py
+    python -I -B edit-bound/audit.py
+    python -I -B edit-bound/screen.py --demo
+
 ## Single-letter edits
 
 For the [proof and results](stability/) use Python 3.10 or later with assertions on. The two checks need only the standard library.

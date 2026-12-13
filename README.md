@@ -1,6 +1,6 @@
 # When the necklace bound fails for forward sampling
 
-**Austin Quinn (primary author) · BJ Quinn (secondary contributor) · Working draft 5 · 13 December 2026**
+**Austin Quinn (primary author) · BJ Quinn (secondary contributor) · Working draft 5.2 · 13 December 2026**
 
 [Illustrated overview](DNA-in-one-page.pdf) · [Paper](Forward-Sampling.pdf) · [Complete replay package](downloads/Forward-Sampling-Research.zip) · [Reproduce the results](REPLAY.md)
 
@@ -43,6 +43,10 @@ The [five-letter supplement](five-letters/) determines the exact minimum on DNA.
 ## When one letter dominates
 
 [The earlier proof and experiments](skew-16/) extend the weighted analysis. When a single letter approaches probability one, we determine the leading term of the minimum excess over the weighted lower bound for **all** forward rules. In a 70%, 10%, 10%, 10% model, that rule saves about one move per 273 billion shifts compared with the earlier table. It also improves our previous count on every uniform alphabet of seven or more symbols. The four-letter uniform gap stays open.
+
+## How many choices can vary independently?
+
+The [independent choices supplement](independent/) proves the precise maximum within five fixed families. At (8,9), 416,557,636 decisions can be made independently while preserving uniform optimality. At (15,16) the new maximum within the specified lists is 75,498,918,114,901,232. The note includes a small compressed table, two counting methods and an application to a synthetic input model. These maxima depend on the allowed lists.
 
 ## What changes in an index?
 
@@ -87,6 +91,10 @@ See the [problem](https://lefttosolve.com/biology/p/minimizer-density-lower-boun
 The [composite-length argument](extensions/Composite.md) treats short periods separately. Further checks cover [length 27](length-27/) and [length 29](length-29/). The minimum-mask construction builds on [sobrien032’s PR #46](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/46). The historical search notes use reference digits from [sobrien032’s PR #107](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/107).
 
 ## Files and provenance
+
+[Manuscript source and standalone counterexample checker](downloads/Forward-Sampling-arXiv.zip) · [Form text](downloads/Submission-fields.txt)
+
+Draft 5.2 specifies that the target argument in Section 7 applies to selectors attaining the necklace bound, and makes the width assumptions explicit. The proof and counts for the counterexample are unchanged. The manuscript package is prepared for author review. Its presence here does not establish an arXiv deposit.
 
 [Paper source](main.tex) · [LaTeX download](downloads/Forward-Sampling-TeX.zip) · [Overview source](overview.py) · [Checksums](SHA256SUMS) · [First replay log](replication-log.txt)
 

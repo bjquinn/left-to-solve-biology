@@ -12,16 +12,16 @@ pdfsubject={Primary author Austin Quinn. Secondary contributor BJ Quinn.}}
 \newcommand{\topic}[1]{\noindent{\small\color{teal}\sffamily\bfseries #1}\par\medskip}
 \newcommand{\code}[1]{\texttt{\small #1}}
 \newcommand{\repo}[3]{\href{https://github.com/bjquinn/left-to-solve-biology/tree/#1/evidence/minimizer-density-lower-bound-dna/bjquinn-#2}{#3}}
-\newcommand{\supp}[2]{\href{https://github.com/bjquinn/left-to-solve-biology/tree/2d5df8659361301ab928219468d325edae1d5402/#1/}{#2}}
+\newcommand{\supp}[2]{\href{https://github.com/bjquinn/left-to-solve-biology/tree/0ddf12c4214fb7871e1172b9a180b75233ee1c91/#1/}{#2}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt plus 1pt minus 1pt}
 \setlength{\emergencystretch}{1em}
 \raggedbottom
 \pagestyle{myheadings}
-\markboth{Forward sampling}{\small\color{ink}\sffamily FORWARD SAMPLING\hfill Draft 5\qquad}
+\markboth{Forward sampling}{\small\color{ink}\sffamily FORWARD SAMPLING\hfill Draft 5.2\qquad}
 \begin{document}
 \thispagestyle{plain}
-\topic{COMBINATORIAL BIOINFORMATICS \quad / \quad WORKING DRAFT}
+\topic{COMBINATORIAL BIOINFORMATICS \quad / \quad WORKING DRAFT 5.2}
 {\color{ink}\LARGE\bfseries When the necklace bound fails for forward sampling\par}
 \smallskip
 {\large A strict gap, exact constructions and stability under edits\par}
@@ -32,7 +32,7 @@ pdfsubject={Primary author Austin Quinn. Secondary contributor BJ Quinn.}}
 Kille et al.\ conjectured that a forward sampler can attain the necklace lower bound whenever $k\equiv 1\bmod w$. We give a computer-assisted counterexample at $(w,k)=(16,1)$ and extend it to all $(17s-1,1)$ for $s\ge1$. At width 16 the exact binary minimum is 15,423 charges on $2^{17}$ inputs. Over DNA we bound the minimum within 788 charges on $4^{17}$ inputs. For longer fragments we construct families attaining the bound, including $(15,16)$. We also determine the binary optimum at width 16 for every independent letter bias and give bounds for correlated inputs. The general case $k>1$ remains open here.
 
 \section{The question and the obstruction}
-A sampler chooses one of $w$ adjacent length-$k$ substrings. Let $n=w+k$, $|\Sigma|=q\ge2$, and $f:\Sigma^{n-1}\to\{0,\ldots,w-1\}$ be the chosen starting offset. For a length-$n$ word with prefix $U$ and suffix $V$ of length $n-1$, the absolute advance is $J=1+f(V)-f(U)$. Forwardness requires $J\ge0$. The uniform density $d(f)$ is the number of words with $J>0$ divided by $q^n$.
+For $w\ge2$ and $k\ge1$ a sampler chooses one of $w$ adjacent length-$k$ substrings. Let $n=w+k$, $|\Sigma|=q\ge2$, and $f:\Sigma^{n-1}\to\{0,\ldots,w-1\}$ be the chosen starting offset. For a length-$n$ word with prefix $U$ and suffix $V$ of length $n-1$, the absolute advance is $J=1+f(V)-f(U)$. Forwardness requires $J\ge0$. The uniform density $d(f)$ is the number of words with $J>0$ divided by $q^n$.
 
 Partition the words into rotation classes, or necklaces. A class of least period $p$ has $p$ distinct words. Its advances sum to $p$ by telescoping and each is at most $w$. Writing $M_q(p)$ for the number of primitive necklaces of length $p$, we recover the bound of Kille et al.~\cite{kille}
 \[
@@ -184,9 +184,9 @@ Average this inequality over fillings of each mask circle and sum over circles. 
 \newpage
 \topic{A CONSTRUCTION PRINCIPLE}
 \section{Choosing targets before choosing offsets}\label{sec:choose}
-Let $n>w$ be prime. On each nonconstant circle specify $c=\ceil{n/w}$ target positions, consistently under rotation, with cyclic gaps at most $w$. For a window $U$ form a list $L(U)$ of offsets $0\le i<w$ whose position is a target in \emph{every} nonconstant completion $Ua$, $a\in\Sigma$. Index each completion from zero. A constant completion imposes no constraint. Lists may be narrowed further to impose prescribed choices.
+Let $n$ be prime and $2\le w<n$. On each nonconstant circle specify $c=\ceil{n/w}$ target positions, consistently under rotation, with cyclic gaps at most $w$. For a window $U$ form a list $L(U)$ of offsets $0\le i<w$ whose position is a target in \emph{every} nonconstant completion $Ua$, $a\in\Sigma$. Index each completion from zero. A constant completion imposes no constraint. Lists may be narrowed further to impose prescribed choices.
 
-Every optimal forward selector yields such targets. Along a nonconstant circle the positive advances sum to $n$, so before the full turn the successive distinct positions occur in strict circular order. Conversely, a forward choice from every list visits at most $c$ distinct positions, and the same sum forces at least $c$ visits. It is therefore optimal.
+Every forward selector attaining the necklace bound yields such targets. Along a nonconstant circle the positive advances sum to $n$, so before the full turn the successive distinct positions occur in strict circular order. Conversely, a forward choice from every list visits at most $c$ distinct positions, and the same sum forces at least $c$ visits. It is therefore optimal.
 
 \begin{lemma}\label{lem:two}
 Every list has at most two entries. The same bound holds for targets in any block of $w$ positions of a nonconstant circle.
@@ -252,7 +252,7 @@ $(11,12)$ & 139,902 & 734,406,335,048 & 364,723 & $573658240579/4398046511104$\\
 For each row this gives at least $2^F$ distinct optimal DNA selectors. The claim counts functions on windows, without identifying alphabet permutations. There is no claim that every optimum can be obtained this way.
 
 \textbf{Independent algorithm.}
-The attached choice tables store the lower and upper permitted offsets in the high and low nibbles of each byte. The second checker does not reconstruct targets. For every binary necklace except the all-one necklace, it evaluates every rotation in a least period. It permits all $w$ values when the full minimum disappears. Fix the initial offset and store, for each current offset $y$, the maximum accumulated charges on paths ending there. Each step checks $\max x\le 1+\min y$ across the two consecutive sets and updates
+The companion choice tables store the lower and upper permitted offsets in the high and low nibbles of each byte. The second checker does not reconstruct targets. For every binary necklace except the all-one necklace, it evaluates every rotation in a least period. It permits all $w$ values when the full minimum disappears. Fix the initial offset and store, for each current offset $y$, the maximum accumulated charges on paths ending there. Each step checks $\max x\le 1+\min y$ across the two consecutive sets and updates
 \[
  D_{\mathrm{new}}(y)=\max_x\bigl(D(x)+{\bf1}_{x\ne y+1}\bigr).
 \]
@@ -292,7 +292,7 @@ The example separates the density objective from a sequence preference. A unifor
 \newpage
 \topic{EXTENSION TO COMPOSITE LENGTHS}
 \section{Short periods and independent choices}
-The target test extends to arbitrary $n>w$ if very short periods are treated separately. Specify $\ceil{p/w}$ target residues modulo each least period $p$, with gaps at most $w$. Repeat these marks every $p$ positions, and again take lists of offsets marked in every completion. This definition includes constants, for which every position is marked.
+The target test extends to arbitrary $n>w\ge2$ if very short periods are treated separately. Specify $\ceil{p/w}$ target residues modulo each least period $p$, with gaps at most $w$. Repeat these marks every $p$ positions, and again take lists of offsets marked in every completion. This definition includes constants, for which every position is marked.
 
 \begin{theorem}
 For each class with $2p<w$, fix a pattern of allowed offsets around its period, with one advance of size $p$ and all others zero. Restrict its windows to these values. The inequalities of Theorem~\ref{thm:criterion}, with nonempty lists, are necessary and sufficient for extension to an optimum with the given targets and patterns. Theorem~\ref{thm:switch} holds for the restricted lists.
@@ -447,7 +447,7 @@ Fruit fly & 427,719,072 & 716,304,174 & 716,037,352 & 0.03725\%\\
 \end{center}
 For $W$ windows and $P$ distinct stored starts, total losses are $(q-1)kP+E$ with $0\le E\le(q-1)(wP-W)$. Each internal substitution loses that entry. An external edit must hit all $h$ windows selecting it. They are consecutive and intersect in $w+k-h$ letters, leaving $w-h$ possible external sites. Sum using $\sum h=W$.
 
-The internal term accounted for over 95\% of original losses in each file. The \href{https://github.com/bjquinn/left-to-solve-biology/blob/2d5df8659361301ab928219468d325edae1d5402/stability/Census.md}{two counting methods} agree. These measurements concern exact pairs under isolated substitutions. They establish no gain in alignment sensitivity, speed or memory use.
+The internal term accounted for over 95\% of original losses in each file. The \href{https://github.com/bjquinn/left-to-solve-biology/blob/0ddf12c4214fb7871e1172b9a180b75233ee1c91/stability/Census.md}{two counting methods} agree. These measurements concern exact pairs under isolated substitutions. They establish no gain in alignment sensitivity, speed or memory use.
 
 \newpage
 \topic{UNEQUAL LETTER FREQUENCIES}
@@ -507,7 +507,7 @@ The earlier table failed on 31 binary circles. A search reopening ties near thes
 \newpage
 \topic{CORRELATED INPUTS}
 \section{A bound for sequences with repeated letters}
-Start uniformly on $q$ letters. At each step repeat with probability $p$, otherwise choose uniformly among the other letters. This source need not give equal mass to rotations. For $k=w+1$ let $C_h$ sum the charges over placements of $h$ changes among the $2w$ gaps, averaging over the $q(q-1)^h$ possible lists of run labels. Then $d(p)=\sum_h C_h(1-p)^hp^{2w-h}$.
+Fix $w\ge2$. Start uniformly on $q\ge 2$ letters. At each step repeat with probability $p$, otherwise choose uniformly among the other letters. This source need not give equal mass to rotations. For $k=w+1$ let $C_h$ sum the charges over placements of $h$ changes among the $2w$ gaps, averaging over the $q(q-1)^h$ possible lists of run labels. Then $d(p)=\sum_h C_h(1-p)^hp^{2w-h}$.
 
 \textbf{Through three changes.}
 Put $N=\binom{w-1}2$, $R=\binom{2w-1}2+N$, $K=R-(3N+w)/2$ and $\theta=(q-2)/(q-1)^2$. For any deterministic forward rule,
@@ -530,10 +530,10 @@ The construction is within 2.62 expected moves per million shifts of optimal in 
 \newpage
 \topic{REPRODUCIBILITY AND SCOPE}
 \section{Replaying the evidence}\label{sec:replay}
-Use Python 3.12 with assertions enabled. The original certificate programs use the standard library. The \href{https://github.com/bjquinn/left-to-solve-biology/tree/2d5df8659361301ab928219468d325edae1d5402}{companion revision} fixes the programs and measured results used here. Its \href{https://github.com/bjquinn/left-to-solve-biology/blob/2d5df8659361301ab928219468d325edae1d5402/REPLAY.md}{replay guide} lists the checks by topic. The long trace in Section~\ref{sec:infinite} requires Python-SAT. The reference experiments use Node.js, NumPy and separate reference downloads. Successful replay still requires a reader to check the mathematical reductions.
+Use Python 3.12 with assertions enabled. The original certificate programs use the standard library. The \href{https://github.com/bjquinn/left-to-solve-biology/tree/0ddf12c4214fb7871e1172b9a180b75233ee1c91}{companion revision} fixes the programs and measured results used here. Its \href{https://github.com/bjquinn/left-to-solve-biology/blob/0ddf12c4214fb7871e1172b9a180b75233ee1c91/REPLAY.md}{replay guide} lists the checks by topic. The long trace in Section~\ref{sec:infinite} requires Python-SAT. The reference experiments use Node.js, NumPy and separate reference downloads. Successful replay still requires a reader to check the mathematical reductions.
 
 \textbf{Counterexample.}
-Run \code{python -I counterexample-16-1/run.py} from the archive. The
+Run \code{python -I anc/run.py} in the upload package. In the repository the same file is in \code{counterexample-16-1/}. The
 \repo{35fbcea2df232e981750e2eef93984af98b49af1}{2}{full reduction and certificate}
 specify every variable and row. The mask selecting base rows and the reverse unit propagation trace are embedded compressed data. No SAT solver is used in replay. The proof was found using Glucose via PySAT and shortened by tracing propagation reasons. The lower endpoint is $1010580545/8589934592$. The original upper endpoint 1 is trivial. Section~\ref{sec:binary} improves it.
 
@@ -551,11 +551,14 @@ Run \code{python -I run\_bias.py} and \code{python -I check\_run\_bias.py} for S
 \repo{3ddc8a50d68bd67ca727df75a6adacc54ce485de}{5}{$(12,13)$}
 are supplied with their own \code{run.py} scripts. The former checks 154 ordered spacing lists. The latter includes a 2,354-entry tie table and checks 308,684 boundary representatives. The reductions in their accompanying notes explain the coverage.
 
+\textbf{Related work.}
+The mod-minimizer of Groot Koerkamp and Pibiri~\cite{mod} uses modular offsets to reduce density for long samples. Groot Koerkamp~\cite{two} studies exact attainment for $w=2$ via independent sets in de Bruijn graphs. Our obstruction uses $w=16$ and $k=1$.
+
 \textbf{Open question.}
 Does equality hold for DNA whenever $w\ge2$ and $k=1+mw$ with $m\ge1$? A general construction remains open.
 
 \textbf{Disclosure.}
-OpenAI Codex (GPT-6) was used extensively for mathematical reasoning, program generation, computational checks and drafting. Separate contributors replayed the eight \href{https://github.com/bjquinn/left-to-solve-biology/tree/2d5df8659361301ab928219468d325edae1d5402#evidence-on-left-to-solve}{submitted certificates}. This paper and the additional results have no peer review or Lean formalization.
+OpenAI Codex (GPT-6) was used extensively for mathematical reasoning, program generation, computational checks and drafting. Separate contributors replayed the eight \href{https://github.com/bjquinn/left-to-solve-biology/tree/0ddf12c4214fb7871e1172b9a180b75233ee1c91#evidence-on-left-to-solve}{submitted certificates}. This paper and the additional results have no peer review or Lean formalization.
 
 \begingroup\raggedright
 \begin{thebibliography}{1}
@@ -564,6 +567,13 @@ OpenAI Codex (GPT-6) was used extensively for mathematical reasoning, program ge
 A near-tight lower bound on the density of forward sampling schemes.
 \emph{Bioinformatics} 41(1), btae736 (2025).
 \href{https://doi.org/10.1093/bioinformatics/btae736}{doi:10.1093/bioinformatics/btae736}.
+\bibitem{mod} R. Groot Koerkamp and G. E. Pibiri.
+The mod-minimizer: A simple and efficient sampling algorithm for long $k$-mers.
+\emph{WABI 2024}, LIPIcs 312, Article 11.
+\href{https://doi.org/10.4230/LIPIcs.WABI.2024.11}{doi:10.4230/LIPIcs.WABI.2024.11}.
+\bibitem{two} R. Groot Koerkamp.
+\href{https://curiouscoding.nl/posts/optimal-sampling/}{Optimal sampling schemes for $w=2$ and odd $k$}.
+\emph{CuriousCoding}, October 2026. Work in progress.
 \end{thebibliography}
 \endgroup
 \end{document}

@@ -2,7 +2,14 @@
 
 Austin Quinn (primary author) · BJ Quinn (secondary contributor) · Working draft · 13 December 2026. The [evidence table](README.md) links to the submitted contributions and their contributor review records. The research supplements are checked locally. No peer review, Lean formalization, settlement or priority is claimed. The paper discloses use of Codex. Source article https://doi.org/10.1093/bioinformatics/btae736
 
-Start with the [illustrated overview](DNA-in-one-page.pdf) or [fifth draft](Forward-Sampling.pdf). Run commands from the directory containing this guide. Check SHA256SUMS before regenerating any outputs. On a system with GNU coreutils, use `sha256sum -c SHA256SUMS`.
+Start with the [illustrated overview](DNA-in-one-page.pdf) or [draft 5.2](Forward-Sampling.pdf). Run commands from the directory containing this guide. Check SHA256SUMS before regenerating any outputs. On a system with GNU coreutils, use `sha256sum -c SHA256SUMS`.
+
+## Exact counts of independent choices
+
+[Supplement on independent choices](independent/). For a quick check of the counting proof use Python 3.12 with assertions. The second command runs both counting programs and the separate synthetic-source checks, using Node.js and Python.
+
+    python -I -B independent/symbolic.py
+    python -I -B independent/check.py
 
 ## Five-letter supplement
 
@@ -30,7 +37,7 @@ The [coverage result](hitting-17/) uses the original binary table to construct a
 
 ## Find a check by section
 
-| Draft 5 | What to inspect |
+| Draft 5.2 | What to inspect |
 |---|---|
 | 1–3 | [Infeasibility trace](counterexample-16-1/), [exact binary rule](binary-optimum/) and [weighted bound](weighted-16/) |
 | 4 | [Infinite family](multiples-of-17/). Its long proof needs Python-SAT. |
@@ -43,7 +50,7 @@ The [coverage result](hitting-17/) uses the original binary table to construct a
 | 19 | [Third-order bound](three-runs/Proof.md), [numerical intervals](three-runs/scan.txt) and [comparison rule](ordered-31/) |
 | 20 | Submission links, disclosures and replay instructions. |
 
-To build the documents, use `tectonic main.tex` with a TeX bundle and `python -I overview.py` with ReportLab installed. The latter checks the illustrated example and writes to output/pdf/. Neither renderer is needed to verify the proofs. The fifth draft links to an earlier fixed revision containing the same computational evidence.
+To build the documents, use `tectonic main.tex` with a TeX bundle and `python -I overview.py` with ReportLab installed. The latter checks the illustrated example and writes DNA-in-one-page.pdf by default. Neither renderer is needed to verify the proofs. Draft 5.2 links to an earlier fixed revision containing the same computational evidence.
 
 ## Exact solution for fifteen choices at length 31
 

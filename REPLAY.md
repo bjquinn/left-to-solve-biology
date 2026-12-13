@@ -35,10 +35,15 @@ For the [proof and results](stability/) use Python 3.10 or later with assertions
 
 To reproduce the separate reference counts on ce11 and dm6, use a scratch checkout with Node.js, Python and NumPy. The preparation step can reuse previously downloaded inputs. See the supplement for details.
 
-    python -I reference-evaluation/prepare.py --fetch
-    node stability/benchmark.mjs
-    node stability/isolated.mjs
-    python -I -B stability/recheck.py
+    cd reference-evaluation
+    python -I prepare.py --fetch
+    cd ../stability
+    node benchmark.mjs
+    node isolated.mjs
+    python -I -B recheck.py
+    node census.mjs --check
+    node by_position.mjs
+    cd ..
 
 Open stability/Explore.html locally to compare individual edits without installing software.
 

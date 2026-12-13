@@ -6,7 +6,7 @@ Research supplement by bjquinn · 13 December 2026 · Local verification only
 
 A sliding window looks at 16 letters and chooses a short stretch to remember. Many overlapping windows can point to the same stretch. Here we ask how often a single edit changes that choice, while keeping the original rate of change as the window slides on uniform input.
 
-**The distinction between a window and a stored entry matters.** For nine-letter samples, the rule optimized to preserve the sample lost about 1.2% fewer picks in individual windows. When repeated picks of the same position were counted once, the reduction in lost entries was only 0.026% on the roundworm reference and 0.037% on the fruit fly reference in a deterministic sample of isolated edits. The results give little reason on their own to expect an appreciable improvement in a search tool.
+**The distinction between a window and a stored entry matters.** For nine-letter samples, the rule optimized to preserve the sample lost about 1.2% fewer picks in individual windows. When repeated picks of the same position were counted once, the reduction in lost entries was only 0.023% on the roundworm reference and 0.037% on the fruit fly reference across [every eligible single substitution](Census.md). The results give little reason on their own to expect an appreciable improvement in a search tool.
 
 To try an example, download [Explore.html](Explore.html) and open it locally in a browser. It contains all three width-8 tables. Select a position and a replacement letter, or try **Original wins** to see a counterexample to pointwise improvement. The display numbers positions from 1. The code and proof use zero-based offsets.
 
@@ -41,6 +41,10 @@ On the unedited references the width-8 fragment rule emitted 1,562 and 3,239 few
 
 ## What survives after repeated positions are counted once?
 
+The [complete count and general bound](Census.md) cover 728,578,275 edits on the reference orientations. More than 95% of losses under the original rule occurred inside the nine letters being stored. Two implementations agreed on all twelve totals, including the reverse complements. The table below preserves the earlier systematic sample as a separate check.
+
+### Systematic subsample
+
 For width 8, start with an index of distinct pairs of position and nine-letter text. Consider a single edit to the reference. Count how many old pairs disappear, including cases where the position survives with changed text. Reset to the original before each edit. The table sums lost pairs **across edits**. An index entry affected by several separate trials counts once per trial.
 
 | Reference | Sites | Edits | Lost pairs, original | Lost pairs, stable fragment | Fewer lost pairs |
@@ -74,6 +78,8 @@ cd ../stability
 node benchmark.mjs
 node isolated.mjs
 python -I -B recheck.py
+node census.mjs --check
+node by_position.mjs
 ```
 
 ## Context

@@ -1,6 +1,6 @@
 # How often does one changed letter disrupt a sample?
 
-Research supplement by bjquinn · 13 December 2026 · Local verification only
+Austin Quinn (primary author) · BJ Quinn (secondary contributor) · Research supplement · 13 December 2026 · Local verification only
 
 [Mathematical proof](Proof.md) · [Offline interactive examples](Explore.html) · [Run the picker](picker.py) · [Check log](checks.txt)
 

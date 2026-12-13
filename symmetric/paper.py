@@ -16,7 +16,8 @@ for short,long in [("Book","DejaVuSerif"),("Sans","DejaVuSans")]:
 out = sys.argv[2] if len(sys.argv)>2 else "Reverse-Complements.pdf"
 c = canvas.Canvas(out,pagesize=(612,792),invariant=1)
 c.setTitle("The cost of reverse-complement symmetry at odd lengths")
-c.setAuthor("bjquinn")
+c.setAuthor("Austin Quinn")
+c.setSubject("Primary author Austin Quinn. Secondary contributor BJ Quinn.")
 ink = "#142F43"
 teal = "#006761"
 mute = "#485F6E"
@@ -42,8 +43,8 @@ def line(t):
 def start(tag,title):
     global page,y
     page += 1
-    label(L,749,"REVERSE COMPLEMENTS    /    COMBINATORICS", "Sans-Bold",8.8,teal)
-    label(L+W,749,"bjquinn    /    13 December 2026","Sans",8.8,mute,True)
+    label(L,749,"REVERSE COMPLEMENTS", "Sans-Bold",8.8,teal)
+    label(L+W,749,"Austin Quinn  ·  Primary author      /      BJ Quinn  ·  Secondary contributor","Sans",8.8,mute,True)
     line(737)
     label(L,708,tag,"Sans-Bold",10,teal)
     y = 697
@@ -54,7 +55,7 @@ def finish():
     print("Page",page,"last baseline region",round(y,1))
     assert y >= 57
     line(46)
-    label(L,28,"WORKING PAPER    /    LOCAL CHECKS    /    VERSION 1","Sans-Bold",8,mute)
+    label(L,28,"WORKING PAPER    /    13 DECEMBER 2026    /    VERSION 1.1","Sans-Bold",8,mute)
     label(558,27,str(page).zfill(2)+"   /   08","Sans-Bold",9,teal,True)
     c.showPage()
 
@@ -212,6 +213,6 @@ head("References")
 p("[1] G. Marçais, C. S. Elder and C. Kingsford (2024). "+link("https://doi.org/10.1093/bioinformatics/btae629","k-nonical space: sketching with reverse complements")+". Bioinformatics 40(11), btae629. See Sections 5 and 6.",9.7,14.1)
 p("[2] O. Babanskyy (2026). "+link("https://hexagonmath.org/2611.00240v1","A Parity Theorem for Reverse-Complement-Invariant Minimum Decycling Sets in q-ary de Bruijn Graphs")+". Hexagon 2611.00240v1, 10 November. Preprint. See Theorem 3.1 and the discussion of open questions.",9.7,14.1)
 p("[3] B. Kille, R. Groot Koerkamp, D. McAdams, A. Liu and T. J. Treangen. "+link("https://doi.org/10.1093/bioinformatics/btae736","A near-tight lower bound on the density of forward sampling schemes")+". Bioinformatics 41(1), btae736. See the rotation bound and Section 5.1.",9.7,14.1)
-note("This research note is published under the handle bjquinn. OpenAI Codex assisted with the mathematical arguments, search, implementation, verification and writing. This version has been checked locally. It has had no external review or formal verification.")
+note("OpenAI Codex was used extensively for the mathematical arguments, search, implementation, verification and writing. This version has been checked locally. It has had no external review or formal verification.")
 finish()
 c.save()

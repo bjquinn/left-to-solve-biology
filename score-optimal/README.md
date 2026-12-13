@@ -1,6 +1,6 @@
 # Choosing better fragments while preserving optimal density
 
-Research supplement to [the paper](../Forward-Sampling.pdf), 13 December 2026. Author handle bjquinn. Local computer-assisted results, independent review pending.
+Research supplement to [the paper](../Forward-Sampling.pdf), 13 December 2026. Austin Quinn (primary author) · BJ Quinn (secondary contributor). Local computer-assisted results, independent review pending.
 
 A fixed preference for less repetitive fragments can be used on every flexible window at once. A window is flagged if its selected fragment contains five or more identical letters in a row. The same selected position can persist through several windows. We therefore also count when a **new** flagged position is selected. This second measure is closer to the behavior of an index that emits each position once.
 

@@ -1,6 +1,6 @@
 # Exact sampling at (15,16) and what happens when letters repeat
 
-Research note by bjquinn, 13 December 2026. The result has been published for independent review. It has no maintainer verdict yet.
+Austin Quinn (primary author) · BJ Quinn (secondary contributor) · Research note · 13 December 2026. The result has been published for independent review. It has no maintainer verdict yet.
 
 ## What changed
 

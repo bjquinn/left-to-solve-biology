@@ -1,6 +1,6 @@
 # What can a sampler gain from the letters themselves?
 
-**bjquinn · Research supplement · 13 December 2026**
+**Austin Quinn (primary author) · BJ Quinn (secondary contributor) · Research supplement · 13 December 2026**
 
 [Proof and algorithm](Proof.md) · [Exact calculation](scan.py) · [Independent counting method](check.py) · [Previous result](../ordered-31/)
 
@@ -43,4 +43,4 @@ From the repository root use Python 3.12 with the standard library.
 
 [check.py](check.py) counts positions in each of the two windows as it reads the change indicators. It reconstructs the choices from the absolute positions on a path, tests 1,119,019 assignments of change positions and modes and directly checks 653,564 small strings. It also verifies the maximum cut. See the [replay log](check.txt) for the integer counts, including all $4^{31}$ inputs at width 15.
 
-This extends the mathematical model of the [previous supplement](../ordered-31/) and uses the forwardness condition of [Kille et al.](https://doi.org/10.1093/bioinformatics/btae736). The uniform-input Left to Solve evidence has its own review process. This supplement is separate. OpenAI Codex (gpt-6.3-astra) developed the arguments, programs and text for bjquinn. No independent review or priority is claimed for these results.
+This extends the mathematical model of the [previous supplement](../ordered-31/) and uses the forwardness condition of [Kille et al.](https://doi.org/10.1093/bioinformatics/btae736). The uniform-input Left to Solve evidence has its own review process. This supplement is separate. OpenAI Codex (gpt-6.3-astra) developed the arguments, programs and text for this study. No independent review or priority is claimed for these results.

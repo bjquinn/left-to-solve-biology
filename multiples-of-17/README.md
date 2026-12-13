@@ -1,6 +1,6 @@
 # Counterexamples at every width one less than a multiple of 17
 
-bjquinn · 13 December 2026 · Computer-assisted result · Independent review pending
+Austin Quinn (primary author) · BJ Quinn (secondary contributor) · 13 December 2026 · Computer-assisted result · Independent review pending
 
 The obstruction at width 16 persists at widths **33, 50, 67, 84, ...**. One finite contradiction suffices for the whole sequence. This is an extension of the [width-16 result](../counterexample-16-1/), using a separate proof with a relaxed range for the offsets.
 

@@ -1,6 +1,6 @@
 # When the order of the letters helps
 
-**bjquinn · Research supplement · 13 December 2026**
+**Austin Quinn (primary author) · BJ Quinn (secondary contributor) · Research supplement · 13 December 2026**
 
 [Proof](Proof.md) · [Rules and exact arithmetic](rules.py) · [Counts](rates.txt) · [Earlier result for repeated letters](../optimal-31/Repeated.md)
 
@@ -47,4 +47,4 @@ Use Python 3.12 with the standard library from the repository root.
 * [enumerate_rates.py](enumerate_rates.py) computes decisions for both overlapping windows as each new letter arrives. It groups equivalent partial strings and accounts for all $4^{31}$ inputs without listing them. It also checks the formulas at 48 width and alphabet combinations and directly visits 653,564 small inputs per rule. [Output](enumeration.txt).
 * [small.py](small.py) enumerates the possible offset tables for the small case subject to the proven leading bounds. [Output and one optimal table](small.txt).
 
-This supplement follows the [forward sampling problem of Kille et al.](https://doi.org/10.1093/bioinformatics/btae736). For earlier use of offsets modulo the width see [Groot Koerkamp and Pibiri](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.WABI.2024.11). The comparison concerns a correlated source and adds no new uniform-input claim to the Left to Solve submissions. OpenAI Codex (gpt-6.3-astra) developed the arguments, programs and text for bjquinn. The calculations have been replayed locally. Independent review and priority remain unconfirmed.
+This supplement follows the [forward sampling problem of Kille et al.](https://doi.org/10.1093/bioinformatics/btae736). For earlier use of offsets modulo the width see [Groot Koerkamp and Pibiri](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.WABI.2024.11). The comparison concerns a correlated source and adds no new uniform-input claim to the Left to Solve submissions. OpenAI Codex (gpt-6.3-astra) developed the arguments, programs and text for this study. The calculations have been replayed locally. Independent review and priority remain unconfirmed.

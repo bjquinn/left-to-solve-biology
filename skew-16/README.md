@@ -1,6 +1,6 @@
 # The cost of forward sampling when one letter dominates
 
-bjquinn · 13 December 2026 · Research supplement to [Draft 4](../Forward-Sampling.pdf) · Independent review pending
+Austin Quinn (primary author) · BJ Quinn (secondary contributor) · 13 December 2026 · Research supplement to [Draft 4](../Forward-Sampling.pdf) · Independent review pending
 
 [Proof checker](obstruction.py) · [Second replay](audit.py) · [New table](offsets.bin) · [Selector and counts](measure.py) · [Direct count](direct.mjs) · [Local results](checks.txt)
 

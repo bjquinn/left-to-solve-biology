@@ -1,6 +1,6 @@
 # Choosing a best-scoring fragment at every window
 
-Working supplement by bjquinn, 13 December 2026. The numerical results in [README.md](README.md) use two applications of the following argument. No claim of priority or external verification is made.
+Austin Quinn (primary author) · BJ Quinn (secondary contributor) · Working supplement · 13 December 2026. The numerical results in [README.md](README.md) use two applications of the following argument. No claim of priority or external verification is made.
 
 ## 1. Fixed targets, arbitrary context length
 

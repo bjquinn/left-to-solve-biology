@@ -3,11 +3,13 @@ from reportlab.pdfgen.canvas import Canvas
 from reportlab.lib.colors import HexColor
 from reportlab.pdfbase.pdfmetrics import stringWidth
 root=Path(__file__).resolve().parent
-dest=root/'output/pdf/DNA-in-one-page-v4.pdf'
+import sys
+dest=Path(sys.argv[1]) if len(sys.argv)>1 else root/'DNA-in-one-page.pdf'
 dest.parent.mkdir(exist_ok=True,parents=True)
-c=Canvas(str(dest),pagesize=(612,792))
+c=Canvas(str(dest),pagesize=(612,792),invariant=1)
 c.setTitle('How often must a DNA index change its pick?')
-c.setAuthor('bjquinn | research draft')
+c.setAuthor('Austin Quinn')
+c.setSubject('Primary author Austin Quinn. Secondary contributor BJ Quinn.')
 ink='#123449'
 green='#006D63'
 muted='#425E6B'
@@ -103,6 +105,7 @@ repo='https://github.com/bjquinn/left-to-solve-biology/'
 link(42,724,'Paper and code',repo+'tree/research/dna-forward-sampling')
 link(199,724,'Original conjecture by Kille et al.','https://doi.org/10.1093/bioinformatics/btae736')
 link(443,724,'Counts and methods',repo+'blob/24ee809fbb3f0e7099159a22c4078ec23e6a1c8f/stability/Census.md')
-label(42,751,'bjquinn  /  Draft 4  /  Prepared with OpenAI Codex. The author checked the results. Peer review is pending.',9.5,muted)
+label(42,749,'Austin Quinn  /  Primary author      ·      BJ Quinn  /  Secondary contributor',10,ink,'Helvetica-Bold')
+label(42,765,'OpenAI Codex assisted with research, code, checks and writing. Peer review is pending.',9,muted)
 c.showPage()
 c.save()

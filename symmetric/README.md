@@ -1,6 +1,6 @@
 # The cost of reverse-complement symmetry at odd lengths
 
-**bjquinn · 13 December 2026 · [Eight-page research paper](Reverse-Complements.pdf)**
+**Austin Quinn (primary author) · BJ Quinn (secondary contributor) · 13 December 2026 · [Eight-page research paper](Reverse-Complements.pdf)**
 
 Suppose a DNA index marks some words of length three. If it marks AAC, it must also mark GTT, the word read on the other strand. Which sets guarantee that no sufficiently long string can avoid every mark?
 

@@ -1,6 +1,6 @@
 # How many decisions must change to beat the width-16 table?
 
-Research note by bjquinn · 13 December 2026 · Local verification only
+Austin Quinn (primary author) · BJ Quinn (secondary contributor) · Research note · 13 December 2026 · Local verification only
 
 [Check a proposed rule](screen.py) · [Verify the bounds](verify.py) · [Separate full walk audit](audit.py) · [Check log](checks.txt)
 

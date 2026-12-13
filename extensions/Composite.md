@@ -1,6 +1,6 @@
 # A target test for composite lengths
 
-Research draft by bjquinn, 13 December 2026. This extends Sections 3 and 4 of [the paper](../Forward-Sampling.pdf). It covers every context length, including 27. It tests fixed proposed targets and provides a way to construct families of solutions. Finding good targets in general is still open.
+Austin Quinn (primary author) · BJ Quinn (secondary contributor) · Research draft · 13 December 2026. This extends Sections 3 and 4 of [the paper](../Forward-Sampling.pdf). It covers every context length, including 27. It tests fixed proposed targets and provides a way to construct families of solutions. Finding good targets in general is still open.
 
 ## Statement
 

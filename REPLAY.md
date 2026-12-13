@@ -1,6 +1,6 @@
 # Forward sampling on DNA
 
-Working draft under the handle bjquinn, 13 December 2026. The [evidence table](README.md) links to the submitted contributions and their contributor review records. The research supplements are checked locally. No peer review, Lean formalization, settlement or priority is claimed. The paper discloses use of Codex. Source article https://doi.org/10.1093/bioinformatics/btae736
+Austin Quinn (primary author) · BJ Quinn (secondary contributor) · Working draft · 13 December 2026. The [evidence table](README.md) links to the submitted contributions and their contributor review records. The research supplements are checked locally. No peer review, Lean formalization, settlement or priority is claimed. The paper discloses use of Codex. Source article https://doi.org/10.1093/bioinformatics/btae736
 
 Start with the [illustrated overview](DNA-in-one-page.pdf) or [fifth draft](Forward-Sampling.pdf). Run commands from the directory containing this guide. Check SHA256SUMS before regenerating any outputs. On a system with GNU coreutils, use `sha256sum -c SHA256SUMS`.
 

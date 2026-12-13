@@ -1,6 +1,6 @@
 # The exact switch between two forward sampling rules
 
-bjquinn · 13 December 2026 · Supplement to [Draft 4](../Forward-Sampling.pdf) · Author checks only
+Austin Quinn (primary author) · BJ Quinn (secondary contributor) · 13 December 2026 · Supplement to [Draft 4](../Forward-Sampling.pdf) · Author checks only
 
 [Two-table selector](measure.py) · [New table](offsets.bin) · [Proof checker](obstruction.py) · [MiniSat replay](audit.py) · [Direct count](direct.mjs) · [Results](checks.txt)
 

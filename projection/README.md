@@ -1,6 +1,6 @@
 # Grouping letters and the cost of sorting the decisions
 
-Research note by bjquinn · 13 December 2026 · Local checks only
+Austin Quinn (primary author) · BJ Quinn (secondary contributor) · Research note · 13 December 2026 · Local checks only
 
 [Exact counts](counts.json) · [Grouped counting program](count.mjs) · [Separate subset audit](audit.py) · [Small exhaustive test](small.mjs) · [Check log](checks.txt)
 

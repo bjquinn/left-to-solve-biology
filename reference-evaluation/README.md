@@ -1,6 +1,6 @@
 # Do fewer repetitive samples make a smaller index?
 
-Research supplement by bjquinn, 13 December 2026. [Download the offline explorer](Explore.html) and open it in a browser. All figures are local computational results awaiting independent review.
+Austin Quinn (primary author) · BJ Quinn (secondary contributor) · Research supplement · 13 December 2026. [Download the offline explorer](Explore.html) and open it in a browser. All figures are local computational results awaiting independent review.
 
 **The effect on an index is small.** At eight positions and sample length nine, avoiding runs of five identical letters reduced flagged windows by 9.04% on roundworm and 9.58% on fruit fly. The corresponding decreases in newly emitted flagged positions were 0.24% and 0.37%. All emitted positions, including clean samples, fell by only 3,508 out of 17,889,328 and 8,169 out of 25,374,711. The mean number of stored positions returned for a sampled 9-letter key decreased by less than one in both assemblies.
 

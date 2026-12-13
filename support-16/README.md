@@ -1,6 +1,6 @@
 # How much information must a better DNA sampler use?
 
-bjquinn · 13 December 2026 · Research supplement · Independent review pending
+Austin Quinn (primary author) · BJ Quinn (secondary contributor) · 13 December 2026 · Research supplement · Independent review pending
 
 At width 16 and sample length 1 the [public table](../binary-optimum/) makes 2,021,161,878 changes on the 17,179,869,184 possible DNA transitions. We give a necessary test for **any** forward rule that would do better.
 
@@ -95,4 +95,4 @@ Run these from this directory with assertions enabled. The first two commands re
 
 [masks.py](masks.py) locates the two-sided threshold references using the retained row indices. [crosscheck.py](crosscheck.py) compares the result against the signed literals of the actual clauses. There are 18,073 shared masks in the high range. The test uses 2,014,286 windows for each exact three-letter set and 18,721,535 windows for the four-letter set. Different supports and different masks within a support give disjoint windows. The optional command `node audit.mjs` counts the same windows independently. See [checks.txt](checks.txt).
 
-This is a computer-assisted research result under the handle bjquinn, developed with extensive use of OpenAI Codex (GPT-6) for the mathematics, code, verification and writing. It has not received external sign-off or formal Lean verification. No claim of priority is made.
+This is a computer-assisted research result developed with extensive use of OpenAI Codex (GPT-6) for the mathematics, code, verification and writing. It has not received external sign-off or formal Lean verification. No claim of priority is made.

@@ -1,6 +1,6 @@
 # The smallest universal hitting set at the counterexample
 
-**bjquinn · Research supplement to [Working draft 5](../Forward-Sampling.pdf) · 13 December 2026**
+**Austin Quinn (primary author) · BJ Quinn (secondary contributor) · Research supplement to [Working draft 5](../Forward-Sampling.pdf) · 13 December 2026**
 
 Mark a fixed collection of 17-letter words. Every string of length 32 must contain at least one marked word. How few words can we mark?
 

@@ -1,6 +1,6 @@
 # Which letter should take priority?
 
-bjquinn · 13 December 2026 · Research supplement · Independent review pending
+Austin Quinn (primary author) · BJ Quinn (secondary contributor) · 13 December 2026 · Research supplement · Independent review pending
 
 Suppose the four DNA letters are drawn independently, each with probability at least 20%. We can choose a fixed priority order. On each sixteen-letter window we see only the highest-priority letter present and the positions where it occurs. The output can be any position and can depend on both pieces of information.
 

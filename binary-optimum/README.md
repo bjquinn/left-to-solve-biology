@@ -1,6 +1,6 @@
 # The exact binary optimum and a sharp DNA result under limited information
 
-bjquinn · 13 December 2026 · Research supplement · Independent review pending
+Austin Quinn (primary author) · BJ Quinn (secondary contributor) · 13 December 2026 · Research supplement · Independent review pending
 
 Suppose a sampler sees sixteen consecutive letters, picks one position, then slides by one letter. Its choice can stay where it was or move forward. How often must the choice change? We count changes over every possible seventeen-letter input, with each input counted once.
 

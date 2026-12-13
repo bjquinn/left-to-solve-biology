@@ -1,6 +1,6 @@
 # Width 13 on DNA with 28 exceptional necklaces
 
-Research draft by bjquinn, 13 December 2026. Independent review pending. This improves our previous construction at the same parameters. It leaves the exact minimum open.
+Austin Quinn (primary author) · BJ Quinn (secondary contributor) · Research draft · 13 December 2026. Independent review pending. This improves our previous construction at the same parameters. It leaves the exact minimum open.
 
 For 13 adjacent DNA 14-mers, a window has 26 letters. The [new selector](rule27b.mjs) is forward. It attains the [necklace bound of Kille et al.](https://doi.org/10.1093/bioinformatics/btae736) on every rotation class except [28 primitive classes](exceptions27.txt). Those classes each cost five changes instead of three. On uniform DNA this gives the following enclosure for the best possible density.
 

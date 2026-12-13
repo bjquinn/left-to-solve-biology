@@ -1,6 +1,6 @@
 # When the necklace bound fails for forward sampling
 
-**bjquinn · Working draft 5 · 13 December 2026**
+**Austin Quinn (primary author) · BJ Quinn (secondary contributor) · Working draft 5 · 13 December 2026**
 
 [Illustrated overview](DNA-in-one-page.pdf) · [Paper](Forward-Sampling.pdf) · [Complete replay package](downloads/Forward-Sampling-Research.zip) · [Reproduce the results](REPLAY.md)
 
@@ -90,4 +90,4 @@ Earlier packages preserve their original assumptions and status. Use the complet
 
 [Research history](downloads/research-notes.zip) · [Alternative counterexample replay](downloads/Counterexample-16-1.zip) · [Earlier length 27 work](downloads/Length-27.zip) · [Exact (13,14) rule](downloads/Exact-DNA-13-14.zip) · [Scoring supplement](downloads/Score-Optimal.zip) · [Previous project notes](https://github.com/bjquinn/left-to-solve-biology/tree/24ee809fbb3f0e7099159a22c4078ec23e6a1c8f)
 
-OpenAI Codex (GPT-6) contributed extensively to reasoning, searches, code, tests and writing. The draft and supplement checks are the author’s own except for the contributor replays listed above. The paper has no peer review or Lean formalization. Publication here does not imply acceptance by Left to Solve or a journal.
+OpenAI Codex (GPT-6) contributed extensively to reasoning, searches, code, tests and writing. The draft and supplement checks are local checks except for the contributor replays listed above. The paper has no peer review or Lean formalization. Publication here does not imply acceptance by Left to Solve or a journal.

@@ -1,0 +1,3 @@
+direct assignments 24137569
+minimum counts 64 52 38 38 34 34 32 32 30
+all nine masks symmetric and all nine coverage guarantees verified

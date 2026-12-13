@@ -26,6 +26,12 @@ The [new supplement and proof](hitting-17/) give the smallest possible collectio
 
 A [16 KiB file](hitting-17/flags.bin) works for every finite ordered alphabet. On two letters, changing seven memberships of our earlier set suffices and is best possible for that starting set. The supplement includes the [coverage and counting check](hitting-17/audit.py). It is separate from draft 5 and has had local checks only.
 
+## What if the two strands must agree?
+
+[The cost of reverse-complement symmetry at odd lengths](symmetric/Reverse-Complements.pdf) is a second working paper. If AAC is selected, GTT must be selected too. We determine the minimum for triples on every finite alphabet with complementary pairs and give stronger lower bounds for all odd word lengths. The paper builds on [Marçais, Elder and Kingsford](https://doi.org/10.1093/bioinformatics/btae629) and [Babanskyy](https://hexagonmath.org/2611.00240v1).
+
+On DNA, **30 of the 64 triples** suffice to hit every 11-letter string. With fewer than 30, arbitrarily long strings can avoid all the chosen words. Requiring a hit every 10 letters raises the minimum to 32. See the [proof, full table and checks](symmetric/). This is a result on sets of words with a coverage guarantee. It leaves the original four-letter forward optimum open.
+
 ## The exact answer for unequal frequencies on two letters
 
 [Proof, selector and two verification programs](threshold-16/). For every pair of positive letter frequencies we determine the minimum density at width 16. The optimal table switches when the frequencies have ratio about **5.09655 to 1**. On larger alphabets we determine the optimum for the family using the first present letter and all its positions, for every frequency distribution. Checking rarer letters first is optimal in that family. The unrestricted equal-frequency DNA question stays open.

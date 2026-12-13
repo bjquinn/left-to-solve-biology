@@ -1,0 +1,25 @@
+fixed states, four chains and disjoint families checked
+triples 2 6 longest unmarked 2
+triples 4 30 longest unmarked 8
+triples 6 88 longest unmarked 14
+triples 8 196 longest unmarked 20
+triples 10 370 longest unmarked 26
+triples 12 626 longest unmarked 32
+triples 14 980 longest unmarked 38
+triples 16 1448 longest unmarked 44
+triples 18 2046 longest unmarked 50
+binary exact 5 12 longest unmarked 6
+binary exact 7 28 longest unmarked 24
+DNA length, ordinary, fixed extra, mixed extra, lower bound
+3 24 4 2 30
+5 208 8 2 218
+7 2344 12 2 2358
+9 29144 28 10 29182
+11 381304 20 2 381326
+15 71582944 112 42 71583098
+17 1010580544 32 2 1010580578
+21 209430787824 328 138 209430788290
+25 45035996273872 168 34 45035996274074
+27 667199944815064 1108 522 667199944816694
+31 148764065110560904 60 2 148764065110560966
+extra for width 8,16 at length 17 8 4

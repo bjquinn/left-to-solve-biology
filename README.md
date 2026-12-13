@@ -20,9 +20,13 @@ The [counterexample certificate](counterexample-16-1/) rules out equality on two
 
 **Can one save any of the 788 moves?** Our table is optimal when only the smallest letter and its locations are visible. [Weighted inputs](weighted-16/) allow unequal letter frequencies. For unrestricted rules, see [two tests on selected windows](support-16/), a [smaller comparison set](support-16/five-copies/), [how many choices must change](edit-bound/) and [a necessary condition independent of the table](projection/). None settles the unrestricted minimum.
 
+## The exact answer for unequal frequencies on two letters
+
+[Proof, selector and two verification programs](threshold-16/). For every pair of positive letter frequencies we determine the minimum density at width 16. The optimal table switches when the frequencies have ratio about **5.09655 to 1**. On larger alphabets we determine the optimum for the family using the first present letter and all its positions, for every frequency distribution. Checking rarer letters first is optimal in that family. The unrestricted equal-frequency DNA question stays open.
+
 ## When one letter dominates
 
-[The new proof, selector and two replay programs](skew-16/) extend the weighted analysis. When a single letter approaches probability one, we determine the leading term of the minimum excess over the weighted lower bound for **all** forward rules. In a 70%, 10%, 10%, 10% model, the new rule saves about one move per 273 billion shifts compared with the earlier table. It also improves our previous count on every uniform alphabet of seven or more symbols. The four-letter uniform gap stays open.
+[The earlier proof and experiments](skew-16/) extend the weighted analysis. When a single letter approaches probability one, we determine the leading term of the minimum excess over the weighted lower bound for **all** forward rules. In a 70%, 10%, 10%, 10% model, that rule saves about one move per 273 billion shifts compared with the earlier table. It also improves our previous count on every uniform alphabet of seven or more symbols. The four-letter uniform gap stays open.
 
 ## What changes in an index?
 

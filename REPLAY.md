@@ -43,6 +43,15 @@ The choice checker verifies 321091678, 2933666758 and 734406335048 independent b
 
 The function pick(window,C) in run_bias.py uses the bytes of options-8-9.bin to avoid selecting a 9-mer with a run of five identical letters when the other option is clean. Each of the two counting scripts reproduces the reduction from 78992294 to 73724118 flagged windows out of 4294967296. A flagged window is not a count of unique sampled sites. This is an exact calculation on the uniform model, without a claim about measured genome-index performance.
 
+## Exact frequency threshold and priority order
+
+See the [proof](threshold-16/) and [results log](threshold-16/checks.txt). This supplement reuses the existing skew-16 proof files and the binary-optimum offset table. Use the first two commands with Python alone, the third with Node.js and the fourth with python-sat==1.9.dev27. The two proof replays are alternatives.
+
+    python -I -B threshold-16/obstruction.py
+    python -I -B threshold-16/measure.py
+    node threshold-16/direct.mjs
+    python -I -B threshold-16/audit.py
+
 ## Dominant letters and large alphabets
 
 This [supplement](skew-16/) follows Draft 4. The first two commands use the standard library. The third needs Node.js. The optional fourth check uses python-sat==1.9.dev27. See [the results](skew-16/checks.txt).

@@ -1,0 +1,45 @@
+Author checks on 13 December 2026. Python 3.12, Node.js and python-sat 1.9.dev27.
+
+python -I -B threshold-16/obstruction.py
+3 variables 1147598 clauses 8704516 used 233335 contradiction 7669 of 7670
+44 variables 1172574 clauses 8864834 used 294472 contradiction 5817 of 5818
+51 variables 1172798 clauses 8865342 used 296738 contradiction 6501 of 6502
+452 variables 1179014 clauses 8909288 used 311072 contradiction 5487 of 5488
+
+python -I -B threshold-16/audit.py
+3 MiniSat contradiction at deduction 7669 of 7670
+44 MiniSat contradiction at deduction 5817 of 5818
+51 MiniSat contradiction at deduction 6501 of 6502
+452 MiniSat contradiction at deduction 5487 of 5488
+
+python -I -B threshold-16/measure.py
+excess by weight 1 to 6 [0, 0, 0, 0, 0, 1] high classes {18725: 3}
+excess by weight 1 to 6 [0, 0, 3, 5, 4, 0] high classes {4245: 3, 4373: 3, 4629: 3, 9289: 3}
+cutoff strictly between 5.096551836360 and 5.096551836361
+weights (1, 5) denominator 16926659444736 base 2664553569786 pair floor 15625 priority excess 15625 old excess 15625
+weights (6, 1) denominator 232630513987207 base 42303583508557 pair floor 38232 priority excess 38232 old excess 46656
+weights (1, 1) denominator 131072 base 15422 pair floor 1 priority excess 1 old excess 1
+weights (1, 20) denominator 30041942495081691894741 base 15099522646480199046441 pair floor 13624000 priority excess 13624000 old excess 64000000
+priority orders tested 21013
+adjacent swaps tested 569775
+weights [1, 9] denominator 100000000000000000 base 26479866205588150 pair floor 271188 priority excess 271188 old excess 531441
+weights [1, 1, 1, 7] denominator 100000000000000000 base 11969968100576950 pair floor 240789 priority excess 504538 old excess 911234
+weights [1, 1, 1, 97] denominator 10000000000000000000000000000000000 base 6433759210518868823483397167734300 pair floor 104384236359 priority excess 109938395878 old excess 2660294535194
+weights [1, 2, 2, 7] denominator 2218611106740436992 base 261218333599683192 pair floor 482101766 priority excess 1330057722 old excess 1331107881
+q 4 priority excess 794 moves 2021161878 out of 17179869184
+q 5 priority excess 4890 moves 89757587615 out of 762939453125
+q 6 priority excess 20515 moves 1991371719901 out of 16926659444736
+q 7 priority excess 58747 moves 27368295821954 out of 232630513987207
+q 8 priority excess 139009 moves 264917625278457 out of 2251799813685248
+q 20 priority excess 39452075 moves 1542023529411804157975 out of 13107200000000000000000
+q 256 priority excess 186550117752765 moves 10248504227265911370191047186848078003901 out of 87112285931760246646623899502532662132736
+
+node threshold-16/direct.mjs
+1,1,1,1 6 794 794
+1,9 271188 531441 271188
+1,99 38522810898 941480149401 38522810898
+1,1,1,7 240789 911234 504538
+1,1,1,97 104384236359 2660294535194 109938395878
+1,1,1,1,1,1 15 20515 20515
+1,1,1,1,1,1,1 21 67171 58747
+1,1,1,1,1,1,1,1 28 184820 139009

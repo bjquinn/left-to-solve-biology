@@ -1,0 +1,50 @@
+[
+  {
+    "w": 8,
+    "k": 9,
+    "seed": "1ff3768e0118109983cebe00604db4c2a05e540561279cd50af3aeb2b6d8a550",
+    "raw": 19017,
+    "passes": 5,
+    "charges": 23132,
+    "free": 13686,
+    "dna": "578573784",
+    "links": 10756,
+    "sha256": "a91c0e5418fa363ebc082c9e7fd64cc9a6471910d23405a05de1990c4f2c18cb"
+  },
+  {
+    "w": 3,
+    "k": 16,
+    "seed": "091240b528d03ed63e2e0c28389a66a50e97f1970ee6ec048257d167e9946f0c",
+    "raw": 19739,
+    "passes": 2,
+    "charges": 193160,
+    "free": 19233,
+    "dna": "4629989432",
+    "links": 9280,
+    "sha256": "00f102c9977afe7efcb054b88ced6fa5fbf98d0234f4ac2a9a59f362676f3303"
+  },
+  {
+    "w": 11,
+    "k": 12,
+    "seed": "74599bcdb1611d8e89a5f6a372a19f2ca0a3d330b4cd2b7050d7f71dd7ebf332",
+    "raw": 1192064,
+    "passes": 6,
+    "charges": 1094168,
+    "free": 738728,
+    "dna": "3983568979374",
+    "links": 774292,
+    "sha256": "9261409c938b3ada723af1b43af2e218edc11b02389d9ac7d9521fbebddaf7b0"
+  },
+  {
+    "w": 14,
+    "k": 15,
+    "seed": "6fe774d5d83e587734fceae42b587c8945fdc59a0fded8b35fc193153e202dda",
+    "raw": 81110035,
+    "passes": 7,
+    "charges": 55538372,
+    "free": 43418006,
+    "dna": "16369199201791832",
+    "links": 49283596,
+    "sha256": "ee2d9c299ac37e3685dee4932c66e582c9b47c0719376d5ac43732e84aa55e3d"
+  }
+]

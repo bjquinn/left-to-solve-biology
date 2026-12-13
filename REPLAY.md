@@ -21,6 +21,10 @@ The choice checker verifies 321091678, 2933666758 and 734406335048 independent b
 
 The function pick(window,C) in run_bias.py uses the bytes of options-8-9.bin to avoid selecting a 9-mer with a run of five identical letters when the other option is clean. Each of the two counting scripts reproduces the reduction from 78992294 to 73724118 flagged windows out of 4294967296. A flagged window is not a count of unique sampled sites. This is an exact calculation on the uniform model, without a claim about measured genome-index performance.
 
+## Reference assemblies
+
+Open reference-evaluation/Explore.html locally to inspect the results or run python -I reference-evaluation/verify.py to verify the result files. To repeat the two full assembly scans, follow reference-evaluation/README.md. The raw assemblies are not bundled. Regenerating the benchmark requires two public UCSC downloads or the same files already available, plus Python with NumPy and Node.js.
+
 ## Research supplement on scoring fragments
 
 Read score-optimal/README.md for the updated window and entry counts. The selector and its four compressed tables work without external packages. From the archive root run the following.

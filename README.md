@@ -4,7 +4,9 @@
 
 [One-page illustrated introduction](DNA-in-one-page.pdf) · [Research paper](Forward-Sampling.pdf) · [Complete replay package](downloads/Forward-Sampling-Research.zip) · [LaTeX source](main.tex)
 
-**New research supplement.** [Choosing better fragments while preserving optimal density](score-optimal/) gives a rule for any fixed fragment score. For (8,9) the new rule reduces windows selecting five identical letters in a row by 9.87% and newly selected positions containing such a run by 0.46%. For (14,15) the corresponding improvements are 15.25% and 0.032%. Both measures assume uniform DNA. [Proof and counts](score-optimal/Proof.md) · [Try the Python selector](score-optimal/picker.py) · [Download the supplement](downloads/Score-Optimal.zip).
+**Reference benchmark.** [Results on two complete assemblies](reference-evaluation/) · [Offline explorer](reference-evaluation/Explore.html). The original (8,9) comparison gave 9.04% and 9.58% fewer flagged windows on roundworm and fruit fly. Newly selected flagged positions fell by 0.24% and 0.37%. Mean list length for a query drawn from the sampled positions decreased by less than one in both assemblies. No speed or accuracy claim is made.
+
+**Research supplement.** [Choosing better fragments while preserving optimal density](score-optimal/) gives a rule for any fixed fragment score. For (8,9) the new rule reduces windows selecting five identical letters in a row by 9.87% and newly selected positions containing such a run by 0.46%. For (14,15) the corresponding improvements are 15.25% and 0.032%. Both measures assume uniform DNA. [Proof and counts](score-optimal/Proof.md) · [Try the Python selector](score-optimal/picker.py) · [Download the supplement](downloads/Score-Optimal.zip).
 
 **In draft 3.** Section 9 gives an exact rule for (14,15). Two checks show a 5.23% relative reduction in windows selecting a sample with a long run under uniform DNA. [Read the result and replay it](length-29/).
 
@@ -34,7 +36,7 @@ See the [problem](https://lefttosolve.com/biology/p/minimizer-density-lower-boun
 
 A [new standalone Python certificate](evidence-14-15/) checks all 536,870,912 binary mask transitions and counts their four-letter multiplicities. It attains the bound of 29,816,935,463,970,184 charges out of 288,230,376,151,711,744 contexts. A separate JavaScript construction agrees at every one of the 268,435,456 table entries. The mask argument needs independent review. See [candidate #6565](https://github.com/bjquinn/left-to-solve-biology/tree/d3a6c75e963fe16ed8178b89dc902e49e8334e65/evidence/minimizer-density-lower-bound-dna/bjquinn-7).
 
-The [additional checks](length-29/) identify 4,913,547,064,593,932 DNA windows with independent choices. Switching to avoid five identical letters in a row when possible reduces the number of flagged windows from 2,797,902,454,524,144 to 2,651,574,430,650,480. Both rules have the same optimal density on uniform DNA. Real-genome performance is untested.
+The [additional checks](length-29/) identify 4,913,547,064,593,932 DNA windows with independent choices. Switching to avoid five identical letters in a row when possible reduces the number of flagged windows from 2,797,902,454,524,144 to 2,651,574,430,650,480. Both rules have the same optimal density on uniform DNA. See the reference benchmark for measured counts. Real search performance remains untested.
 
 ### Exact DNA construction at length 27
 

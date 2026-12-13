@@ -1,6 +1,6 @@
 # Forward sampling on DNA
 
-Working draft under the handle bjquinn, 13 December 2026. These are locally verified research candidates awaiting independent review. No peer review, Lean formalization, settlement or priority is claimed. The paper discloses use of Codex. Source article https://doi.org/10.1093/bioinformatics/btae736
+Working draft under the handle bjquinn, 13 December 2026. The [evidence table](README.md) links to the submitted contributions and their contributor review records. The research supplements are checked locally. No peer review, Lean formalization, settlement or priority is claimed. The paper discloses use of Codex. Source article https://doi.org/10.1093/bioinformatics/btae736
 
 Start with the [illustrated overview](DNA-in-one-page.pdf) or [fourth draft](Forward-Sampling.pdf). Run commands from the directory containing this guide. Check SHA256SUMS before regenerating any outputs. On a system with GNU coreutils, use `sha256sum -c SHA256SUMS`.
 
@@ -42,6 +42,13 @@ The [supplement](ordered-31/) includes [proofs](ordered-31/Proof.md) and two way
     python -I -B ordered-31/rules.py
     python -I -B ordered-31/enumerate_rates.py
     python -I -B ordered-31/small.py
+
+## Unrestricted bounds for persistent sources
+
+The [third-order proof](three-runs/Proof.md) uses the same model. The scripts give [exact rates](three-runs/scan.txt), a finite search over triple colorings and [another count](three-runs/check.txt). Both use the Python 3.12 standard library.
+
+    python -I -B three-runs/scan.py
+    python -I -B three-runs/check.py
 
 ## Core checks
 

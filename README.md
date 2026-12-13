@@ -47,6 +47,10 @@ For correlated letters we give [a simple rule with a provable gap](optimal-31/Re
 
 A [short scan and its proof](ordered-31/) use the first downward step in the window. For fifteen choices and four letters, the scan beats the uniform-optimal table when the chance of repeating the last letter exceeds about 90.43% and is below 100% in the symmetric model. From 99.4% up to but excluding 100%, it beats every forward rule that can see only the locations of letter changes. The supplement also gives a sharp third-order bound for that class at every width with sample length one greater than the width.
 
+## Bounds for rules that see the whole window
+
+The [new construction and unrestricted lower bound](three-runs/) agree through third order for two letters at every width when sample length is one greater than the width. For fifteen choices of a 16-letter fragment on four letters with a 99.5% repeat probability, the rule is within 2.62 expected moves per million shifts of optimal in the symmetric model. This is a theoretical comparison. The [proof](three-runs/Proof.md) shows where each of the earlier two rules beats this construction.
+
 ## Evidence on Left to Solve
 
 Each pair gives the number of possible starts and the length of the chosen fragment. A charge is one move to a new position.
@@ -54,15 +58,15 @@ Each pair gives the number of possible starts and the length of the chosen fragm
 | Width and sample length | Main result | Left to Solve record |
 |---|---|---|
 | (8,9) | [Original optimal rule](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/407) and [flexibility check](check_choices.py) | Original independently checked and submitted in PR #407 |
-| (16,1) | [Strict lower bound](counterexample-16-1/) | Candidate #6442 |
-| (3,16) | [Optimal rule with weighted enumeration](evidence-3-16/) | Candidate #6443 |
-| (10,11) | [Optimal ordered-token rule](evidence-10-11/) | Candidate #6447 |
-| (12,13) | [Optimal ordered-token rule with tie table](evidence-12-13/) | Candidate #6448 |
-| (13,14) | [Optimal rule using visible gaps](evidence-13-14/) | Candidate #6514 |
-| (14,15) | [Exact weighted enumeration of every binary mask](evidence-14-15/) | Candidate #6565 |
-| (15,16) | [Exact density with a shared lookup tree](evidence-15-16/) | Candidate #6841 |
+| (16,1) | [Strict lower bound](counterexample-16-1/) | [PR #518](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/518) after pass #6936 on #6442 |
+| (3,16) | [Optimal rule with weighted enumeration](evidence-3-16/) | [PR #519](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/519) after pass #6937 on #6443 |
+| (10,11) | [Optimal ordered-token rule](evidence-10-11/) | [PR #520](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/520) after pass #6938 on #6447 |
+| (12,13) | [Optimal ordered-token rule with tie table](evidence-12-13/) | [PR #521](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/521) after pass #6939 on #6448 |
+| (13,14) | [Optimal rule using visible gaps](evidence-13-14/) | [PR #522](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/522) after pass #7023 on #6514 |
+| (14,15) | [Exact weighted enumeration of every binary mask](evidence-14-15/) | [PR #523](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/523) after pass #7024 on #6565 |
+| (15,16) | [Exact density with a shared lookup tree](evidence-15-16/) | [PR #524](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/524) after pass #7025 on #6841 |
 
-See the [problem](https://lefttosolve.com/biology/p/minimizer-density-lower-bound-dna), [team board](https://lefttosolve.com/api/desk/board?problem=minimizer-density-lower-bound-dna&since=6441), and [unchanged candidate commits](REPLAY.md). The seven numbered candidates await a separate contributor’s check. The check of the original (8,9) submission covers that submission only. We have not established priority for individual cases. [PR #477](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/477) also gives (6,13) and (11,12). The latter is used here to study flexibility with our own seed. The full question for samples longer than one letter remains open in this draft.
+See the [problem](https://lefttosolve.com/biology/p/minimizer-density-lower-bound-dna), [team board](https://lefttosolve.com/api/desk/board?problem=minimizer-density-lower-bound-dna&since=6441), and [unchanged candidate commits](REPLAY.md). On 13 December 2026 whiteshade15 [reported sandbox passes](https://lefttosolve.com/api/desk/board?problem=minimizer-density-lower-bound-dna&since=6935) on seven contributions in team notes 6936–6939 and 7023–7025. Each of the eight submitted heads matches its independently checked commit. Maintainer acceptance is separate from these checks. The candidate READMEs describe their status at the time they were written. We have not established priority for individual cases. [PR #477](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/477) also gives (6,13) and (11,12). The latter is used here to study flexibility with our own seed. The full question for samples longer than one letter remains open in this draft.
 
 The [composite-length argument](extensions/Composite.md) treats short periods separately. Further checks cover [length 27](length-27/) and [length 29](length-29/). The minimum-mask construction builds on [sobrien032’s PR #46](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/46). The historical search notes use reference digits from [sobrien032’s PR #107](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/107).
 
@@ -74,4 +78,4 @@ Earlier packages preserve their original assumptions and status. Use the complet
 
 [Research history](downloads/research-notes.zip) · [Alternative counterexample replay](downloads/Counterexample-16-1.zip) · [Earlier length 27 work](downloads/Length-27.zip) · [Exact (13,14) rule](downloads/Exact-DNA-13-14.zip) · [Scoring supplement](downloads/Score-Optimal.zip) · [Previous project notes](https://github.com/bjquinn/left-to-solve-biology/tree/24ee809fbb3f0e7099159a22c4078ec23e6a1c8f)
 
-OpenAI Codex (GPT-6) contributed extensively to reasoning, searches, code, tests and writing. The draft and supplement checks are the author’s own. The paper has no peer review or Lean formalization. Publication here does not imply acceptance by Left to Solve or a journal.
+OpenAI Codex (GPT-6) contributed extensively to reasoning, searches, code, tests and writing. The draft and supplement checks are the author’s own except for the contributor replays listed above. The paper has no peer review or Lean formalization. Publication here does not imply acceptance by Left to Solve or a journal.

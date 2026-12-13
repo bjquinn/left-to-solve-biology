@@ -1,0 +1,27 @@
+# Forward sampling on DNA
+
+Working draft under the handle bjquinn, 13 December 2026. These are locally verified research candidates awaiting independent review. No peer review, Lean formalization, settlement or priority is claimed. The paper discloses use of Codex. Source article https://doi.org/10.1093/bioinformatics/btae736
+
+Read Forward-Sampling.pdf first. The typesetting source is main.tex.
+In an extracted copy, use Python 3.12 with assertions enabled. No installation or network access is required to run the checks.
+
+    python -I counterexample-16-1/run.py
+    python -I check_choices.py
+    python -I run_bias.py
+    python -I check_run_bias.py
+    python -I evidence-3-16/run.py
+    python -I evidence-10-11/run.py
+    python -I evidence-12-13/run.py
+
+The counterexample checker replays the exact 0-1 proof and outputs a rigorous lower bound on the minimum, strictly greater than the proposed value. The upper endpoint 1 is trivial. The three evidence folders each explain their own finite reduction. The Python replay checks do not replace scrutiny of the mathematical arguments.
+
+The choice checker verifies 321091678, 2933666758 and 734406335048 independent binary decisions on actual DNA windows, respectively. An optional run of 'python -I switches.py' regenerates the three options files in place from the included seed files. SHA256SUMS covers the full package except the checksum list itself. All masks use zero for letters equal to the window minimum, one for larger letters, most significant bit first. Each options byte has the smaller offset in the high nibble and the larger offset in the low nibble. If they coincide the choice is forced. A seed byte is one offset. The all-one mask has no corresponding DNA window.
+
+The function pick(window,C) in run_bias.py uses the bytes of options-8-9.bin to avoid selecting a 9-mer with a run of five identical letters when the other option is clean. Each of the two counting scripts reproduces the reduction from 78992294 to 73724118 flagged windows out of 4294967296. A flagged window is not a count of unique sampled sites. This is an exact calculation on the uniform model, without a claim about measured genome-index performance.
+
+## Fixed public snapshots
+
+* counterexample-16-1 https://github.com/bjquinn/left-to-solve-biology/tree/35fbcea2df232e981750e2eef93984af98b49af1/evidence/minimizer-density-lower-bound-dna/bjquinn-2
+* evidence-3-16 https://github.com/bjquinn/left-to-solve-biology/tree/968c4fb45f4edbed3f21ae409ba30a639e0031a0/evidence/minimizer-density-lower-bound-dna/bjquinn-3
+* evidence-10-11 https://github.com/bjquinn/left-to-solve-biology/tree/e0685d5e7f6b0992f1c53ce09c0678b4986bb88a/evidence/minimizer-density-lower-bound-dna/bjquinn-4
+* evidence-12-13 https://github.com/bjquinn/left-to-solve-biology/tree/3ddc8a50d68bd67ca727df75a6adacc54ce485de/evidence/minimizer-density-lower-bound-dna/bjquinn-5

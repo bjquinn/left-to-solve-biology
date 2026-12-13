@@ -1,0 +1,28 @@
+counterexample-16-1/run.py 0 {"w": 16, "k": 1, "contexts": 17179869184, "necessary_rows": 156360, "contradiction_at": 5041, "necklace": 2021161084, "charged_at_least": 2021161090}
+{"interval": ["1010580545/8589934592", "1"]}
+
+switches.py 0  101830, 125916, 117104, 103386, 139902], "dna_by_high": [0, 83740125868, 167901978392, 244697138892, 322120585770, 418774944466, 483300994436, 458270868574, 482653580264, 587702427664, 734406335048], "level": 10, "free_DNA": 734406335048}
+
+check_choices.py 0 738 independent DNA decisions 2933666758 cycles checked 27595 exact density 6329425489/17179869184
+(11, 12) masks with two choices 139902 independent DNA decisions 734406335048 cycles checked 364723 exact density 573658240579/4398046511104
+
+run_bias.py 0 small enumeration passed
+windows 4294967296 original bad 78992294 left bad 78094614 right bad 79488848 optimized bad 73724118 gain vs original 5268176
+
+check_run_bias.py 0 inclusion-exclusion (78992294, 73724118)
+
+evidence-3-16/run.py 0 {"w": 3, "k": 16, "contexts": 274877906944, "charged": 101270807824}
+{"interval": ["6329425489/17179869184", "6329425489/17179869184"]}
+
+evidence-10-11/run.py 0 ordered spacing lists 154
+binary classes 99880
+DNA 628292358744 4398046511104
+{"interval": ["78536544843/549755813888", "78536544843/549755813888"]}
+
+evidence-12-13/run.py 0 ing checks [178, 1456]
+boundary 308684 entries reached 2354
+odd lists 200 entries reached 2354
+DNA 135107988821200 1125899906842624 8444249301325/70368744177664
+{"interval": ["8444249301325/70368744177664", "8444249301325/70368744177664"]}
+
+Archive and regenerated tables checked from a clean directory.

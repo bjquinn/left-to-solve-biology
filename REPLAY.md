@@ -4,6 +4,14 @@ Austin Quinn (primary author) · BJ Quinn (secondary contributor) · Working dra
 
 Start with the [illustrated overview](DNA-in-one-page.pdf) or [fifth draft](Forward-Sampling.pdf). Run commands from the directory containing this guide. Check SHA256SUMS before regenerating any outputs. On a system with GNU coreutils, use `sha256sum -c SHA256SUMS`.
 
+## Five-letter supplement
+
+See the [counting argument, sets and finite proofs](five-letters/). Run the following from the repository root. The last check can take several minutes.
+
+    python -I -B five-letters/verify.py
+    node five-letters/window.mjs
+    node five-letters/window.mjs 230
+
 ## Separate paper on reverse-complement symmetry
 
 Read the [paper](symmetric/Reverse-Complements.pdf) and [check descriptions](symmetric/). These commands use the Python standard library and Node.js. The final command checks all 24,137,569 rank assignments against the recorded table.

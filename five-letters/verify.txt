@@ -1,0 +1,10 @@
+mixed lower bound 204
+closed walks by length {1: 4, 5: 124, 6: 36}
+fixed-to-fixed paths 64 covering 184 edges
+size lower bound 228
+set 228 maximum unmarked starts 32 first guaranteed length 37
+one longest miss AAAAGTGGGGAGAAACATATGCTACACCCCTCTAAA
+set 230 maximum unmarked starts 28 first guaranteed length 33
+one longest miss GCTACACCCCACATTATAAAGAGGGGAGAAAA
+set 232 maximum unmarked starts 26 first guaranteed length 31
+one longest miss CCTACAAAACAGCCGCGAGTATTTTGTAGC

@@ -1,0 +1,3 @@
+variables through 8374 clauses 40519
+contradiction at step 188628
+230 marks cannot guarantee a hit at width 28

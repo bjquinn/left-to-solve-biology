@@ -32,6 +32,10 @@ A [16 KiB file](hitting-17/flags.bin) works for every finite ordered alphabet. O
 
 On DNA, **30 of the 64 triples** suffice to hit every 11-letter string. With fewer than 30, arbitrarily long strings can avoid all the chosen words. Requiring a hit every 10 letters raises the minimum to 32. See the [proof, full table and checks](symmetric/). This is a result on sets of words with a coverage guarantee. It leaves the original four-letter forward optimum open.
 
+### Five-letter words
+
+The [five-letter supplement](five-letters/) determines the exact minimum on DNA. With strand symmetry, **228 of 1,024 words** guarantee a hit in every 37-letter string. Requiring a hit in 33 letters takes 230 words, and 31 letters takes 232. A short counting argument proves the first minimum. Three bitmaps and two independently replayable deduction files establish the precise window thresholds for 228 and 230.
+
 ## The exact answer for unequal frequencies on two letters
 
 [Proof, selector and two verification programs](threshold-16/). For every pair of positive letter frequencies we determine the minimum density at width 16. The optimal table switches when the frequencies have ratio about **5.09655 to 1**. On larger alphabets we determine the optimum for the family using the first present letter and all its positions, for every frequency distribution. Checking rarer letters first is optimal in that family. The unrestricted equal-frequency DNA question stays open.
@@ -90,4 +94,4 @@ Earlier packages preserve their original assumptions and status. Use the complet
 
 [Research history](downloads/research-notes.zip) · [Alternative counterexample replay](downloads/Counterexample-16-1.zip) · [Earlier length 27 work](downloads/Length-27.zip) · [Exact (13,14) rule](downloads/Exact-DNA-13-14.zip) · [Scoring supplement](downloads/Score-Optimal.zip) · [Previous project notes](https://github.com/bjquinn/left-to-solve-biology/tree/24ee809fbb3f0e7099159a22c4078ec23e6a1c8f)
 
-OpenAI Codex (GPT-6) contributed extensively to reasoning, searches, code, tests and writing. The draft and supplement checks are local checks except for the contributor replays listed above. The paper has no peer review or Lean formalization. Publication here does not imply acceptance by Left to Solve or a journal.
+OpenAI Codex (GPT-6) contributed extensively to reasoning, searches, code, tests and writing. Aside from the contributor replays listed above, all checks were local. The paper has no peer review or Lean formalization. Publication here does not imply acceptance by Left to Solve or a journal.

@@ -16,7 +16,7 @@ pdftitle={When the necklace bound fails for forward sampling},pdfauthor={bjquinn
 \setlength{\emergencystretch}{1em}
 \raggedbottom
 \pagestyle{myheadings}
-\markboth{Forward sampling}{\small\color{ink}\sffamily FORWARD SAMPLING\hfill Draft 2\qquad}
+\markboth{Forward sampling}{\small\color{ink}\sffamily FORWARD SAMPLING\hfill Draft 3\qquad}
 \begin{document}
 \thispagestyle{plain}
 \topic{COMBINATORIAL BIOINFORMATICS \quad / \quad WORKING DRAFT}
@@ -27,7 +27,7 @@ pdftitle={When the necklace bound fails for forward sampling},pdfauthor={bjquinn
 {\sffamily bjquinn \quad $\cdot$ \quad 13 December 2026 \quad $\cdot$ \quad Independent review pending\par}
 \medskip\hrule\medskip
 \textbf{Abstract.}
-Kille et al.\ conjectured that the necklace lower bound for forward sampling is attained whenever $k\equiv 1\bmod w$. We give a computer-assisted counterexample at $w=16$, $k=1$. A proof of integer infeasibility over two symbols forces at least six excess charged contexts on DNA. In the positive direction we characterize attainment with prescribed target positions, treating short periods separately. We also give an exact DNA rule at $(13,14)$. We construct families of optimal selectors for three parameter pairs. At $(8,9)$ at least $321\,091\,678$ DNA windows can each be assigned either of two offsets independently. This freedom reduces exposure to long runs of identical letters in an exact uniform-source calculation. The case $k>1$ of the general conjecture remains open here.
+Kille et al.\ conjectured that the necklace lower bound for forward sampling is attained whenever $k\equiv 1\bmod w$. We give a computer-assisted counterexample at $w=16$, $k=1$. A proof of integer infeasibility over two symbols forces at least six excess charged contexts on DNA. In the positive direction we characterize attainment with prescribed target positions, treating short periods separately. Exact rules at $(13,14)$ and $(14,15)$ extend the positive results. We construct families of optimal selectors. At $(8,9)$ at least $321\,091\,678$ DNA windows can each be assigned either of two offsets independently. At $(8,9)$ and $(14,15)$ this freedom reduces exposure to long runs on a uniform source. The case $k>1$ of the general conjecture remains open here.
 
 \section{The question and the obstruction}
 A sampler chooses one of $w$ adjacent length-$k$ substrings. Let $n=w+k$, $|\Sigma|=q\ge2$, and $f:\Sigma^{n-1}\to\{0,\ldots,w-1\}$ be the chosen starting offset. For a length-$n$ word with prefix $U$ and suffix $V$ of length $n-1$, the absolute advance is $J=1+f(V)-f(U)$. Forwardness requires $J\ge0$. The uniform density $d(f)$ is the number of words with $J>0$ divided by $q^n$.
@@ -223,6 +223,34 @@ The class counts for periods 1, 3, 9 and 27 give
  =2\,001\,599\,834\,386\,904 .
 \]
 Run \code{python -I evidence-13-14/run.py} in the archive. The optional JavaScript implementation independently checks the earlier exceptions. The coverage argument uses an exact partition of the input space and remains subject to external review.
+
+\newpage
+\topic{AN EXHAUSTIVE MASK CHECK AT LENGTH 29}
+\section{A larger family at width 14}
+\begin{theorem}
+For DNA at $(14,15)$ an explicit forward rule attains the necklace bound. At least $4\,913\,547\,064\,593\,932$ distinct 28-letter windows admit an independent binary choice of offset in one such family.
+\end{theorem}
+\textbf{Certificate.}
+Run \code{python -I evidence-14-15/run.py}. The
+\repo{d3a6c75e963fe16ed8178b89dc902e49e8334e65}{7}{standalone certificate}
+expands a concatenation table to $2^{28}$ offsets. Mark each smallest letter with zero. The first position occupies the low bit in this table. The program checks the offset range, the two pinned singleton endpoints from Section~4, and all $2^{29}$ binary transitions. For a suffix mask $j$ the prefix indices are $2j\bmod 2^{28}$ and the following index. No advance is negative.
+
+\textbf{Counting.}
+A mask with $r<29$ ones represents $\sum_{b=0}^3 b^r$ DNA strings, with $0^0=1$. The all-one mask represents none. Section~4 shows that even when a unique minimum is hidden, the charge bit is unchanged. The recorded charge counts are one on each constant mask and $3\binom{29}{r}/29$ at every interior weight $r$. Applying the multiplicities gives
+\[
+4+3(4^{29}-4)/29=29\,816\,935\,463\,970\,184.
+\]
+Primality gives equality with the lower bound. The search used different comparisons for short tied tokens. Correctness follows from the table alone.
+
+\textbf{Separate switches.}
+In \code{length-29/runs29.mjs} use high-bit-first indexing. Traverse the masks in increasing order, excluding the constants and pinned endpoints. Skip any mask adjacent by one shift to a previously accepted mask. For each remaining mask $u$ with offset $x$, test alternatives $y$ in increasing order. For each closing bit let $a,c$ be the offsets at the preceding and following masks on that circle. Require both forward inequalities and
+\[
+[a\ne x+1]+[x\ne c+1]=[a\ne y+1]+[y\ne c+1].
+\]
+Take the first successful change. No two selected masks share an edge, so these checks apply simultaneously. Every nonconstant circle visits a given mask at most once. A hidden singleton minimum still has both incident edges charged. Thus distinct DNA words represented by the same mask may also choose independently. The program verifies both neighbors again for all $18\,776\,409$ selected masks. Weighting as above at length 28 gives the stated count.
+
+\textbf{Five-letter runs.}
+Switch exactly when this clears a flagged sample as in Section~6. Two counting programs agree on a drop from $2\,797\,902\,454\,524\,144$ to $2\,651\,574\,430\,650\,480$ flagged windows out of $4^{28}$, a relative reduction of $5.23\%$. This calculation assumes uniform DNA. It measures no performance on genome data.
 
 \newpage
 \topic{REPRODUCIBILITY AND SCOPE}

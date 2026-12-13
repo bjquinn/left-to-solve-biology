@@ -1,10 +1,10 @@
 # When the necklace bound fails for forward sampling
 
-**Second research draft by bjquinn · 13 December 2026 · Independent review pending**
+**Third research draft by bjquinn · 13 December 2026 · Independent review pending**
 
 [One-page illustrated introduction](DNA-in-one-page.pdf) · [Research paper](Forward-Sampling.pdf) · [Complete replay package](downloads/Forward-Sampling-Research.zip) · [LaTeX source](main.tex)
 
-**New in draft 2.** Sections 7 and 8 extend the target criterion to composite lengths and describe the exact four-letter construction for (13,14). The replay package now includes the tables and checks for both results.
+**New in draft 3.** Section 9 gives an exact rule for (14,15). Two checks show a 5.23% relative reduction in windows selecting a sample with a long run under uniform DNA. [Read the result and replay it](length-29/).
 
 A DNA sampler chooses a short fragment from each sliding window. How rarely can it change its choice without ever moving backwards? Kille et al. proved a lower bound in [Bioinformatics](https://doi.org/10.1093/bioinformatics/btae736) and asked in Conjecture 1 whether a particular arithmetic condition guarantees equality.
 
@@ -24,8 +24,15 @@ The paper gives a test for prescribed target positions at arbitrary context leng
 | (10,11) | [Optimal ordered-token rule](evidence-10-11/) | Candidate #6447 |
 | (12,13) | [Optimal ordered-token rule with tie table](evidence-12-13/) | Candidate #6448 |
 | (13,14) | [Optimal rule using visible gaps](evidence-13-14/) | Candidate #6514 |
+| (14,15) | [Exact weighted enumeration of every binary mask](evidence-14-15/) | Candidate #6565 |
 
-See the [problem](https://lefttosolve.com/biology/p/minimizer-density-lower-bound-dna), [team board](https://lefttosolve.com/api/desk/board?problem=minimizer-density-lower-bound-dna&since=6441), and [unchanged candidate commits](REPLAY.md). All five candidates were awaiting independent review when posted. We have not established priority for individual cases. [PR #477](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/477) also gives (6,13) and (11,12). The latter is used here to study flexibility with our own seed. The full question for samples longer than one letter remains open in this draft.
+See the [problem](https://lefttosolve.com/biology/p/minimizer-density-lower-bound-dna), [team board](https://lefttosolve.com/api/desk/board?problem=minimizer-density-lower-bound-dna&since=6441), and [unchanged candidate commits](REPLAY.md). All six candidates were awaiting independent review when posted. We have not established priority for individual cases. [PR #477](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/477) also gives (6,13) and (11,12). The latter is used here to study flexibility with our own seed. The full question for samples longer than one letter remains open in this draft.
+
+### Exact DNA construction at length 29
+
+A [new standalone Python certificate](evidence-14-15/) checks all 536,870,912 binary mask transitions and counts their four-letter multiplicities. It attains the bound of 29,816,935,463,970,184 charges out of 288,230,376,151,711,744 contexts. A separate JavaScript construction agrees at every one of the 268,435,456 table entries. The mask argument needs independent review. See [candidate #6565](https://github.com/bjquinn/left-to-solve-biology/tree/d3a6c75e963fe16ed8178b89dc902e49e8334e65/evidence/minimizer-density-lower-bound-dna/bjquinn-7).
+
+The [additional checks](length-29/) identify 4,913,547,064,593,932 DNA windows with independent choices. Switching to avoid five identical letters in a row when possible reduces the number of flagged windows from 2,797,902,454,524,144 to 2,651,574,430,650,480. Both rules have the same optimal density on uniform DNA. Real-genome performance is untested.
 
 ### Exact DNA construction at length 27
 
@@ -41,7 +48,7 @@ The [new standalone proof](evidence-13-14/) removes all 28 remaining exceptions 
 
 ### Reproduce and inspect
 
-Use [the replay instructions](REPLAY.md) with Python 3.12. No external dependencies are needed for the eight principal programs. [Local results](replication-log.txt) include a fresh rebuild of the option tables and an exact-byte comparison. The interval and format checks alone do not validate the mathematical reductions.
+Use [the replay instructions](REPLAY.md) with Python 3.12. No external dependencies are needed for the nine principal programs. [Local results](replication-log.txt) include a fresh rebuild of the option tables and an exact-byte comparison. The interval and format checks alone do not validate the mathematical reductions.
 
 - [Download all earlier research notes, searches and proofs](downloads/research-notes.zip). This chronological collection includes exploratory and superseded results, the earlier standalone JavaScript proof, the binary (13,14) construction and the DNA rule with 296 excess charges at (13,14). Its older status statements refer to the time of each experiment. Some optional searches need additional dependencies. The reference data in pr107-digits.txt comes from [sobrien032, PR #107](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/107).
 - [Download the extended counterexample materials](downloads/Counterexample-16-1.zip) for an alternative replay of the proof.

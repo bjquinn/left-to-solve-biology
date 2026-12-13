@@ -1,8 +1,8 @@
 # When the necklace bound fails for forward sampling
 
-**Research draft by bjquinn · 13 December 2026 · Independent review pending**
+**Research draft by bjquinn Â· 13 December 2026 Â· Independent review pending**
 
-[One-page illustrated introduction](DNA-in-one-page.pdf) · [Research paper](Forward-Sampling.pdf) · [Complete replay package](downloads/Forward-Sampling-Research.zip) · [LaTeX source](main.tex)
+[One-page illustrated introduction](DNA-in-one-page.pdf) Â· [Research paper](Forward-Sampling.pdf) Â· [Complete replay package](downloads/Forward-Sampling-Research.zip) Â· [LaTeX source](main.tex)
 
 A DNA sampler chooses a short fragment from each sliding window. How rarely can it change its choice without ever moving backwards? Kille et al. proved a lower bound in [Bioinformatics](https://doi.org/10.1093/bioinformatics/btae736) and asked in Conjecture 1 whether a particular arithmetic condition guarantees equality.
 
@@ -22,11 +22,17 @@ The paper gives a test for prescribed target positions at prime context lengths 
 | (10,11) | [Optimal ordered-token rule](evidence-10-11/) | Candidate #6447 |
 | (12,13) | [Optimal ordered-token rule with tie table](evidence-12-13/) | Candidate #6448 |
 
-See the [problem](https://lefttosolve.com/biology/p/minimizer-density-lower-bound-dna), [team board](https://lefttosolve.com/api/desk/board?problem=minimizer-density-lower-bound-dna&since=6441), and [unchanged candidate commits](REPLAY.md). The four new candidates were awaiting independent review when this draft was posted. We have not established priority for individual cases. [PR #477](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/477) also gives (6,13) and (11,12). The latter is used here to study flexibility with our own seed. The full question for samples longer than one letter remains open in this draft.
+See the [problem](https://lefttosolve.com/biology/p/minimizer-density-lower-bound-dna), [team board](https://lefttosolve.com/api/desk/board?problem=minimizer-density-lower-bound-dna&since=6441), and [unchanged candidate commits](REPLAY.md). The four original candidates and the later (13,14) candidate were awaiting independent review when posted. We have not established priority for individual cases. [PR #477](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/477) also gives (6,13) and (11,12). The latter is used here to study flexibility with our own seed. The full question for samples longer than one letter remains open in this draft.
 
-### New results at length 27
+### Exact DNA construction at length 27
 
-- [Four-letter DNA at (13,14)](extensions/TwentyEight.md). A revised rule reaches the lower bound on all but 28 primitive necklaces, down from 148. The exact remaining gap for this rule is 56 charges in $4^{27}$ contexts. The minimum is still unknown.
+The [new standalone proof](evidence-13-14/) removes all 28 remaining exceptions from our earlier rule. It selects from 13 overlapping 14-mers and reaches the proposed count of **2,001,599,834,386,904** charges out of **18,014,398,509,481,984** contexts. The proof uses a 185-entry table of visible spacings to choose among ties. This is a finite, computer-assisted candidate awaiting independent review. The universal question for longer samples remains open.
+
+[Download the new proof and checks](downloads/Exact-DNA-13-14.zip) · [Supplementary checks and search](length-27/) · [Left to Solve candidate #6514](https://github.com/bjquinn/left-to-solve-biology/tree/e2e5f69792ec83087f258fd8bc23ad96d5872126/evidence/minimizer-density-lower-bound-dna/bjquinn-6)
+
+### Earlier and related results at length 27
+
+- [Four-letter DNA at (13,14)](extensions/TwentyEight.md). A revised rule reaches the lower bound on all but 28 primitive necklaces, down from 148. The exact remaining gap for this rule is 56 charges in $4^{27}$ contexts. The newer construction above supersedes that upper bound.
 - [A criterion for every context length](extensions/Composite.md). The target method extends to composite lengths with short-period choices fixed. At (13,14) on two symbols the construction yields 1,787,965 independent choices while retaining optimality. A second verifier checks all $2^{27}$ binary inputs.
 - [Download the additional proofs and checks](downloads/Length-27.zip). These are working results following the paper draft, awaiting independent review. [Local replay results](extensions/checks.txt).
 

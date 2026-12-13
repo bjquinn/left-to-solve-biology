@@ -1,0 +1,16 @@
+{ forms: 815993 }
+{ odd: 351 }
+{ q: 4, m: 2, tried: 331, bad: 0 }
+{ q: 5, m: 3, tried: 103, bad: 0 }
+{ q: 6, m: 3, tried: 75, bad: 0 }
+{ q: 7, m: 4, tried: 28, bad: 0 }
+{ q: 8, m: 4, tried: 10, bad: 0 }
+{ q: 9, m: 5, tried: 1, bad: 0 }
+{ repaired: 148 }
+{ exceptions: 0 }
+{
+  target: 2001599834386904n,
+  observed: 2001599834386904n,
+  denominator: 18014398509481984n
+}
+{ seeded: 300000 }

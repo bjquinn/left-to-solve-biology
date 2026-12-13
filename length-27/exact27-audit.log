@@ -1,0 +1,13 @@
+sha256 ee28a665f55d444efeec81a2033b7c1ac7cb87d554263cc43b8c3c5a1468708f
+0.092 0 OK: ready for its check
+111.602 0 direct d65367500954f52967e8bc31ee11939a023d799c505a0e398942b7b7df116996 ties 1d91382015db1c90eb60019482ba62c6c4db7c4d4b9a3b09dff90a7480b7ade3
+verified gap keys 185 support cases 1629
+ordinary gap cases [331, 103, 75, 28, 10, 1]
+boundary 815993 entries reached 6579
+odd lists 351 entries reached 6579
+{"w": 13, "k": 14, "contexts": 18014398509481984, "charged": 2001599834386904}
+{"interval": ["250199979298363/2251799813685248", "250199979298363/2251799813685248"]}
+0.062 0 certified: the run's interval [250199979298363/2251799813685248, 250199979298363/2251799813685248] lies inside the claimed [250199979298363/2251799813685248, 250199979298363/2251799813685248] (exact rational comparison)
+0.053 3 certified: the run's interval [250199979298363/2251799813685248, 250199979298363/2251799813685248] lies inside the claimed [250199979298363/2251799813685248, 250199979298363/2251799813685248] (exact rational comparison)
+needs review: problems/minimizer-density-lower-bound-dna.json states no machine-readable target, so nothing here checks that the claim answers the problem; a maintainer decides
+local format and exact-rational checks passed

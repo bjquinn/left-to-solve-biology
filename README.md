@@ -43,6 +43,10 @@ The [new rule](evidence-15-16/) attains the bound on all 69,273,666 nonconstant 
 
 For correlated letters we give [a simple rule with a provable gap](optimal-31/Repeated.md) at every width when the sample length is one more than a multiple of the width. It attains the optimum through second order as the repeat probability tends to one. This supplement postdates the PDFs.
 
+## Using the order of the letters
+
+A [short scan and its proof](ordered-31/) use the first downward step in the window. For fifteen choices and four letters, the scan beats the uniform-optimal table when the chance of repeating the last letter exceeds about 90.43% and is below 100% in the symmetric model. From 99.4% up to but excluding 100%, it beats every forward rule that can see only the locations of letter changes. The supplement also gives a sharp third-order bound for that class at every width with sample length one greater than the width.
+
 ## Evidence on Left to Solve
 
 Each pair gives the number of possible starts and the length of the chosen fragment. A charge is one move to a new position.

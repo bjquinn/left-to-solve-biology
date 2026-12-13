@@ -35,6 +35,14 @@ See [the proof and two output logs](length-31/). The first command runs a standa
     python -I -B length-31/run.py
     node length-31/direct.mjs
 
+## The ordered scan for repeated letters
+
+The [supplement](ordered-31/) includes [proofs](ordered-31/Proof.md) and two ways to calculate the move counts. The third program verifies the small case at width three. All three use Python 3.12 and its standard library.
+
+    python -I -B ordered-31/rules.py
+    python -I -B ordered-31/enumerate_rates.py
+    python -I -B ordered-31/small.py
+
 ## Core checks
 
 In an extracted copy, use Python 3.12 with assertions enabled. The following standard library checks require no installation or network access. The long proof for the infinite family requires an additional run described below.

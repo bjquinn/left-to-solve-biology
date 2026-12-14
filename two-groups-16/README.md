@@ -14,6 +14,10 @@ Split any finite alphabet into two nonempty groups. Give transitions within eith
 
 Within a group the letters are interchangeable. Once one group is empty, finish the other. This ordering is computed once, before reading the input. The [proof](Proof.md) gives the optimal sampling tables for these orders and rules out every other order. [Exact calculator](optimum.py) · [Tests](test.py) · [Recorded results](checks.txt)
 
+The [general partition theorem](../many-groups-16/) allows any number of groups under a common weight for all crossings.
+
+A separate [binary result](Spacing.md) uses the maximum number of nonneighboring ones on a circle. It gives the exact optimum for every positive geometric ratio and additional monotone price curves, including a [fifth exclusion](Spacing.md#proof) for decreasing prices.
+
 ## Four letters
 
 With groups AC and GT, the order ACGT is optimal when $y<1$. When $y>1$, AGCT is optimal. With groups A and CGT, the special letter A must come first below 1 and must be one of the **last two** above 1.

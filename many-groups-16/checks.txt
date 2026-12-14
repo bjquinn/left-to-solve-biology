@@ -1,0 +1,13 @@
+Local checks on 13 December 2026. Python 3.12, standard library.
+
+python -I -B grouping.py
+h 1/2 order GTAC tables AAA excess 18699/16384 p 68521157167/582429185458
+h 1 order ACGT tables PPA excess 794 p 1010580939/8589934592
+h 2 order ACGT tables QQP excess 428372 p 4210671974298/35790709960937
+h 5 order ACGT tables QQU excess 2719481212 p 569341672837746367/4839404216231395328
+
+python -I -B test.py
+4050 partition and weight combinations passed through size 12.
+8832 permutations checked including all minimizing ties.
+49 exact move totals and masses matched the oriented mask counts.
+Analytic endpoint and invalid-input checks passed.

@@ -1,0 +1,53 @@
+Local checks on 13 December 2026. Node.js and Python 3.12 with python-sat.
+
+node replay.mjs separated
+separated variables 1308414 clauses 8317150 used 248621 proof lines 6410
+Contradiction verified with string-based clause generation
+
+python -I -B verify.py separated --native
+separated variables 1308414 clauses 8317150 used 248621 proof lines 6410
+Contradiction at step 6408
+
+node replay.mjs four
+four variables 1461182 clauses 9316644 used 409661 proof lines 8480
+Contradiction verified with string-based clause generation
+
+python -I -B verify.py four --native
+four variables 1461182 clauses 9316644 used 409661 proof lines 8480
+Contradiction at step 8479
+
+node replay.mjs tight
+tight variables 1498622 clauses 9555582 used 413497 proof lines 10255
+Contradiction verified with string-based clause generation
+
+python -I -B verify.py tight --native
+tight variables 1498622 clauses 9555582 used 413497 proof lines 10255
+Contradiction at step 10254
+
+node replay.mjs five
+five variables 1458014 clauses 9310840 used 311436 proof lines 8454
+Contradiction verified with string-based clause generation
+
+python -I -B verify.py five --native
+five variables 1458014 clauses 9310840 used 311436 proof lines 8454
+Contradiction at step 8453
+
+node replay.mjs low
+low variables 1114110 clauses 8581512 used 1021378 proof lines 58316
+Contradiction verified with string-based clause generation
+
+python -I -B verify.py low --native
+low variables 1114110 clauses 8581512 used 1021378 proof lines 58316
+Contradiction at step 58315
+
+python -I -B spacing.py
+ratio 1/100 rule A excess 1/100000000000000 probability 10460340278067813/13912892363575553
+ratio 1/2 rule A excess 1/128 probability 107779/914177
+ratio 1 rule A excess 1 probability 15423/131072
+ratio 2 rule P excess 64 probability 1035561/8799797
+ratio 5 rule P excess 15625 probability 538759671/4576394696
+ratio 637/125 rule P excess 66809249633371609/3814697265625 probability 36801463297913825464011423/312600246063657121728754688
+ratio 5097/1000 rule Q excess 4383091540810716507/250000000000000 probability 618295608349703058216465841276993/5251947162691622837569249009127233
+ratio 6 rule Q excess 38232 probability 2007685969/17052408637
+ratio 100 rule Q excess 40503000000 probability 5442618456919560401/46187256539540763401
+All 131072 cycle sizes counted. All pricing checks passed.

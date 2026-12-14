@@ -4,6 +4,21 @@ Austin Quinn (primary author) · BJ Quinn (secondary contributor) · Working dra
 
 Start with the [illustrated overview](DNA-in-one-page.pdf) or [draft 5.2](Forward-Sampling.pdf). Run commands from the directory containing this guide. Check SHA256SUMS before regenerating any outputs. On a system with GNU coreutils, use `sha256sum -c SHA256SUMS`.
 
+## Choosing an order for an arbitrary partition
+
+The [general proof](many-groups-16/Proof.md) uses the two-group bounds below. The [recorded checks](many-groups-16/checks.txt) include a recursion over partitions, comparisons of every order on small examples, and independent counts of the move probabilities.
+
+    python -I -B many-groups-16/grouping.py
+    python -I -B many-groups-16/test.py
+
+## Costs based on separated ones
+
+The [binary proof](two-groups-16/Spacing.md) uses the four cases in the next section and the additional case named low. See the [combined checks](two-groups-16/spacing-checks.txt). The Python checker can run with the standard library alone by omitting --native. The faster option shown uses python-sat.
+
+    python -I -B two-groups-16/spacing.py
+    node two-groups-16/replay.mjs low
+    python -I -B two-groups-16/verify.py low --native
+
 ## Choosing an order for two groups
 
 The [two-group proof](two-groups-16/Proof.md) uses a lower bound based on nonneighboring positions. The [recorded checks](two-groups-16/checks.txt) include direct shift counts, 1,694 interleavings and both readers on all four exclusions. Python verification uses the standard library by default. With python-sat installed, adding --native to each verify.py command uses faster propagation.

@@ -1,4 +1,4 @@
-"""Check the separated-position exclusion. Python 3.10+ or optional python-sat."""
+"""Check the separated-position exclusions. Python 3.10+ or optional python-sat."""
 import argparse
 from pathlib import Path
 from gzip import decompress
@@ -13,8 +13,8 @@ def require(ok, msg):
         raise ValueError(msg)
 
 
-CASES = {"separated": [3], "four": [4,4], "tight": [4,5,2], "five": [5,1]}
-SIZES = {"separated": [2112], "four": [2112,880], "tight": [2112,880,208], "five": [2112,880]}
+CASES = {"low": [], "separated": [3], "four": [4,4], "tight": [4,5,2], "five": [5,1]}
+SIZES = {"low": [], "separated": [2112], "four": [2112,880], "tight": [2112,880,208], "five": [2112,880]}
 
 
 def group(x):
@@ -27,6 +27,8 @@ def group(x):
             x >>= 2
         else:
             x >>= 1
+    if case == "low":
+        return -1 if size <= 7 else None
     if size >= 6:
         return -1
     if 5-size < len(caps):

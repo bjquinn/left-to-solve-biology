@@ -4,8 +4,8 @@ import {readFileSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
 import assert from 'node:assert/strict'
 const label=process.argv[2]
-const capsByName={separated:[3],four:[4,4],tight:[4,5,2],five:[5,1]}
-const groupSizes={separated:[2112],four:[2112,880],tight:[2112,880,208],five:[2112,880]}
+const capsByName={low:[],separated:[3],four:[4,4],tight:[4,5,2],five:[5,1]}
+const groupSizes={low:[],separated:[2112],four:[2112,880],tight:[2112,880,208],five:[2112,880]}
 assert(Object.hasOwn(capsByName,label))
 const caps=capsByName[label]
 const n=17,w=n-1,N=2**w,base=N*(w-1)
@@ -27,6 +27,7 @@ function groupIndex(s,j){
   // On each run one can choose every other position, starting at the first.
   assert(s.startsWith("0"))
   const size=s.split("0").reduce((a,run)=>a+Math.ceil(run.length/2),0)
+  if(label==="low")return size<8 ? -1 : 99
   return size>5 ? -1 : size>=6-caps.length ? 5-size : 99
 }
 const byClass=caps.map(()=>[])

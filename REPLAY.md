@@ -4,6 +4,30 @@ Austin Quinn (primary author) · BJ Quinn (secondary contributor) · Working dra
 
 Start with the [illustrated overview](DNA-in-one-page.pdf) or [draft 5.2](Forward-Sampling.pdf). Run commands from the directory containing this guide. Check SHA256SUMS before regenerating any outputs. On a system with GNU coreutils, use `sha256sum -c SHA256SUMS`.
 
+## All circular binary pair weights
+
+The [complete formula](binary-complete-16/) and [lower bound](binary-complete-16/Proof.md) build on the earlier results below. The [recorded output](binary-complete-16/checks.txt) includes independent price calculations, both rectangle proofs and both readers of all fourteen new exclusions.
+
+    python -I -B binary-complete-16/optimum.py
+    node binary-complete-16/direct.mjs
+    python -I -B binary-complete-16/test.py
+    python -I -B binary-complete-16/rectangles.py
+    node binary-complete-16/rectangles.mjs
+    node binary-complete-16/replay.mjs first
+    node binary-complete-16/replay.mjs second
+    node binary-complete-16/replay.mjs third
+    node binary-complete-16/replay.mjs rise
+    node binary-complete-16/replay.mjs four
+    node binary-complete-16/replay.mjs six
+    node binary-complete-16/replay.mjs eleven
+    node binary-complete-16/replay.mjs ridge
+    node binary-complete-16/replay.mjs alone
+    node binary-complete-16/replay.mjs short
+    node binary-complete-16/replay.mjs raise2
+    node binary-complete-16/replay.mjs raise3
+    node binary-complete-16/replay.mjs raise5
+    node binary-complete-16/replay.mjs raise4
+
 ## When the sixth sampling rule helps
 
 The [formula for repeat-weight ratios of at least 3](phase-16/) uses the earlier tables and exclusions below. The [proof](phase-16/Proof.md) includes one new exclusion. See the [recorded output](phase-16/checks.txt) for agreement between direct scores and the rotation census and for two certificate checks.

@@ -8,6 +8,8 @@ A rule looks at a 16-bit window and marks one of its positions. When the window 
 
 [Proof](Proof.md) · [Python selector](phase.py) · [Direct enumeration](direct.mjs) · [Tests](test.py) · [Recorded checks](checks.txt)
 
+The [complete binary result](../binary-complete-16/) extends the formula to every ratio and proves that six tables are necessary.
+
 ## Two examples
 
 Give the bit pairs 00, 01, 10 and 11 respective weights $1,x,1,z$. The entries below count weighted moves above a common baseline at each input. Smaller is better. The winning rule in each row is optimal among **all deterministic forward tables** for the circular model defined below.
@@ -74,7 +76,7 @@ For **every** $z\ge1$ and $x>0$, $N$ is optimal if and only if
 
 $$x^2\ge(3S-1)x+S\quad\text{and}\quad 2(S-1)x\le S(z^3-1)+1.$$
 
-The two inequalities can hold together only at $z\ge z_*$. Even where the full optimum is unknown, comparison with $Q$ and $V$ rules out $N$. The result does not assert that 3 is the smallest ratio for which the complete formula holds. Part of $1<z<3$ remains open. The original unrestricted four-letter problem also remains open, with a gap of 788 moves.
+The two inequalities can hold together only at $z\ge z_*$. Even where the full optimum is unknown, comparison with $Q$ and $V$ rules out $N$. The result does not assert that 3 is the smallest ratio for which the complete formula holds. The [next proof](../binary-complete-16/Proof.md) covers $1<z<3$. The original unrestricted four-letter problem also remains open, with a gap of 788 moves.
 
 ## Reproduction
 

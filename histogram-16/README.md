@@ -20,6 +20,8 @@ For unrestricted rules on four letters the possible saving is still **0 to 788 m
 
 [A second result](Switches.md) finds the exact largest number of independent changes to the published table that preserve its score. It also gives [an example](Switches.md#a-small-example) using the counts in a way the earlier support test excludes.
 
+The [circular-order supplement](../cyclic-order-16/) allows extra information about the ordering of the remaining letters. It includes an optimal example that fails the condition below for every anchor on one support.
+
 ## Precise condition
 
 The support of a word is the set of letters in it. For each support S with at least three letters, choose a single anchor in S. Whenever two 16-letter windows

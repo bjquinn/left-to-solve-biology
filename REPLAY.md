@@ -4,6 +4,15 @@ Austin Quinn (primary author) · BJ Quinn (secondary contributor) · Working dra
 
 Start with the [illustrated overview](DNA-in-one-page.pdf) or [draft 5.2](Forward-Sampling.pdf). Run commands from the directory containing this guide. Check SHA256SUMS before regenerating any outputs. On a system with GNU coreutils, use `sha256sum -c SHA256SUMS`.
 
+## Circular order after removing one letter
+
+See the [proof and hypotheses](cyclic-order-16/) and [recorded checks](cyclic-order-16/checks.txt). The path and example programs use the Python standard library. The proof readers independently rebuild the assignment constraints. The faster Python command uses python-sat. Omit --native to use standard Python only.
+
+    python -I -B cyclic-order-16/paths.py
+    python -I -B cyclic-order-16/example.py
+    node cyclic-order-16/replay.mjs
+    python -I -B cyclic-order-16/obstruction.py --native
+
 ## Choosing an order for an arbitrary partition
 
 The [general proof](many-groups-16/Proof.md) uses the two-group bounds below. The [recorded checks](many-groups-16/checks.txt) include a recursion over partitions, comparisons of every order on small examples, and independent counts of the move probabilities.

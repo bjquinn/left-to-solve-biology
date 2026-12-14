@@ -1,0 +1,48 @@
+Local checks on 13 December 2026. Node.js and Python 3.12 with python-sat.
+
+python -I -B paths.py
+Other letters 2 classes at lengths 3 to 6 2 3 6 12
+Mass at six 62 positive edges to five 13
+Length 5 max mass per spelling 18/5
+Length 4 max mass per spelling 19/3
+Mass at three 25 37
+2 letters 7 slots classes 18 max mass per spelling 5/7
+2 letters 8 slots classes 33 max mass per spelling 15/28
+2 letters 9 slots classes 56 max mass per spelling 5/12
+2 letters 10 slots classes 95 max mass per spelling 1/3
+2 letters 11 slots classes 154 max mass per spelling 3/11
+2 letters 12 slots classes 252 max mass per spelling 5/22
+Other letters 3 classes at lengths 3 to 6 2 3 21 91
+Mass at six 540 positive edges to five 109
+Length 5 max mass per spelling 18/5
+Length 4 max mass per spelling 15
+Mass at three 270 270
+3 letters 7 slots classes 240 max mass per spelling 4/7
+3 letters 8 slots classes 570 max mass per spelling 5/14
+3 letters 9 slots classes 1204 max mass per spelling 5/21
+3 letters 10 slots classes 2346 max mass per spelling 1/6
+3 letters 11 slots classes 4230 max mass per spelling 4/33
+3 letters 12 slots classes 7215 max mass per spelling 1/11
+All mass and fixed-site checks passed.
+
+python -I -B example.py
+Mask 0000010011111110 old 6 new 15 moves on affected shifts 32
+Modified windows AAAAACAACCCGGGGA AAAAACAACCGGGGCA AAAAACAACGGGGCCA AAAAACAAGGGGCCCA AAAAAGAACCCCGGGA AAAAAGAAGCCCCGGA AAAAAGAAGGCCCCGA AAAAAGAAGGGCCCCA
+Anchor A AAAAACAACCCGGGGA 15 AAAAAGAACCCGCGGA 6
+Anchor C AAAAACAACCCGGGGA 15 GAAAACAACCCGAGGA 12
+Anchor G AAAAACAACCCGGGGA 15 ACAAACAAACCGGGGA 2
+
+node replay.mjs
+{
+  necklaces: 7710,
+  edges: 131070,
+  variables: 1430134,
+  original: 9459122,
+  steps: 19228
+}
+Contradiction verified with string-based clause generation
+
+python -I -B obstruction.py --native
+variables 1430134 clauses 9459122 proof lines 19228
+base clauses used 735817 contradiction at deduction 19227
+The 89-unit budget is impossible under the stated conditions.

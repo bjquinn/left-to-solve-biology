@@ -4,6 +4,17 @@ Austin Quinn (primary author) · BJ Quinn (secondary contributor) · Working dra
 
 Start with the [illustrated overview](DNA-in-one-page.pdf) or [draft 5.2](Forward-Sampling.pdf). Run commands from the directory containing this guide. Check SHA256SUMS before regenerating any outputs. On a system with GNU coreutils, use `sha256sum -c SHA256SUMS`.
 
+## A two-letter test saves 116 moves
+
+See the [new upper bound](pair-rule-16/) and the [recorded checks](pair-rule-16/checks.txt). From the repository or [standalone ZIP](downloads/Forward-Sampling-Two-Letter-Test.zip) root, verify the old endpoints, the new count, and the reconstruction of all 103 rows.
+
+    python -I -B counterexample-16-1/run.py
+    node binary-optimum/crosscheck.mjs
+    python -I -B pair-rule-16/sampler.py
+    node pair-rule-16/count.mjs
+    python -I -B pair-rule-16/slides.py
+    python -I -B pair-rule-16/derive.py
+
 ## Fewer rotation comparisons
 
 The [proof and precise condition](circular-16/Placements.md) build on the three certificates in the next section. See the [test results](circular-16/placement-checks.txt). All files for both sections are in the [circular-order package](downloads/Forward-Sampling-Circular-Order.zip). The candidate checker tests agreement on rotations. Verify forwardness separately.

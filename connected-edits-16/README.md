@@ -10,7 +10,9 @@ An edit is a different answer on one particular length-16 input. A move is a cha
 
 For example, changing nine answers on the circular word `CCGCCTCCGCCTCCGCT` saves one move there. Extending those answers to a forward rule in the [worked example](components.py) changes 143 decisions and **adds 86 moves** overall. On `AACAAGAATAACAAGAT` the same local repair gives 585 changed decisions and **427 extra moves**. The examples show why scoring a local repair alone can give the wrong answer.
 
-The interval for the unrestricted optimum stays **2,021,161,090 to 2,021,161,878** moves out of 4¹⁷ possible slides. This result rules out classes of proposed improvements. It gives neither a faster DNA index nor a solution of the remaining optimization problem.
+At the time of this calculation the interval for the unrestricted optimum was **2,021,161,090 to 2,021,161,878** moves out of 4¹⁷ possible slides. This result rules out classes of proposed improvements. It gives neither a faster DNA index nor a solution of the remaining optimization problem.
+
+**Follow-up.** The [two-letter test](../pair-rule-16/) realizes both rates with a single forward rule, saving 8 and 108 moves in the two layers. It improves the four-letter upper bound to **2,021,161,762**. All comparisons in this note use the original reference table.
 
 ## Quantitative statement
 

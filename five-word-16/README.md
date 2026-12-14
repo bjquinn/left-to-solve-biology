@@ -14,6 +14,8 @@ Austin Quinn (primary author) · BJ Quinn (secondary contributor) · 14 December
 
 The 211 moves amount to about 12.3 per billion uniform DNA slides. The main advance is a mathematical limit. **Any forward rule that passes six tests on 1,294 windows has at least this many moves.** Its behavior on every other input may be arbitrary subject to forwardness. We have no measured improvement in indexing speed or memory use.
 
+A [new test on 163 windows](../overlap-test-16/) gives another way to exclude a strict improvement. The six-mask test below also gives quantitative bounds when some answers fail.
+
 ## Using the rule
 
 Use `select(window, order="ACGT")` from [sampler.py](sampler.py). Windows have sixteen letters. Offsets and circle positions start at zero.

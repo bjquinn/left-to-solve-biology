@@ -4,6 +4,14 @@ Austin Quinn (primary author) · BJ Quinn (secondary contributor) · Working dra
 
 Start with the [illustrated overview](DNA-in-one-page.pdf) or [draft 7](Forward-Sampling.pdf). Run commands from the directory containing this guide. Check SHA256SUMS before regenerating any outputs. On a system with GNU coreutils, use `sha256sum -c SHA256SUMS`.
 
+## A test on 163 windows
+
+The [direct comparison proof](overlap-test-16/) and both size checks are in the [standalone package](downloads/Forward-Sampling-Overlap-Test.zip). From its root, run these three commands and the nine commands in the next section for the supporting results.
+
+    python -I -B overlap-test-16/test.py
+    python -I -B overlap-test-16/proof.py
+    node overlap-test-16/alternate.mjs
+
 ## A five-letter test saves 211 moves
 
 From the repository or the [offline package](downloads/Forward-Sampling-Five-Letter-Test.zip), run the following with assertions on. See the [construction](five-word-16/), [extremal calculation](five-word-16/Overlap.md) and [classification](efficient-edits-16/).

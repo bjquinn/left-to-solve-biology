@@ -1,0 +1,19 @@
+Author checks on 14 December 2026
+Python 3.12.14 / Node.js v24.22.1
+
+$ python -I -B test.py
+24 orders, all filler ranks, checked 10920 responses
+Queries for one order and one filler per layer 34 129 total 163
+Five-letter rule passes. Both constant rules fail.
+
+$ python -I -B proof.py
+18725 two-move walks remaining 6 of 6936
+4681 two-move walks remaining 36 of 6936
+b 2 row cost and witness weight 34
+b 3 row cost and witness weight 129
+Probe/answer pairs with a conflict 734 unions checked 1605
+Greatest binary weights at minimal free sets of sizes 0 to 5, then 6+ [0, 2, 4, 8, 16, 32, 34]
+
+$ node alternate.mjs
+Probe/answer pairs 65639 with conflicts 734 free subsets 55274
+Maximum weights for sizes 0 to 5 and 6+ 0, 2, 4, 8, 16, 32, 34

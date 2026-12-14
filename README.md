@@ -18,6 +18,8 @@ Pick one letter from sixteen. Count moves over all 17,179,869,184 possible trans
 | 2,021,161,762 | [Two-letter test](pair-rule-16/). |
 | 2,021,161,878 | Reference rule using the positions of the smallest letter. |
 
+**Screening new rules.** A [shorter test](overlap-test-16/) can rule out a strict improvement with just 163 answers from a forward rule. The [proof](overlap-test-16/#the-exact-size-of-a-direct-comparison-certificate) shows this is the smallest total row size for the stated direct comparison method. [Download the test and supporting proofs](downloads/Forward-Sampling-Overlap-Test.zip).
+
 **The five-letter test saves 211 moves.** Only nine patterns need letter-dependent decisions beyond the minimum mask. A [separate proof](five-word-16/Overlap.md) shows that no forward rule satisfying six conditions on just **1,294 windows** can improve the count. The [candidate checker](five-word-16/screen.py) evaluates those conditions. [Download this result and its checks](downloads/Forward-Sampling-Five-Letter-Test.zip).
 
 The [classification of equal edit rates](efficient-edits-16/) determines all rules matching both earlier rates. Their largest saving is 116. The new construction trades more edits for 95 additional moves saved.

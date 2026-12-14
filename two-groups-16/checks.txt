@@ -1,0 +1,78 @@
+Local checks, 13 December 2026. Node.js and Python 3.12 with python-sat 1.9.dev27 for native propagation.
+
+node replay.mjs separated
+separated variables 1308414 clauses 8317150 used 248621 proof lines 6410
+Contradiction verified with string-based clause generation
+
+python -I -B verify.py separated --native
+separated variables 1308414 clauses 8317150 used 248621 proof lines 6410
+Contradiction at step 6408
+
+node replay.mjs four
+four variables 1461182 clauses 9316644 used 409661 proof lines 8480
+Contradiction verified with string-based clause generation
+
+python -I -B verify.py four --native
+four variables 1461182 clauses 9316644 used 409661 proof lines 8480
+Contradiction at step 8479
+
+node replay.mjs tight
+tight variables 1498622 clauses 9555582 used 413497 proof lines 10255
+Contradiction verified with string-based clause generation
+
+python -I -B verify.py tight --native
+tight variables 1498622 clauses 9555582 used 413497 proof lines 10255
+Contradiction at step 10254
+
+node replay.mjs five
+five variables 1458014 clauses 9310840 used 311436 proof lines 8454
+Contradiction verified with string-based clause generation
+
+python -I -B verify.py five --native
+five variables 1458014 clauses 9310840 used 311436 proof lines 8454
+Contradiction at step 8453
+
+python -I -B optimum.py
+letters=2 bc=1/4 optimal ranks=range(1, 3) excess=1/16384
+letters=2 bc=1 optimal ranks=range(1, 3) excess=1
+letters=2 bc=2 optimal ranks=range(1, 3) excess=64
+letters=2 bc=40/3 optimal ranks=range(1, 3) excess=285056000/243
+letters=3 bc=1/4 optimal ranks=range(1, 2) excess=129/128
+letters=3 bc=1 optimal ranks=range(1, 4) excess=65
+letters=3 bc=2 optimal ranks=range(2, 4) excess=793
+letters=3 bc=40/3 optimal ranks=range(2, 4) excess=308839492/81
+letters=4 bc=1/4 optimal ranks=range(1, 2) excess=1067147/16384
+letters=4 bc=1 optimal ranks=range(1, 5) excess=794
+letters=4 bc=2 optimal ranks=range(3, 5) excess=4889
+letters=4 bc=40/3 optimal ranks=range(3, 5) excess=1820160292/243
+letters=8 bc=1/4 optimal ranks=range(1, 2) excess=240745361/4096
+letters=8 bc=1 optimal ranks=range(1, 9) excess=139009
+letters=8 bc=2 optimal ranks=range(7, 9) excess=292096
+letters=8 bc=40/3 optimal ranks=range(7, 9) excess=9629328146/243
+letters=100 bc=1/4 optimal ranks=range(1, 2) excess=39563184652331/64
+letters=100 bc=1 optimal ranks=range(1, 101) excess=656658501395
+letters=100 bc=2 optimal ranks=range(99, 101) excess=697161501394
+letters=100 bc=40/3 optimal ranks=range(99, 101) excess=321161179993876/243
+letters=1000000 bc=1/4 optimal ranks=range(1, 2) excess=21333173458810665936250619333042536903/32
+letters=1000000 bc=1 optimal ranks=range(1, 1000001) excess=666665666666583333500000416666497245
+letters=1000000 bc=2 optimal ranks=range(999999, 1000001) excess=666669666671583336500000416666497244
+letters=1000000 bc=40/3 optimal ranks=range(999999, 1000001) excess=162011745354630457823149427381920972126/243
+Two pairs GroupResult(probability=Fraction(24788360271, 210700992512), mass=Fraction(421401985024, 1), baseline=Fraction(49576704124, 1), excess=Fraction(16418, 1))
+Order ('C', 'G', 'A', 'T') offset 13
+
+python -I -B test.py
+All 524288 shifts forward. Run lengths and four exact excess profiles passed.
+112 exact order scores matched by directed shift counts, including asymmetric weights.
+3871 individual ranks compared with the fixed-first formula.
+bc 1/2 four excesses 4889/64 15753/64 32709/128 32709/128 savings per million 0.0
+bc 1 four excesses 794 794 794 794 savings per million 0.0
+bc 2 four excesses 38297 8193 4889 4889 savings per million 0.15272115110539408
+bc 10 four excesses 101331065 13155842 2131594 2131594 savings per million 0.11325603635960343
+bc 40/3 four excesses 422592065 12138640766/243 1820160292/243 1820160292/243 savings per million 0.07992240016295114
+Series, ranks, selector and input checks passed.
+90 two-group splits and weights matched the recursion.
+1694 interleavings checked against the optimum and every tie.
+2+2 bc 1/2 order ACGT excess 66 probability 68468831/581984768
+2+2 bc 1 order ACGT excess 794 probability 1010580939/8589934592
+2+2 bc 2 order AGCT excess 16418 probability 24788360271/210700992512
+2+2 bc 10 order AGCT excess 18363994 probability 260424889816939/2213611485396992

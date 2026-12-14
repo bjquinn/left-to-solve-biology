@@ -4,6 +4,21 @@ Austin Quinn (primary author) · BJ Quinn (secondary contributor) · Working dra
 
 Start with the [illustrated overview](DNA-in-one-page.pdf) or [draft 5.2](Forward-Sampling.pdf). Run commands from the directory containing this guide. Check SHA256SUMS before regenerating any outputs. On a system with GNU coreutils, use `sha256sum -c SHA256SUMS`.
 
+## Choosing an order for two groups
+
+The [two-group proof](two-groups-16/Proof.md) uses a lower bound based on nonneighboring positions. The [recorded checks](two-groups-16/checks.txt) include direct shift counts, 1,694 interleavings and both readers on all four exclusions. Python verification uses the standard library by default. With python-sat installed, adding --native to each verify.py command uses faster propagation.
+
+    python -I -B two-groups-16/optimum.py
+    python -I -B two-groups-16/test.py
+    node two-groups-16/replay.mjs separated
+    node two-groups-16/replay.mjs four
+    node two-groups-16/replay.mjs tight
+    node two-groups-16/replay.mjs five
+    python -I -B two-groups-16/verify.py separated
+    python -I -B two-groups-16/verify.py four
+    python -I -B two-groups-16/verify.py tight
+    python -I -B two-groups-16/verify.py five
+
 ## Combining the first table with the remaining letters
 
 The [priority result](priority-join-16/) uses the earlier binary bounds and four new finite exclusions. The [recorded checks](priority-join-16/checks.txt) include both readers and the direct price comparison.

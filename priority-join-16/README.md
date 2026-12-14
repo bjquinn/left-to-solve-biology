@@ -8,6 +8,8 @@ Consider a circular model in which changes into and out of A have special weight
 
 [Proof](Proof.md) · [Exact calculator and selector](optimum.py) · [Checks](checks.txt) · [Earlier binary result](../binary-complete-16/)
 
+When the order is free, the [two-group theorem](../two-groups-16/) solves the optimization for every alphabet size. It shows when to keep A first and when to leave it in the final pair.
+
 ## A four-letter example
 
 Suppose the three other letters are C, G and T. With the parameter $x$ defined below, at $x=40$ the best binary rule for the A positions saves 48,320,000 weighted moves over Q. Using that table forces a combined penalty of 113,947,135 weighted moves when the window loses sight of A and on words without A. Keeping the earlier table saves **65,627,135** overall. These are weighted counts over a common mass. The difference in probability is small.

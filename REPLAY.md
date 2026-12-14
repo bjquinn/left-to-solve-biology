@@ -4,6 +4,24 @@ Austin Quinn (primary author) · BJ Quinn (secondary contributor) · Working dra
 
 Start with the [illustrated overview](DNA-in-one-page.pdf) or [draft 5.2](Forward-Sampling.pdf). Run commands from the directory containing this guide. Check SHA256SUMS before regenerating any outputs. On a system with GNU coreutils, use `sha256sum -c SHA256SUMS`.
 
+## Six optimal rules for strongly unequal repeat weights
+
+The [six-rule formula](six-rules-16/) and its [proof](six-rules-16/Proof.md) build on the three sections below. These commands check the table, boundaries and ten exclusions. The [recorded output](six-rules-16/checks.txt) includes the separate Python proof reader.
+
+    python -I -B six-rules-16/six.py
+    node six-rules-16/direct.mjs
+    python -I -B six-rules-16/test.py
+    node six-rules-16/replay.mjs linear
+    node six-rules-16/replay.mjs constant
+    node six-rules-16/replay.mjs minusone
+    node six-rules-16/replay.mjs minustwo
+    node six-rules-16/replay.mjs minusthree
+    node six-rules-16/replay.mjs fourth
+    node six-rules-16/replay.mjs threeones
+    node six-rules-16/replay.mjs onetwo
+    node six-rules-16/replay.mjs zeros
+    node six-rules-16/replay.mjs bottom
+
 ## The exact switch for large change weights
 
 The [proof and new tables](high-change-16/) use the earlier exclusions described below. Compare the two score calculations, check the boundary cases and replay the eight new exclusions from the root of the research checkout. The [log](high-change-16/checks.txt) includes the Python replays.

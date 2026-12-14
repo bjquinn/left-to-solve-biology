@@ -8,6 +8,8 @@ In a circular model we can now give the exact point at which a particular rule b
 
 [Python selector](compare.py) · [First rule](cross.bin) · [Second rule](stair.bin) · [Direct enumeration](direct.mjs) · [Reproduction log](checks.txt)
 
+The [six-rule theorem](../six-rules-16/) extends this analysis to every $x>0$ for $z\ge12$.
+
 ## Result
 
 Use positive weights $a,b,c,d$ for the edges 00, 01, 10 and 11. Exchange the names of the bits if necessary so $a\le d$. Set

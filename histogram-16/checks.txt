@@ -88,3 +88,31 @@ node repeat.mjs
 Verified by repeat count 0 0 2316 3830 28672 50808 42480 818 -37762 -44878 -29258 -12478 -3666 -762 -108 -12 0
 Verified by repeat count 0 0 -2980 -64 2250 794 0 0 0 0 0 0 0 0 0 0 0
 Total shifts verified 17179869184
+
+python -I -B refresh.py
+Larger letters 1 isolated 6033 large blocks 48 single pairs 1
+Larger letters 2 isolated 3755249 large blocks 30528 single pairs 128
+Larger letters 3 isolated 343121149 large blocks 2290032 single pairs 2187
+Visible AB AAAABBBBCCCCDDDD AAAABBBBCDCDCDCD forced offsets 3 0
+Visible AC AAAACCCCBBBBDDDD AAAACCCCBDBDBDBD forced offsets 3 0
+Visible AD AAAADDDDBBBBCCCC AAAADDDDBCBCBCBC forced offsets 3 0
+Visible BC AAAADDDDBBBBCCCC DDDDAAAABBBBCCCC forced offsets 3 4
+Visible BD AAAACCCCBBBBDDDD CCCCAAAABBBBDDDD forced offsets 3 4
+Visible CD AAAABBBBCCCCDDDD BBBBAAAACCCCDDDD forced offsets 3 4
+Words on the nine masks 552788
+Best reduction using minimum and mask 9465288232/243274383544921875 0.03890787058659707
+Best reduction using repeat count too 89291640296/81091461181640625 1.1011225965702036
+Both sign classes are mutually nonadjacent
+Weights [7, 3] rho -1/10 fewer moves per million 13.076889296
+Weights [7, 3] rho 0 fewer moves per million 0.000000000
+Weights [7, 3] rho 1/5 fewer moves per million 0.164766212
+Weights [1, 2, 3, 4] rho -1/10 fewer moves per million 0.345940501
+Weights [1, 2, 3, 4] rho 0 fewer moves per million 0.000000000
+Weights [1, 2, 3, 4] rho 1/5 fewer moves per million 0.012974546
+Weights [1, 2, 1, 2, 1, 3] rho -1/10 fewer moves per million 0.334916357
+Weights [1, 2, 1, 2, 1, 3] rho 0 fewer moves per million 0.000000000
+Weights [1, 2, 1, 2, 1, 3] rho 1/5 fewer moves per million 0.010476153
+
+node refresh.mjs
+Direct enumeration 552788 words
+Savings numerators 2044502258112 57860982911808 denominator 52547266845703125000

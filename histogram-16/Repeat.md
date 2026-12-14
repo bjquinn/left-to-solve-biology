@@ -12,6 +12,8 @@ The [reference rule](../binary-optimum/) has many alternatives with the same sco
 
 The order of the four symbols is fixed throughout. The previous [independent-input result](../weighted-16/) considers a different family and also optimizes the order. These results leave the unrestricted uniform gap of 788 moves open.
 
+The [extension to unequal frequencies and mixtures](Refresh.md) gives an example where counting adjacent repeats detects a difference that all letter counts and the positions of two chosen letters miss.
+
 ## Cost of changing one word
 
 Use the smallest symbol of each word as its minimum. Encode each occurrence of the minimum by zero and each larger symbol by one, with the leftmost bit most significant. For the resulting mask $u$ the reference offset is $T[u]$. Offsets start at zero. A shift from offset $a$ to $d$ requires $a\le 1+d$ and costs $[a\le d]$.

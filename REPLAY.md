@@ -22,6 +22,11 @@ The [repeat model](histogram-16/Repeat.md) uses the same table. The first check 
     python -I -B histogram-16/repeat.py
     node histogram-16/repeat.mjs
 
+The [extension](histogram-16/Refresh.md) handles unequal frequencies and mixtures. The second check enumerates the relevant four-letter words for the two-source example.
+
+    python -I -B histogram-16/refresh.py
+    node histogram-16/refresh.mjs
+
 ## Exact counts of independent choices
 
 [Supplement on independent choices](independent/). For a quick check of the counting proof use Python 3.12 with assertions. The second command runs both counting programs and the separate synthetic-source checks, using Node.js and Python.

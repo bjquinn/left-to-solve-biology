@@ -85,7 +85,7 @@ $$R(x)\ \le\ D(x,z)\ \le\ \min\{x^6,4x^5+5x^4+3x^3,U(x,z)\},$$
 
 $$U(x,z)=2x^5+(6+z+z^2+z^3+z^4)x^4+(4+z^6+z^7)x^3.$$
 
-The last polynomial is the cost of [the new table](runs.bin). It follows by enumerating the extra moves by both counts. The earlier [threshold comparison](../six-exceptions/Prices.md#why-it-works) gives the exact answer when $x\le z$. For fixed $z$, the new lower and upper bounds agree to leading order as $x$ tends to infinity. In fact $D(x,z)/(2x^5)$ tends to one even for $z=o(x^{1/4})$, by dividing the two bounds by $2x^5$. The full region $1<z<x$ with $x>\tau$ remains unresolved.
+The last polynomial is the cost of [the new table](runs.bin). It follows by enumerating the extra moves by both counts. The earlier [threshold comparison](../six-exceptions/Prices.md#why-it-works) gives the exact answer when $x\le z$. For fixed $z$, the new lower and upper bounds agree to leading order as $x$ tends to infinity. In fact $D(x,z)/(2x^5)$ tends to one even for $z=o(x^{1/4})$, by dividing the two bounds by $2x^5$. A [later supplement](../unequal-16/) gives additional exact regions, including $x\le z^2$, and a uniform estimate for large $x$. It also extends the [priority formula](../unequal-16/Priority.md) below to every $h>0$. The exact answer at some finite inputs with $1<z<x$ remains open.
 
 For the probability, take $Z$ to be the trace of the seventeenth power of the edge weight matrix and $K=a^{17}+d^{17}$. Add $a^{17}D(x,z)$ to $K+2(Z-K)/17$ and divide by $Z$.
 

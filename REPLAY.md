@@ -4,6 +4,21 @@ Austin Quinn (primary author) · BJ Quinn (secondary contributor) · Working dra
 
 Start with the [illustrated overview](DNA-in-one-page.pdf) or [draft 5.2](Forward-Sampling.pdf). Run commands from the directory containing this guide. Check SHA256SUMS before regenerating any outputs. On a system with GNU coreutils, use `sha256sum -c SHA256SUMS`.
 
+## Unequal repeat weights and optimal priority sampling
+
+The [unequal-weight theorem](unequal-16/) uses the earlier binary exclusions in the two sections below. The [priority formula](unequal-16/Priority.md) follows by summing over the possible fillings of a binary pattern. Run the four numerical checks and the six additional proof checks from the repository root. See the [recorded output](unequal-16/checks.txt) for both proof readers.
+
+    python -I -B unequal-16/scores.py
+    node unequal-16/direct.mjs
+    node unequal-16/four.mjs
+    python -I -B unequal-16/test.py
+    node unequal-16/replay.mjs two
+    node unequal-16/replay.mjs three
+    node unequal-16/replay.mjs edge
+    node unequal-16/replay.mjs four
+    node unequal-16/replay.mjs five
+    node unequal-16/replay.mjs border
+
 ## Exact binary minimum for weighted changes on a circle
 
 The [alternation proof](alternation-16/) uses the six exclusions below together with the earlier alternating exclusion. The first three commands verify the table, exact switch comparisons, weighted examples and a four-letter consequence. The [recorded output](alternation-16/checks.txt) includes a second implementation of each new exclusion.

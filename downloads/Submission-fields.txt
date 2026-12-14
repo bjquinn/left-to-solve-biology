@@ -8,7 +8,7 @@ Suggested primary category
 cs.DS (Data Structures and Algorithms)
 
 Abstract
-Kille et al. conjectured that a forward sampler can attain the necklace lower bound whenever $k\equiv 1\bmod w$. We give a computer-assisted counterexample at $(w,k)=(16,1)$ and extend it to all $(17s-1,1)$ for $s\ge1$. At width 16 the exact binary minimum is 15,423 charges on $2^{17}$ inputs. Over DNA we bound the minimum within 788 charges on $4^{17}$ inputs. For longer fragments we construct families attaining the bound, including $(15,16)$. We also determine the binary optimum at width 16 for every independent letter bias and give bounds for correlated inputs. The general case $k>1$ remains open here.
+Kille et al. conjectured that a forward sampler can attain the necklace lower bound whenever $k\equiv 1\bmod w$. We give a computer-assisted counterexample at $(w,k)=(16,1)$ and extend it to all $(17s-1,1)$ for $s\ge1$. At width 16 the exact binary minimum is 15,423 charges on $2^{17}$ inputs. On DNA a two-letter test narrows the gap to 672 charges on $4^{17}$ inputs. For longer fragments we construct families attaining the bound, including $(15,16)$. We also determine the binary optimum at width 16 for every independent letter bias and give bounds for correlated inputs. The general case $k>1$ remains open here.
 
 Comments
-20 pages. BJ Quinn is credited as a secondary contributor. The ancillary Python program verifies the counterexample in Theorem 1. The paper discloses substantial use of OpenAI Codex.
+21 pages. BJ Quinn is credited as a secondary contributor. The ancillary Python program verifies the counterexample in Theorem 1. The paper discloses substantial use of OpenAI Codex.

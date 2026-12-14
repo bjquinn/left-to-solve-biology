@@ -47,10 +47,10 @@ for key,expected in [('ce11','0.02309%'),('dm6','0.03725%')]:
     assert a['direct']/a['missing']>.95
 bound=4+2*((4**17-4)//17)
 assert bound==2021161084 and bound+6==2021161090
-assert bound+1+2**6+3**6==2021161878
+assert bound+1+2**6+3**6-(2**4-2**3)-2*(3**4-3**3)==2021161762
 rect(0,0,612,7,green)
 tag(42,36,'DNA INDEXING     /     RESEARCH NOTE')
-tag(365,36,'13 DEC 2026     /     REVIEW PENDING',muted)
+tag(365,36,'14 DEC 2026     /     REVIEW PENDING',muted)
 label(42,74,'How often must a DNA index change its pick?',23.5,ink,'Helvetica-Bold')
 paragraph(101,[
 'Imagine bookmarking short pieces of DNA so a computer can find them later. As a reading window',
@@ -61,14 +61,14 @@ paragraph(191,[
 'Pick one letter out of 16. To count how often the pick moves, try every possible sequence of 17',
 'letters. Each sequence shows the window before and after one slide. There are 17,179,869,184 trials.'])
 rect(42,223,528,75,ash,6)
-for i,(title,number,col) in enumerate([('Predicted minimum','2,021,161,084',muted),('At least this many','2,021,161,090',rose),('Our rule achieves','2,021,161,878',green)]):
+for i,(title,number,col) in enumerate([('Predicted minimum','2,021,161,084',muted),('At least this many','2,021,161,090',rose),('Our rule achieves','2,021,161,762',green)]):
     x=55+176*i
     if i:rect(x-13,237,1,46,'#CCDDE0')
     label(x,247,title,10.5,col,'Helvetica-Bold',150)
     label(x,275,number,18,ink,'Helvetica-Bold',150)
 paragraph(321,[
 'The four DNA letters form six different pairs. For each pair, our computer-checked argument forces',
-'at least one extra move. This rules out the predicted minimum and leaves a gap of 788 moves',
+'at least one extra move. This rules out the predicted minimum and leaves a gap of 672 moves',
 'between our lower bound and a rule we can build. The exact minimum is still unknown.'])
 head(389,'Can a bookmark survive a changed letter?')
 paragraph(411,[

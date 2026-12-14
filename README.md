@@ -1,6 +1,6 @@
 # When the necklace bound fails for forward sampling
 
-**Austin Quinn (primary author) · BJ Quinn (secondary contributor) · Working draft 6 · 14 December 2026**
+**Austin Quinn (primary author) · BJ Quinn (secondary contributor) · Working draft 7 · 14 December 2026**
 
 [Illustrated overview](DNA-in-one-page.pdf) · [Paper](Forward-Sampling.pdf) · [Research package through the first circular-order proof](downloads/Forward-Sampling-Research.zip) · [New circular-order package](downloads/Forward-Sampling-Circular-Order.zip) · [Connected edits](downloads/Forward-Sampling-Connected-Edits.zip) · [Five-letter sampler](downloads/Forward-Sampling-Five-Letter-Test.zip) · [Reproduce the results](REPLAY.md)
 
@@ -150,7 +150,7 @@ The [composite-length argument](extensions/Composite.md) treats short periods se
 
 [Manuscript source and standalone counterexample checker](downloads/Forward-Sampling-arXiv.zip) · [Form text](downloads/Submission-fields.txt)
 
-Draft 6 adds the two-letter construction on page 4 and the sharp comparison with the reference on page 7. The [previous draft](https://github.com/bjquinn/left-to-solve-biology/blob/7c23061cd5b01c890e83ed3204892b5263fc0ac1/Forward-Sampling.pdf) remains available. The proof and counts for the counterexample are unchanged. The manuscript package is prepared for author review. Its presence here does not establish an arXiv deposit.
+Draft 7 gives the five-letter construction, the six tests and the overlap proof on pages 5–7. Page 10 summarizes all cases of equality in the edit bounds. The [previous draft](https://github.com/bjquinn/left-to-solve-biology/blob/bd1ac4bf6f793f45e1775078f56f218d23768b5e/Forward-Sampling.pdf) remains available. The proof and counts for the counterexample are unchanged. The manuscript package is prepared for author review. Its presence here does not establish an arXiv deposit.
 
 [Paper source](main.tex) · [LaTeX download](downloads/Forward-Sampling-TeX.zip) · [Overview source](overview.py) · [Checksums](SHA256SUMS) · [First replay log](replication-log.txt)
 

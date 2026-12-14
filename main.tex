@@ -12,16 +12,16 @@ pdfsubject={Primary author Austin Quinn. Secondary contributor BJ Quinn.}}
 \newcommand{\topic}[1]{\noindent{\small\color{teal}\sffamily\bfseries #1}\par\medskip}
 \newcommand{\code}[1]{\texttt{\small #1}}
 \newcommand{\repo}[3]{\href{https://github.com/bjquinn/left-to-solve-biology/tree/#1/evidence/minimizer-density-lower-bound-dna/bjquinn-#2}{#3}}
-\newcommand{\supp}[2]{\href{https://github.com/bjquinn/left-to-solve-biology/tree/a9385f7d313455793afaa5ce4d62b7cfc98e12c3/#1/}{#2}}
+\newcommand{\supp}[2]{\href{https://github.com/bjquinn/left-to-solve-biology/tree/da07f48fb3182a6d745497f92a8421fc38803e0d/#1/}{#2}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt plus 1pt minus 1pt}
 \setlength{\emergencystretch}{1em}
 \raggedbottom
 \pagestyle{myheadings}
-\markboth{Forward sampling}{\small\color{ink}\sffamily FORWARD SAMPLING\hfill Draft 6\qquad}
+\markboth{Forward sampling}{\small\color{ink}\sffamily FORWARD SAMPLING\hfill Draft 7\qquad}
 \begin{document}
 \thispagestyle{plain}
-\topic{COMBINATORIAL BIOINFORMATICS \quad / \quad WORKING DRAFT 6}
+\topic{COMBINATORIAL BIOINFORMATICS \quad / \quad WORKING DRAFT 7}
 {\color{ink}\LARGE\bfseries When the necklace bound fails for forward sampling\par}
 \smallskip
 {\large A strict gap, exact constructions and stability under edits\par}
@@ -29,7 +29,7 @@ pdfsubject={Primary author Austin Quinn. Secondary contributor BJ Quinn.}}
 {\sffamily\small \textbf{Austin Quinn} (primary author) \quad \textbf{BJ Quinn} (secondary contributor)\hfill 14 Dec 2026\par}
 \medskip\hrule\medskip
 \textbf{Abstract.}
-Kille et al.\ conjectured that a forward sampler can attain the necklace lower bound whenever $k\equiv 1\bmod w$. We give a computer-assisted counterexample at $(w,k)=(16,1)$ and extend it to all $(17s-1,1)$ for $s\ge1$. At width 16 the exact binary minimum is 15,423 charges on $2^{17}$ inputs. On DNA a two-letter test narrows the gap to 672 charges on $4^{17}$ inputs. For longer fragments we construct families attaining the bound, including $(15,16)$. We also determine the binary optimum at width 16 for every independent letter bias and give bounds for correlated inputs. The general case $k>1$ remains open here.
+Kille et al.\ conjectured that a forward sampler can attain the necklace lower bound whenever $k\equiv 1\bmod w$. We give a computer-assisted counterexample at $(w,k)=(16,1)$ and extend it to all $(17s-1,1)$ for $s\ge1$. At width 16 the exact binary minimum is 15,423 charges on $2^{17}$ inputs. On DNA a five-letter test narrows the gap to 577 charges on $4^{17}$ inputs. For longer fragments we construct families attaining the bound, including $(15,16)$. We also determine the binary optimum at width 16 for every independent letter bias and give bounds for correlated inputs. The general case $k>1$ remains open here.
 
 \section{The question and the obstruction}
 For $w\ge2$ and $k\ge1$ a sampler chooses one of $w$ adjacent length-$k$ substrings. Let $n=w+k$, $|\Sigma|=q\ge2$, and $f:\Sigma^{n-1}\to\{0,\ldots,w-1\}$ be the chosen starting offset. For a length-$n$ word with prefix $U$ and suffix $V$ of length $n-1$, the absolute advance is $J=1+f(V)-f(U)$. Forwardness requires $J\ge0$. The uniform density $d(f)$ is the number of words with $J>0$ divided by $q^n$.
@@ -136,10 +136,108 @@ There are $e=\lfloor b^2/4\rfloor$ matching ordered pairs. A match on $(11,14)$ 
 \[
  B(q)+\sum_{b=1}^{q-1}\left[b^6-\lfloor b^2/4\rfloor(b^4-b^3)\right].
 \]
-On three letters this gives 15,193,020 moves. On DNA the two layers save 8 and 108 moves, leaving the unrestricted minimum between \textbf{2,021,161,090 and 2,021,161,762}. The difference is 672. A separate implementation counts overlapping windows by the groups of at most four inspected letters. A direct comparison checks all 434,760 slides incident to a changed window.
+On three letters this gives 15,193,020 moves. On DNA the two layers save 8 and 108 moves, giving 2,021,161,762 moves. The five-letter test below improves this by 95. A separate implementation counts overlapping windows by the groups of at most four inspected letters. A direct comparison checks all 434,760 slides incident to a changed window.
 
-\textbf{Optimality for these 103 rows.}
-One may replace $X\times Y$ by any relation $E$ on the $b$ larger letters, shared by all rows. If $(x,y),(y,z)\in E$, putting $x,y,z$ at $8,11,14$ on $S$ activates both tests. The offsets at holes 14 and 15 become 5 and 1, a backward slide. Thus the two coordinate projections of $E$ must be disjoint. This also suffices by the table above. Consequently $|E|\le\lfloor b^2/4\rfloor$, attained by the balanced split. This argument concerns only the listed rows.
+\textbf{Optimality for one shared relation.}
+One may replace $X\times Y$ by any relation $E$ on the $b$ larger letters, shared by all rows. If $(x,y),(y,z)\in E$, putting $x,y,z$ at $8,11,14$ on $S$ activates both tests. The offsets at holes 14 and 15 become 5 and 1, a backward slide. Thus the two coordinate projections of $E$ must be disjoint. This also suffices by the table above. Consequently $|E|\le\lfloor b^2/4\rfloor$, attained by the balanced split.
+
+\newpage
+\topic{WIDTH 16 \quad / \quad A FIVE-LETTER TEST}
+\subsection*{Saving 211 moves on DNA}
+The same list of 103 possible changes supports a better rule if different rows can use different tests. Fix $b=2$ or $3$ and number the larger letters $0,\ldots,b-1$ in order. Choose a set $A$ of five-letter words on these digits. For $b<2$ keep $T$. Otherwise use the changed answer $p$ on 94 of the rows unconditionally. On the remaining nine use $p$ as follows, keeping $T$ if the test fails. Outside the list keep $T$.
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Mask $u$ & Positions read & Condition\\
+\midrule
+37448, 37450, 37451 & $0,3,6,9,12$ & In $A$\\
+18724, 18725 & $1,4,7,10,13$ & In $A$\\
+9362, 42130 & $2,5,8,11,14$ & In $A$\\
+53833 & $3,6,9,12,15$ & In $A$\\
+37449 & $0,3,6,9,12,15$ & First five outside $A$, last five in $A$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Call the last condition an \emph{entry}. The \supp{five-word-16}{circle check} verifies all 7,710 nonconstant mask circles. Eight meet a conditional row. On each, treat membership of each distinct ordered list of five circle positions as a Boolean variable. Enumerate all assignments, even those that a particular $A$ cannot realize. Every advance is nonnegative. Only two costs vary with the assignment.
+\begin{itemize}
+\item On $S$ an entry at $(16,2,5,8,11,14)$ reduces the cost from three to two.
+\item On $L=\texttt{00001001001001001}$ membership at $(4,7,10,13,16)$ increases the cost from two to three.
+\end{itemize}
+Every other nonconstant circle costs two. Write $E(A)$ for the number of six-letter words whose first and last five letters both belong to $A$, counting loops. Each member has $b$ extensions on the left. Thus there are $b|A|-E(A)$ entries and the saving is
+\[
+ F(A)=(b-1)|A|-E(A).
+\]
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$b$ & $|A|$ & Entries & $E(A)$ & Saving\\
+\midrule
+2 & 12 & 24 & 0 & 12\\
+3 & 103 & 302 & 7 & 199\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The supplied sets give 15,193,016 moves on three letters. On DNA the resulting interval is
+\[
+ \boxed{2{,}021{,}161{,}090\ \le\ \text{minimum moves}\ \le\ 2{,}021{,}161{,}667}.
+\]
+The remaining gap is 577. A second program counts slides directly, filling the positions inspected by either window and weighting by the number of completions. The saving over $T$ is about 12.3 moves per billion uniform slides. We have no measured indexing speedup.
+
+\newpage
+\topic{WIDTH 16 \quad / \quad A NECESSARY CONDITION FOR IMPROVEMENT}
+\subsection*{Six tests on 1,294 concrete windows}
+Consider any forward rule. For each $b=2,3$, test every filling of the six masks below. Fix the letter order throughout. Count one failure for each window whose offset is outside the stated set. Let $V_b$ be the number of failures and $g_b$ the saving over $T$ in this layer.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Mask & 9364 & 9508 & 18724 & 9362 & 9360 & 9252\\
+Required offset & $\notin\{0,14\}$ & 8 & $\ne 8$ & 3 or 6 & 6 & 11\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Define $A$ from the rule itself. A word belongs to $A$ when filling the ones of mask 9362 from left to right with the word gives offset 6. We claim
+\[
+ g_b\ \le\ F(A)+bV_b.
+\]
+\textbf{Where a saving is possible.}
+Only $S$ can save a move. Suppose a filling of $S$ costs two and passes the tests at holes $2,8,14,16$, whose masks are the first four in the table in that order. Its two positive advances sum to 17, so it visits exactly two distinct positions. Hole 8 chooses absolute position 0. Hole 16 chooses 3 or 6. Hole 2 can choose neither 0 nor 3. The two positions must therefore be 0 and 6. In particular hole 16 has offset 6, so the last five letters in the order $(16,2,5,8,11,14)$ belong to $A$.
+
+Hole 14 cannot choose position 6 since that requires offset 8. Hence it chooses 0 with offset 2. Place the first five letters of the same order at $(4,7,10,13,16)$ on $L$. Hole 2 of $L$ now sees exactly the window at hole 14 of $S$. If those five letters belonged to $A$, hole 1 of $L$ would have offset 6. Following it by offset 2 would be a backward step. Thus the saving requires an entry.
+
+\textbf{Where a loss is forced.}
+On $L$ the last two tests at holes 4 and 10 force absolute positions 11 and 5. For each member of $A$, hole 1 chooses position 8 as well. Three distinct targets cost at least three moves. This accounts for the subtraction of $|A|$ from the entry count. Each specified test hole hides a larger letter and the six masks are distinct. One failed window can therefore affect at most $b$ of the counts, proving the claim.
+
+\textbf{Consequences.}
+The next page proves $F(A)\le12,199$ for $b=2,3$, respectively. Our rule passes all six tests. It is optimal among forward rules passing them, with no restrictions elsewhere. There are $4b^5+2b^4$ windows to test per layer, giving 160 and 1,134.
+
+Each pair of letters forces one excess move, so $g_b\le b^6-b$. To reach the lower endpoint requires savings of 62 and 726. The inequality forces at least 25 and 176 failures, respectively, for every letter order. The \supp{five-word-16}{test program} checks these conditions assuming forwardness. The unrestricted minimum remains open.
+
+\newpage
+\topic{WIDTH 16 \quad / \quad THE FINITE EXTREMAL PROBLEM}
+\subsection*{How many entries can a set of words gain?}
+For $b=2$ delete an endpoint of any internal overlap. This removes at least one penalty and costs one member, so $F$ cannot decrease. Continue until no internal overlaps remain. Neither constant word can remain. The 30 other words form six rotation cycles of length five. Consecutive words overlap, so at most two per cycle remain, proving $F\le12$.
+
+\textbf{Ternary words as edges.}
+For $b=3$ take a maximizer of $F$ with the fewest members. A selected word gives an edge from its four-letter prefix to its four-letter suffix. With selected indegrees $i$ and outdegrees $o$ we have
+\[
+ F=2|A|-\sum_v i(v)o(v).
+\]
+Deleting a selected nonloop edge $u\to v$ removes $i(u)+o(v)$ penalties. This sum is at most one, since otherwise deletion would improve $F$ or preserve it with fewer members. For a selected loop the decrease is $i(v)+o(v)-1$. Thus a selected loop is isolated.
+
+Color the 81 vertices $P$ if $i=0$, $N$ if $i>0$ and $o=0$, $L$ for an isolated loop, and $M$ otherwise. All possible $P\to N$ edges are selected since adding one would incur no penalty. By the deletion inequality each $M$ has just one selected incoming edge from $P$ and one selected outgoing edge to $N$. This pair contributes three. Two possible $P$ predecessors would let us replace the pair by two incoming edges worth four. The same holds for two $N$ successors. Hence each $M$ has exactly one possible neighbor of each indicated type. An $L$ has neither, since a single such edge would be worth more than its loop.
+
+\textbf{A search on 27 groups.}
+Let $Z$ count the possible $P\to N$ edges, and $m,\ell$ the counts of $M,L$. Then $F=2Z+3m+\ell$. For each triple $t$ list the three vertices ending in $t$ and the three beginning in $t$. Count $a_t$ vertices of color $P$ in the first list and $d_t$ of color $N$ in the second. Since $Z=\sum_t a_td_t$,
+\[
+ 243-F=\sum_t \bigl[3(a_t+d_t)-2a_td_t\bigr]+2\ell.
+\]
+Every bracket is nonnegative. An $M$ on the left requires $d_t=1$, one on the right requires $a_t=1$. An $L$ requires a shared constant vertex and $a_t=d_t=0$.
+
+Two \supp{five-word-16}{integer searches} exclude total cost at most 43. For a partial coloring, sum the minimum compatible local costs, including the loop charge at its group. Prune above 43. Branch on each possible zero-cost coloring of an unresolved group or require positive cost there. Once these cases are resolved, branch on all remaining vertex colors. One program tabulates partial minima recursively, the other lists complete local assignments first. Both exhaust the cases, so $F\le243-44=199$. The supplied set attains equality.
 
 \newpage
 \topic{A STRICT GAP AT INFINITELY MANY WIDTHS}
@@ -222,6 +320,9 @@ The two-letter test changes 3,308 answers for $b=2$ and 69,678 for $b=3$. Dividi
 
 \textbf{From prices to a rule.}
 A fractional witness for the $b=2$ layer contains 84 nonreference walks, including two on $S$. For each altered window and offset it pairs the two possible hidden bits. Transporting positions through the shared visible windows leaves exactly two coordinates of the improving walk on $S$ visible and consistent throughout. They are 11 and 14. On the second walk they become 8 and 11. The program \code{derive.py} recovers the 103 rows this way. The direct tests in Section~\ref{sec:binary} verify the rule independently of its discovery.
+
+\textbf{Equality cases.}
+Count all edits, including unpriced ones. At equality every edit is priced and every walk is tight. The \supp{efficient-edits-16}{classification} matches walk frequencies by rational elimination. The 92 surviving nonreference walks per layer force a common relation with disjoint projections, allowing a second changed offset on four masks. At both rates, with other layers fixed at $T$, exactly $12\cdot2^{1392}$ rules attain the largest saving of 116.
 
 \newpage
 \topic{A CONSTRUCTION PRINCIPLE}
@@ -489,7 +590,7 @@ Fruit fly & 427,719,072 & 716,304,174 & 716,037,352 & 0.03725\%\\
 \end{center}
 For $W$ windows and $P$ distinct stored starts, total losses are $(q-1)kP+E$ with $0\le E\le(q-1)(wP-W)$. Each internal substitution loses that entry. An external edit must hit all $h$ windows selecting it. They are consecutive and intersect in $w+k-h$ letters, leaving $w-h$ possible external sites. Sum using $\sum h=W$.
 
-The internal term accounted for over 95\% of original losses in each file. The \href{https://github.com/bjquinn/left-to-solve-biology/blob/a9385f7d313455793afaa5ce4d62b7cfc98e12c3/stability/Census.md}{two counting methods} agree. These measurements concern exact pairs under isolated substitutions. They establish no gain in alignment sensitivity, speed or memory use.
+The internal term accounted for over 95\% of original losses in each file. The \href{https://github.com/bjquinn/left-to-solve-biology/blob/da07f48fb3182a6d745497f92a8421fc38803e0d/stability/Census.md}{two counting methods} agree. These measurements concern exact pairs under isolated substitutions. They establish no gain in alignment sensitivity, speed or memory use.
 
 \newpage
 \topic{UNEQUAL LETTER FREQUENCIES}
@@ -572,7 +673,7 @@ The construction is within 2.62 expected moves per million shifts of optimal in 
 \newpage
 \topic{REPRODUCIBILITY AND SCOPE}
 \section{Replaying the evidence}\label{sec:replay}
-Use Python 3.12 with assertions enabled. The original certificate programs use the standard library. The \href{https://github.com/bjquinn/left-to-solve-biology/tree/a9385f7d313455793afaa5ce4d62b7cfc98e12c3}{companion revision} fixes the programs and measured results used here. Its \href{https://github.com/bjquinn/left-to-solve-biology/blob/a9385f7d313455793afaa5ce4d62b7cfc98e12c3/REPLAY.md}{replay guide} lists the checks by topic. The long trace in Section~\ref{sec:infinite} requires Python-SAT. The reference experiments use Node.js, NumPy and separate reference downloads. Successful replay still requires a reader to check the mathematical reductions.
+Use Python 3.12 with assertions enabled. The original certificate programs use the standard library. The \href{https://github.com/bjquinn/left-to-solve-biology/tree/da07f48fb3182a6d745497f92a8421fc38803e0d}{companion revision} fixes the programs and measured results used here. Its \href{https://github.com/bjquinn/left-to-solve-biology/blob/da07f48fb3182a6d745497f92a8421fc38803e0d/REPLAY.md}{replay guide} lists the checks by topic. The long trace in Section~\ref{sec:infinite} requires Python-SAT. The reference experiments use Node.js, NumPy and separate reference downloads. Successful replay still requires a reader to check the mathematical reductions.
 
 \textbf{Counterexample.}
 Run \code{python -I anc/run.py} in the upload package. In the repository the same file is in \code{counterexample-16-1/}. The
@@ -600,7 +701,7 @@ The mod-minimizer of Groot Koerkamp and Pibiri~\cite{mod} uses modular offsets t
 Does equality hold for DNA whenever $w\ge2$ and $k=1+mw$ with $m\ge1$? A general construction remains open.
 
 \textbf{Disclosure.}
-OpenAI Codex (GPT-6) was used extensively for mathematical reasoning, program generation, computational checks and drafting. Separate contributors replayed the eight \href{https://github.com/bjquinn/left-to-solve-biology/tree/a9385f7d313455793afaa5ce4d62b7cfc98e12c3#evidence-on-left-to-solve}{submitted certificates}. This paper and the additional results have no peer review or Lean formalization.
+OpenAI Codex (GPT-6) was used extensively for mathematical reasoning, program generation, computational checks and drafting. Separate contributors replayed the eight \href{https://github.com/bjquinn/left-to-solve-biology/tree/da07f48fb3182a6d745497f92a8421fc38803e0d#evidence-on-left-to-solve}{submitted certificates}. This paper and the additional results have no peer review or Lean formalization.
 
 \begingroup\raggedright
 \begin{thebibliography}{1}

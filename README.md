@@ -2,7 +2,7 @@
 
 **Austin Quinn (primary author) · BJ Quinn (secondary contributor) · Working draft 6 · 14 December 2026**
 
-[Illustrated overview](DNA-in-one-page.pdf) · [Paper](Forward-Sampling.pdf) · [Research package through the first circular-order proof](downloads/Forward-Sampling-Research.zip) · [New circular-order package](downloads/Forward-Sampling-Circular-Order.zip) · [Connected edits](downloads/Forward-Sampling-Connected-Edits.zip) · [New sampler](downloads/Forward-Sampling-Two-Letter-Test.zip) · [Reproduce the results](REPLAY.md)
+[Illustrated overview](DNA-in-one-page.pdf) · [Paper](Forward-Sampling.pdf) · [Research package through the first circular-order proof](downloads/Forward-Sampling-Research.zip) · [New circular-order package](downloads/Forward-Sampling-Circular-Order.zip) · [Connected edits](downloads/Forward-Sampling-Connected-Edits.zip) · [Five-letter sampler](downloads/Forward-Sampling-Five-Letter-Test.zip) · [Reproduce the results](REPLAY.md)
 
 A DNA index can store a few selected fragments as bookmarks. When a window slides one letter, the bookmark can stay put or move forward. How few moves can a rule make? A lower bound by [Kille et al.](https://doi.org/10.1093/bioinformatics/btae736) counts unavoidable moves on circular strings. Their Conjecture 1 asks when that count can be reached simultaneously.
 
@@ -14,10 +14,15 @@ Pick one letter from sixteen. Count moves over all 17,179,869,184 possible trans
 |---:|---|
 | 2,021,161,084 | The original lower bound. The conjecture predicts it is attainable. |
 | **2,021,161,090** | Our lower bound. Each of the six pairs of letters forces at least one extra move. |
-| **2,021,161,762** | [New rule](pair-rule-16/). The remaining gap is 672 moves. |
+| **2,021,161,667** | [Five-letter test](five-word-16/). The remaining gap is 577 moves. |
+| 2,021,161,762 | [Two-letter test](pair-rule-16/). |
 | 2,021,161,878 | Reference rule using the positions of the smallest letter. |
 
-**A two-letter test saves 116 moves.** On 103 window patterns the [new sampler](pair-rule-16/sampler.py) inspects two more letters. A split into two groups decides when to change the selected position. This beats the previous optimum under restricted information. The [proof](pair-rule-16/) covers any alphabet and the [standalone package](downloads/Forward-Sampling-Two-Letter-Test.zip) includes three ways to check the DNA count. Earlier notes give the interval known when each was written.
+**The five-letter test saves 211 moves.** Only nine patterns need letter-dependent decisions beyond the minimum mask. A [separate proof](five-word-16/Overlap.md) shows that no forward rule satisfying six conditions on just **1,294 windows** can improve the count. The [candidate checker](five-word-16/screen.py) evaluates those conditions. [Download this result and its checks](downloads/Forward-Sampling-Five-Letter-Test.zip).
+
+The [classification of equal edit rates](efficient-edits-16/) determines all rules matching both earlier rates. Their largest saving is 116. The new construction trades more edits for 95 additional moves saved.
+
+**The previous two-letter test saves 116 moves.** On 103 window patterns the [two-letter sampler](pair-rule-16/sampler.py) inspects two more letters. A split into two groups decides when to change the selected position. This beats the previous optimum under restricted information. The [proof](pair-rule-16/) covers any alphabet and the [standalone package](downloads/Forward-Sampling-Two-Letter-Test.zip) includes three ways to check the DNA count. Earlier notes give the interval known when each was written.
 
 The [counterexample certificate](counterexample-16-1/) rules out equality on two letters. The [matching binary table](binary-optimum/) gives the exact two-letter answer of 15,423 moves in 131,072 trials. A [classification of exceptions](six-exceptions/) identifies exactly six binary rotation classes that can carry the extra move. Reaching the lower endpoint on four letters requires one of the six patterns on each letter pair. A [separate proof](multiples-of-17/) gives counterexamples for every width of the form 17s − 1 with s a positive integer and single-letter samples. The original lower bound remains valid.
 

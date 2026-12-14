@@ -14,6 +14,8 @@ At window width 16 and sample length 1, a forward sampler can make **2,021,161,7
 
 Each move changes the selected absolute position when a window advances by one letter. The difference amounts to about 6.75 fewer moves per billion uniformly distributed slides. Its significance here is mathematical. It separates unrestricted rules from rules that only know the minimum and its positions. It also beats the optimum in the [more informative counting model](https://github.com/bjquinn/left-to-solve-biology/tree/7c23061cd5b01c890e83ed3204892b5263fc0ac1/histogram-16). We have no evidence of a speed or memory advantage in an index.
 
+**Later results.** The [five-letter test](../five-word-16/) saves 95 additional moves, leaving a gap of 577. The [classification](../efficient-edits-16/) characterizes all equality cases in the two edit rates below. This note records the earlier construction.
+
 ## Using the rule
 
 Fix a total order, such as A < C < G < T. In the length-16 window, mark every occurrence of its minimum m with 0 and every other letter with 1. Read the resulting integer u with the leftmost bit most significant. Start with [the reference answer T[u]](../binary-optimum/offsets.bin). All offsets are zero-based.

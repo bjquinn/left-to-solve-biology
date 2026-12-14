@@ -1,0 +1,23 @@
+Local replay on 14 December 2026
+Python 3.12.14 / Node.js v24.22.1
+
+$ python -I -B ../connected-edits-16/verify.py
+Layer 2 masks 12891 tested decisions 2365060
+Active circles 1789 negative 1789 incident masks 21879
+One saving needs 414 full layer needs 25637
+Layer 3 masks 8465 tested decisions 50712633
+Active circles 1148 negative 1148 incident masks 14877
+One saving needs 646 full layer needs 468391
+All closed forward walks and both bounds verified.
+
+$ python -I -B run.py
+Layer 2 tight nonreference walks 40846 matched 104 equations 107 rank 99 survive 92
+Events 84 shared masks 103 first hiding distances {2: 1, 5: 1, 8: 3, 11: None, 14: None, 16: 1}
+Layer 2 pairs 0 relations 1 gain 0 edits 0 free choices 0
+Layer 2 pairs 1 relations 2 gain 8 edits 3308 free choices 96
+Layer 3 tight nonreference walks 26915 matched 105 equations 107 rank 100 survive 92
+Events 84 shared masks 103 first hiding distances {2: 1, 5: 1, 8: 3, 11: None, 14: None, 16: 1}
+Layer 3 pairs 0 relations 1 gain 0 edits 0 free choices 0
+Layer 3 pairs 1 relations 6 gain 54 edits 34839 free choices 648
+Layer 3 pairs 2 relations 6 gain 108 edits 69678 free choices 1296
+With other layers fixed, maximum-saving equality rules: 12 * 2^1392

@@ -1,0 +1,37 @@
+Local replay on 14 December 2026
+Python 3.12.14 / Node.js v24.22.1
+
+$ python -I -B ../counterexample-16-1/run.py
+{"w": 16, "k": 1, "contexts": 17179869184, "necessary_rows": 156360, "contradiction_at": 5041, "necklace": 2021161084, "charged_at_least": 2021161090}
+{"interval": ["1010580545/8589934592", "1"]}
+
+$ node ../binary-optimum/crosscheck.mjs
+SHA-256 7e25ac28b94ace2800abae84c4077cd80a557cd99882ce0b78846fa6e05d1af4
+{ q: 2, mass: 131072, charged: 15423 }
+{ q: 3, mass: 129140163, charged: 15193028 }
+{ q: 4, mass: 17179869184, charged: 2021161878 }
+
+$ python -I -B sampler.py
+Variable mask circles {4681: 3, 12873: 1, 18725: 6, 18727: 1, 18731: 1, 18733: 4, 18735: 1, 18749: 1}
+Layer 2 active words 12 entries and saving (24, 12)
+Layer 3 active words 103 entries and saving (302, 199)
+Alphabet 2 total 131072 moves 15423 saved 0
+Alphabet 3 total 129140163 moves 15193016 saved 12
+Alphabet 4 total 17179869184 moves 2021161667 saved 211
+
+$ node count.mjs
+Alphabet 2 contexts 131072 moves 15423
+Alphabet 3 contexts 129140163 moves 15193016
+Alphabet 4 contexts 17179869184 moves 2021161667
+
+$ python -I -B screen.py
+Candidate {2: {'queries': 160, 'failures': 0, 'active': 12, 'entries': 24, 'net': 12, 'ceiling': 12}, 3: {'queries': 1134, 'failures': 0, 'active': 103, 'entries': 302, 'net': 199, 'ceiling': 199}}
+Checked 24 letter orders. Maximum saving under the six tests 211
+Lower endpoint requires at least 25 + 176 failed tests per order.
+
+$ node optimum.mjs
+No cost at most 43. Example cost 44 maximum saving 199
+Group states 769903 final subproblems 7662 edge states 64574
+
+$ python -I -B alternate.py
+Four separate colors checked. Ternary saving is at most 199

@@ -12,16 +12,16 @@ pdfsubject={Primary author Austin Quinn. Secondary contributor BJ Quinn.}}
 \newcommand{\topic}[1]{\noindent{\small\color{teal}\sffamily\bfseries #1}\par\medskip}
 \newcommand{\code}[1]{\texttt{\small #1}}
 \newcommand{\repo}[3]{\href{https://github.com/bjquinn/left-to-solve-biology/tree/#1/evidence/minimizer-density-lower-bound-dna/bjquinn-#2}{#3}}
-\newcommand{\supp}[2]{\href{https://github.com/bjquinn/left-to-solve-biology/tree/da07f48fb3182a6d745497f92a8421fc38803e0d/#1/}{#2}}
+\newcommand{\supp}[2]{\href{https://github.com/bjquinn/left-to-solve-biology/tree/65bbfd4da51facb182ac70fb157db6cec619522b/#1/}{#2}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt plus 1pt minus 1pt}
 \setlength{\emergencystretch}{1em}
 \raggedbottom
 \pagestyle{myheadings}
-\markboth{Forward sampling}{\small\color{ink}\sffamily FORWARD SAMPLING\hfill Draft 7\qquad}
+\markboth{Forward sampling}{\small\color{ink}\sffamily FORWARD SAMPLING\hfill Draft 8\qquad}
 \begin{document}
 \thispagestyle{plain}
-\topic{COMBINATORIAL BIOINFORMATICS \quad / \quad WORKING DRAFT 7}
+\topic{COMBINATORIAL BIOINFORMATICS \quad / \quad WORKING DRAFT 8}
 {\color{ink}\LARGE\bfseries When the necklace bound fails for forward sampling\par}
 \smallskip
 {\large A strict gap, exact constructions and stability under edits\par}
@@ -47,7 +47,7 @@ For every forward selector at $(w,k)=(16,1)$,
 \]
 In particular, $4^{17}d(f)\ge 2\,021\,161\,090>2\,021\,161\,084=4^{17}g_4(16,1)$.
 \end{theorem}
-Equality already fails at $k=1$. Section~\ref{sec:binary} gives the exact binary optimum and an upper bound on DNA. Sections~\ref{sec:infinite}--\ref{sec:edits} extend and delimit the result. Sections~\ref{sec:choose}--\ref{sec:data} turn to constructions and measurements.
+Equality already fails at $k=1$. Section~\ref{sec:binary} gives the exact binary optimum and an upper bound on DNA. Sections~\ref{sec:infinite}--\ref{sec:edits} extend and delimit the result. Sections~\ref{sec:choose}--\ref{sec:data} turn to constructions and measurements. Sections~17--19 cover unequal frequencies, a length-31 construction and repeated letters.
 
 \newpage
 \topic{PROOF OF THEOREM 1}
@@ -212,7 +212,7 @@ Hole 14 cannot choose position 6 since that requires offset 8. Hence it chooses 
 On $L$ the last two tests at holes 4 and 10 force absolute positions 11 and 5. For each member of $A$, hole 1 chooses position 8 as well. Three distinct targets cost at least three moves. This accounts for the subtraction of $|A|$ from the entry count. Each specified test hole hides a larger letter and the six masks are distinct. One failed window can therefore affect at most $b$ of the counts, proving the claim.
 
 \textbf{Consequences.}
-The next page proves $F(A)\le12,199$ for $b=2,3$, respectively. Our rule passes all six tests. It is optimal among forward rules passing them, with no restrictions elsewhere. There are $4b^5+2b^4$ windows to test per layer, giving 160 and 1,134.
+The next page proves $F(A)\le12$ for $b=2$ and $F(A)\le199$ for $b=3$. Our rule passes all six tests. It is optimal among forward rules passing them, with no restrictions elsewhere. There are $4b^5+2b^4$ windows to test per layer, giving 160 and 1,134.
 
 Each pair of letters forces one excess move, so $g_b\le b^6-b$. To reach the lower endpoint requires savings of 62 and 726. The inequality forces at least 25 and 176 failures, respectively, for every letter order. The \supp{five-word-16}{test program} checks these conditions assuming forwardness. The unrestricted minimum remains open.
 
@@ -238,6 +238,50 @@ Let $Z$ count the possible $P\to N$ edges, and $m,\ell$ the counts of $M,L$. The
 Every bracket is nonnegative. An $M$ on the left requires $d_t=1$, one on the right requires $a_t=1$. An $L$ requires a shared constant vertex and $a_t=d_t=0$.
 
 Two \supp{five-word-16}{integer searches} exclude total cost at most 43. For a partial coloring, sum the minimum compatible local costs, including the loop charge at its group. Prune above 43. Branch on each possible zero-cost coloring of an unresolved group or require positive cost there. Once these cases are resolved, branch on all remaining vertex colors. One program tabulates partial minima recursively, the other lists complete local assignments first. Both exhaust the cases, so $F\le243-44=199$. The supplied set attains equality.
+
+\newpage
+\topic{WIDTH 16 \quad / \quad SCREENING A CANDIDATE}
+\subsection*{Ruling out an improvement with 163 answers}
+The tests on page 6 bound the saving even with failures. The following alternative needs fewer queries when all answers pass. As before, the rule must be forward. A passing rule costs at least 2,021,161,667 moves on DNA. Failure leaves the question open.
+
+For each $b=2,3$, fill a zero with the minimum, vary every star independently among the $b$ larger letters and fill a plus with one fixed larger letter. Test every filling. The five-letter rule passes because these masks lie outside the 103 rows and the reference gives the required offsets.
+\begin{center}\small
+\begin{tabular}{@{}rlcrr@{}}
+\toprule
+Mask & Window & Offset & $b=2$ & $b=3$\\
+\midrule
+4 & \texttt{0000000000000*00} & $\ge14$ & 2 & 3\\
+20 & \texttt{00000000000*0*00} & $\ge14$ & 4 & 9\\
+9473 & \texttt{00*00*0*0000000+} & $\le3$ & 8 & 27\\
+8449 & \texttt{00*0000*0000000+} & $\le3$ & 4 & 9\\
+18722 & \texttt{0*00*00*00*000+0} & $\le2$ & 16 & 81\\
+\midrule
+& Total && 34 & 129\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{One overlap at a time.}
+If two windows at distance $d$ have offsets $i,j$ in that order, then $i\le j+d$. For instance, at hole 11 of $S$ the first seven bits agree with the last seven of mask 20. The last thirteen agree with the first thirteen of mask 18722. Every overlapping one can vary freely in its probe. Thus the offset is between $14-9$ and $2+3$, forcing 5. The other comparisons work in the same way.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Circle and hole & $S,2$ & $S,11$ & $S,14$ & $S,16$ & $L,7$ & $L,16$\\
+\midrule
+Earlier mask & 4 & 20 & 4 & 4 & 4 & 4\\
+Distance back & 11 & 9 & 12 & 11 & 11 & 9\\
+Later mask & 9473 & 18722 & 18722 & 18722 & 8449 & 18722\\
+Distance ahead & 6 & 3 & 3 & 4 & 6 & 3\\
+Offset & $3$--$9$ & 5 & $2$--$5$ & $3$--$6$ & $3$--$9$ & 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+On $S$ hole 11 selects position 0. Holes 2 and 16 select in $[6,12]$ and $[3,6]$. With two moves both must select 6, forcing hole 14 to select 0. On $L$ hole 16 selects 5 and hole 7 can select neither 5 nor 8. Thus offset 6 at hole 1 forces a third target. The entry and loss count on page 6 applies unchanged.
+
+\textbf{Size within this method.}
+Exclude each two-move walk violating the required offsets on $S$ or giving 6 at hole 1 on $L$ by one comparison valid for all fillings. Among such tests accepting our rule the least total row size is $b^4+b^3+2b^2+b$. The \supp{overlap-test-16}{proof and two checks} assign five walks weights $b^4,b^3,b^2,b^2,b$ and verify that any row with $r$ free letters excludes weight at most $b^r$. This counts rows separately. The result leaves adaptive tests open.
 
 \newpage
 \topic{A STRICT GAP AT INFINITELY MANY WIDTHS}
@@ -590,7 +634,7 @@ Fruit fly & 427,719,072 & 716,304,174 & 716,037,352 & 0.03725\%\\
 \end{center}
 For $W$ windows and $P$ distinct stored starts, total losses are $(q-1)kP+E$ with $0\le E\le(q-1)(wP-W)$. Each internal substitution loses that entry. An external edit must hit all $h$ windows selecting it. They are consecutive and intersect in $w+k-h$ letters, leaving $w-h$ possible external sites. Sum using $\sum h=W$.
 
-The internal term accounted for over 95\% of original losses in each file. The \href{https://github.com/bjquinn/left-to-solve-biology/blob/da07f48fb3182a6d745497f92a8421fc38803e0d/stability/Census.md}{two counting methods} agree. These measurements concern exact pairs under isolated substitutions. They establish no gain in alignment sensitivity, speed or memory use.
+The internal term accounted for over 95\% of original losses in each file. The \href{https://github.com/bjquinn/left-to-solve-biology/blob/65bbfd4da51facb182ac70fb157db6cec619522b/stability/Census.md}{two counting methods} agree. These measurements concern exact pairs under isolated substitutions. They establish no gain in alignment sensitivity, speed or memory use.
 
 \newpage
 \topic{UNEQUAL LETTER FREQUENCIES}
@@ -673,7 +717,7 @@ The construction is within 2.62 expected moves per million shifts of optimal in 
 \newpage
 \topic{REPRODUCIBILITY AND SCOPE}
 \section{Replaying the evidence}\label{sec:replay}
-Use Python 3.12 with assertions enabled. The original certificate programs use the standard library. The \href{https://github.com/bjquinn/left-to-solve-biology/tree/da07f48fb3182a6d745497f92a8421fc38803e0d}{companion revision} fixes the programs and measured results used here. Its \href{https://github.com/bjquinn/left-to-solve-biology/blob/da07f48fb3182a6d745497f92a8421fc38803e0d/REPLAY.md}{replay guide} lists the checks by topic. The long trace in Section~\ref{sec:infinite} requires Python-SAT. The reference experiments use Node.js, NumPy and separate reference downloads. Successful replay still requires a reader to check the mathematical reductions.
+Use Python 3.12 with assertions enabled. The original certificate programs use the standard library. The \href{https://github.com/bjquinn/left-to-solve-biology/tree/65bbfd4da51facb182ac70fb157db6cec619522b}{companion revision} fixes the programs and measured results used here. Its \href{https://github.com/bjquinn/left-to-solve-biology/blob/65bbfd4da51facb182ac70fb157db6cec619522b/REPLAY.md}{replay guide} lists the checks by topic. The long trace in Section~\ref{sec:infinite} requires Python-SAT. The reference experiments use Node.js, NumPy and separate reference downloads. Successful replay still requires a reader to check the mathematical reductions.
 
 \textbf{Counterexample.}
 Run \code{python -I anc/run.py} in the upload package. In the repository the same file is in \code{counterexample-16-1/}. The
@@ -701,7 +745,7 @@ The mod-minimizer of Groot Koerkamp and Pibiri~\cite{mod} uses modular offsets t
 Does equality hold for DNA whenever $w\ge2$ and $k=1+mw$ with $m\ge1$? A general construction remains open.
 
 \textbf{Disclosure.}
-OpenAI Codex (GPT-6) was used extensively for mathematical reasoning, program generation, computational checks and drafting. Separate contributors replayed the eight \href{https://github.com/bjquinn/left-to-solve-biology/tree/da07f48fb3182a6d745497f92a8421fc38803e0d#evidence-on-left-to-solve}{submitted certificates}. This paper and the additional results have no peer review or Lean formalization.
+OpenAI Codex (GPT-6) was used extensively for mathematical reasoning, program generation, computational checks and drafting. Separate contributors replayed the eight \href{https://github.com/bjquinn/left-to-solve-biology/tree/65bbfd4da51facb182ac70fb157db6cec619522b#evidence-on-left-to-solve}{submitted certificates}. This paper and the additional results have no peer review or Lean formalization.
 
 \begingroup\raggedright
 \begin{thebibliography}{1}

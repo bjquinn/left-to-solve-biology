@@ -2,7 +2,7 @@
 
 Austin Quinn (primary author) · BJ Quinn (secondary contributor) · Working draft · 14 December 2026. The [evidence table](README.md) links to the submitted contributions and their contributor review records. The research supplements are checked locally. No peer review, Lean formalization, settlement or priority is claimed. The paper discloses use of Codex. Source article https://doi.org/10.1093/bioinformatics/btae736
 
-Start with the [illustrated overview](DNA-in-one-page.pdf) or [draft 7](Forward-Sampling.pdf). Run commands from the directory containing this guide. Check SHA256SUMS before regenerating any outputs. On a system with GNU coreutils, use `sha256sum -c SHA256SUMS`.
+Start with the [illustrated overview](DNA-in-one-page.pdf) or [draft 8](Forward-Sampling.pdf). Run commands from the directory containing this guide. Check SHA256SUMS before regenerating any outputs. On a system with GNU coreutils, use `sha256sum -c SHA256SUMS`.
 
 ## A test on 163 windows
 
@@ -233,7 +233,7 @@ The following commands check examples for the binary formula and the [priority o
 
 ## Letter counts and independent changes at width 16
 
-The [proof](histogram-16/) is separate from draft 7. It permits different anchor letters on different supports. The last two commands are alternative replays of the same contradiction, using Python 3.10 or later and Node.js respectively.
+The [proof](histogram-16/) is separate from draft 8. It permits different anchor letters on different supports. The last two commands are alternative replays of the same contradiction, using Python 3.10 or later and Node.js respectively.
 
     python -I -B histogram-16/weights.py
     python -I -B histogram-16/audit.py
@@ -287,9 +287,9 @@ The [coverage result](hitting-17/) uses the original binary table to construct a
 
 ## Find a check by section
 
-| Draft 7 section | What to inspect |
+| Draft 8 section | What to inspect |
 |---|---|
-| 1–3 | [Infeasibility trace](counterexample-16-1/), [exact binary rule](binary-optimum/), [weighted bound](weighted-16/), [two-letter test](pair-rule-16/) and [five-letter test](five-word-16/) |
+| 1–3 | [Infeasibility trace](counterexample-16-1/), [exact binary rule](binary-optimum/), [weighted bound](weighted-16/), [two-letter test](pair-rule-16/), [five-letter test](five-word-16/) and [163-window test](overlap-test-16/) |
 | 4 | [Infinite family](multiples-of-17/). Its long proof needs Python-SAT. |
 | 5–6 | [Sorting](projection/), [sharp edit rates](connected-edits-16/) and [equality cases](efficient-edits-16/) |
 | 7–10 | [Choice checker](check_choices.py), [weighted rule](evidence-3-16/), [runs](run_bias.py), [independent count](check_run_bias.py), [width 10](evidence-10-11/) and [width 12](evidence-12-13/) |
@@ -300,7 +300,7 @@ The [coverage result](hitting-17/) uses the original binary table to construct a
 | 19 | [Third-order bound](three-runs/Proof.md), [numerical intervals](three-runs/scan.txt) and [comparison rule](ordered-31/) |
 | 20 | Submission links, disclosures and replay instructions. |
 
-To build the documents, use `tectonic main.tex` with a TeX bundle and `python -I overview.py` with ReportLab installed. The latter checks the illustrated example and writes DNA-in-one-page.pdf by default. Neither renderer is needed to verify the proofs. Draft 7 links to the [fixed evidence revision](https://github.com/bjquinn/left-to-solve-biology/tree/da07f48fb3182a6d745497f92a8421fc38803e0d).
+To build the documents, use `tectonic main.tex` with a TeX bundle and `python -I overview.py` with ReportLab installed. The latter checks the illustrated example and writes DNA-in-one-page.pdf by default. Neither renderer is needed to verify the proofs. Draft 8 links to the [fixed evidence revision](https://github.com/bjquinn/left-to-solve-biology/tree/65bbfd4da51facb182ac70fb157db6cec619522b).
 
 ## Exact solution for fifteen choices at length 31
 

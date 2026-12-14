@@ -14,6 +14,8 @@ The [previous result](../phase-16/) left part of the range $1<z<3$ open, where $
 
 The dots identify the three repeat-weight ratios at which a rule enters the list of winners. The right panel enlarges the two closest points. The [figure](figure.py) uses rounded coordinates. The exact comparisons below determine the boundaries.
 
+Combining binary tables can change the optimum. The [priority supplement](../priority-join-16/) shows exactly when this happens on three and four letters with a distinguished first letter and specially weighted transitions to and from it.
+
 ## What changes in a concrete example?
 
 Give 00 weight 1, 01 weight $x$, 10 weight 1 and 11 weight 2. At $x=11$ the best rule is $Q$. At 12 it becomes $V$. At 24 two rules tie, and above 24 the best of the six is $G$.

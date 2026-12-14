@@ -4,6 +4,21 @@ Austin Quinn (primary author) · BJ Quinn (secondary contributor) · Working dra
 
 Start with the [illustrated overview](DNA-in-one-page.pdf) or [draft 5.2](Forward-Sampling.pdf). Run commands from the directory containing this guide. Check SHA256SUMS before regenerating any outputs. On a system with GNU coreutils, use `sha256sum -c SHA256SUMS`.
 
+## Combining the first table with the remaining letters
+
+The [priority result](priority-join-16/) uses the earlier binary bounds and four new finite exclusions. The [recorded checks](priority-join-16/checks.txt) include both readers and the direct price comparison.
+
+    python -I -B priority-join-16/optimum.py
+    python -I -B priority-join-16/test.py
+    node priority-join-16/replay.mjs boundary
+    node priority-join-16/replay.mjs second
+    node priority-join-16/replay.mjs adjacent
+    node priority-join-16/replay.mjs pair
+    python -I -B priority-join-16/verify.py boundary
+    python -I -B priority-join-16/verify.py second
+    python -I -B priority-join-16/verify.py adjacent
+    python -I -B priority-join-16/verify.py pair
+
 ## All circular binary pair weights
 
 The [complete formula](binary-complete-16/) and [lower bound](binary-complete-16/Proof.md) build on the earlier results below. The [recorded output](binary-complete-16/checks.txt) includes independent price calculations, both rectangle proofs and both readers of all fourteen new exclusions.

@@ -1,0 +1,58 @@
+Local checks, 13 December 2026. Node.js and Python 3.12 with python-sat 1.9.dev27 for native propagation.
+
+node replay.mjs boundary
+boundary variables 1120182 clauses 6689358 used 116407 proof lines 3181
+Contradiction verified with string-based clause generation
+
+python -I -B verify.py boundary --native
+boundary variables 1120182 clauses 6689358 used 116407 proof lines 3181
+Contradiction at step 3180
+
+node replay.mjs second
+second variables 1214730 clauses 6901560 used 107102 proof lines 3069
+Contradiction verified with string-based clause generation
+
+python -I -B verify.py second --native
+second variables 1214730 clauses 6901560 used 107102 proof lines 3069
+Contradiction at step 3068
+
+node replay.mjs adjacent
+adjacent variables 1120182 clauses 6690168 used 160749 proof lines 3638
+Contradiction verified with string-based clause generation
+
+python -I -B verify.py adjacent --native
+adjacent variables 1120182 clauses 6690168 used 160749 proof lines 3638
+Contradiction at step 3637
+
+node replay.mjs pair
+pair variables 1214730 clauses 6902370 used 138836 proof lines 3655
+Contradiction verified with string-based clause generation
+
+python -I -B verify.py pair --native
+pair variables 1214730 clauses 6902370 used 138836 proof lines 3655
+Contradiction at step 3654
+
+python -I -B optimum.py
+m=2 x=1 AP excess=2 probability=1500245/12752043
+m=2 x=2 P excess=65 probability=15193028/129140163
+m=2 x=6 Q excess=38233 probability=2021199316/17179869183
+m=2 x=12 Q excess=1104193 probability=89758671496/762939322053
+m=2 x=13 Q excess=1634569 probability=143561443252/1220258373783
+m=2 x=14 V excess=2332802 probability=222972535469/1895246722647
+m=2 x=24 VG excess=28703682 probability=2121479837723/18032497293539
+m=2 x=25 G excess=34521900 probability=2762152715941/23478200273441
+m=3 x=1 AP excess=66 probability=68468831/581984768
+m=3 x=3 P excess=794 probability=1010580939/8589934592
+m=3 x=6 Q excess=38297 probability=25735523613/218751625156
+m=3 x=26 Q excess=49863177 probability=43781147295373/372139328173636
+m=3 x=40 Q excess=422592065 probability=611036793433029/5193809152148164
+m=3 x=45 Q excess=758889065 probability=1293996083264229/10998960257188864
+m=3 x=46 V excess=844356544 probability=372611978484305/3167200022858929
+m=3 x=108 VG excess=47055855168 probability=120241711214154673/1022054445326622481
+m=3 x=109 G excess=49097124096 probability=128333374103636575/1090833575549522176
+
+python -I -B test.py
+All 655360 oriented binary shifts checked, including forwardness.
+m=2 penalty=115649 switch between 6886169/500000 and 13772339/1000000
+m=3 penalty=113947135 switch between 45856487/1000000 and 5732061/125000
+1250 exact prices matched. Both alphabet sizes, all five rules and selector checks passed.

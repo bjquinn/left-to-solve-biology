@@ -121,7 +121,7 @@ For three letters the corresponding sum is $3+62=65$. The [published table](../b
 
 ## Reproduction
 
-From this directory run the following with assertions enabled. Python 3.10 or later and Node.js suffice, without a network connection or an installed SAT solver. The second command reads the neighboring binary table. Either of the last two commands verifies the finite contradiction. The [independent changes](Switches.md) have two additional checks. The Python version can take several minutes.
+From this directory run the following with assertions enabled. Python 3.10 or later and Node.js suffice, without a network connection or an installed SAT solver. The second command reads the neighboring binary table. Either of the last two commands verifies the finite contradiction. The [independent changes](Switches.md) have two additional checks. The Python version can take several minutes. See [repeat probabilities](Repeat.md) for the exact effect of changing these decisions on a correlated source.
 
     python -I -B weights.py
     python -I -B audit.py

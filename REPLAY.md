@@ -15,6 +15,13 @@ The [proof](histogram-16/) is separate from draft 5.2. It permits different anch
     python -I -B histogram-16/obstruction.py
     node histogram-16/replay.mjs
 
+## When successive letters are correlated
+
+The [repeat model](histogram-16/Repeat.md) uses the same table. The first check derives the changes and verifies both polynomials by counting runs. The second tracks the last concrete letter and repeat count instead.
+
+    python -I -B histogram-16/repeat.py
+    node histogram-16/repeat.mjs
+
 ## Exact counts of independent choices
 
 [Supplement on independent choices](independent/). For a quick check of the counting proof use Python 3.12 with assertions. The second command runs both counting programs and the separate synthetic-source checks, using Node.js and Python.

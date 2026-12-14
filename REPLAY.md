@@ -4,6 +4,15 @@ Austin Quinn (primary author) · BJ Quinn (secondary contributor) · Working dra
 
 Start with the [illustrated overview](DNA-in-one-page.pdf) or [draft 5.2](Forward-Sampling.pdf). Run commands from the directory containing this guide. Check SHA256SUMS before regenerating any outputs. On a system with GNU coreutils, use `sha256sum -c SHA256SUMS`.
 
+## Fewer rotation comparisons
+
+The [proof and precise condition](circular-16/Placements.md) build on the three certificates in the next section. See the [test results](circular-16/placement-checks.txt). All files for both sections are in the [circular-order package](downloads/Forward-Sampling-Circular-Order.zip). The candidate checker tests agreement on rotations. Verify forwardness separately.
+
+    python -I -B circular-16/placements.py
+    node circular-16/cover.mjs
+    python -I -B circular-16/one-edit.py
+    node circular-16/screen.mjs --demo
+
 ## Circular order with no extra short-list agreements
 
 See the [new proof](circular-16/), [routing argument](circular-16/Routing.md) and [recorded checks](circular-16/checks.txt). The [separate ZIP](downloads/Forward-Sampling-Circular-Order.zip) includes all files needed for these checks. The Python and JavaScript proof readers are alternatives. Omit --native to use Python without python-sat.

@@ -1,0 +1,59 @@
+Local verification, 14 December 2026. Python 3.12 and Node.js.
+
+python -I -B placements.py
+Slots 7 one offsets 0 1 profiles covered 163
+Slots 8 one offsets 0 1 2 profiles covered 246
+Slots 9 one offsets 0 1 3 profiles covered 353
+Slots 10 one offsets 0 1 4 profiles covered 487
+Slots 11 one offsets 0 1 4 profiles covered 651
+Slots 12 one offsets 0 1 6 profiles covered 55
+Final-layer gap cases 1076
+Other letters 2 slots 3 per mask 6 4 6 4
+Other letters 2 slots 4 per mask 14 10 14 10
+Other letters 2 slots 5 per mask 30 24 30 24
+Other letters 2 slots 6 per mask 62 50 62 50
+Other letters 2 slots 7 per mask 126 108 126 108
+Other letters 2 slots 8 per mask 208 181 184 157
+Other letters 2 slots 9 per mask 270 240 188 158
+Other letters 2 slots 10 per mask 310 279 154 123
+Other letters 2 slots 11 per mask 352 320 156 124
+Other letters 2 slots 12 per mask 384 352 0 0
+Per support with 2 other letters 12582472 11108894 8531256 7115918
+Other letters 3 slots 3 per mask 6 4 6 4
+Other letters 3 slots 4 per mask 36 27 36 27
+Other letters 3 slots 5 per mask 150 120 150 120
+Other letters 3 slots 6 per mask 540 449 540 449
+Other letters 3 slots 7 per mask 1680 1440 1680 1440
+Other letters 3 slots 8 per mask 2832 2478 2184 1830
+Other letters 3 slots 9 per mask 3456 3072 1968 1584
+Other letters 3 slots 10 per mask 3900 3510 1464 1074
+Other letters 3 slots 11 per mask 4290 3900 1470 1080
+Other letters 3 slots 12 per mask 4680 4290 0 0
+Per support with 3 other letters 158739600 140631352 93034272 75635824
+Four-letter totals 209069488 185066928 127159296 104099496
+All placement and gap checks passed.
+
+node cover.mjs
+7 ones, 19448 masks, 13224640 three-arc tests
+8 ones, 24310 masks, 16530800 three-arc tests
+9 ones, 24310 masks, 16530800 three-arc tests
+10 ones, 19448 masks, 13224640 three-arc tests
+11 ones, 12376 masks, 8415680 three-arc tests
+Twelve one holes, 220 three-arc tests
+All cyclic partitions covered.
+
+python -I -B one-edit.py
+old offset 3 advances 13 0 0 0 4 3 3 3
+new offset 0 advances 16 3 3 3 1 0 0 0
+Anchor A block patterns 462 witness AAAACCCCCCCGGGGC 3
+Anchor C block patterns 21 witness AAAGCCCCCCCCGGGA 15
+Anchor G block patterns 462 witness AAACCCCCCCCAGGGG 11
+Every old schedule fails on the three-letter support ACG.
+
+node screen.mjs --demo
+One anchor per support, earlier and new windows and comparisons 209069488 185066928 127159296 104099496
+One edit passed 127159296 windows, 104099496 comparisons
+Detected the deliberate violation [["AAAAACAACCCGGGGA",15],["AAAAACAACCGGGGCA",6]]
+Alternative anchors passed {"ACG":"C","ACT":"C","AGT":"A","CGT":"C","ACGT":"C"}
+All anchors failed on ACG as expected
+These tests concern rotation agreement only. Check forwardness separately.

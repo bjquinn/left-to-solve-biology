@@ -14,6 +14,8 @@ We get the exact minimum for a larger family of rules. They may distinguish **al
 
 This rules out a way of saving moves in the uniform model. The unrestricted four-letter interval still runs from 2,021,161,090 to 2,021,161,878. No measured speedup in a DNA index is claimed.
 
+**Further result.** The [shorter rotation test](Placements.md) removes the length-twelve requirement in the simple condition below and reduces the checks at lengths eight through eleven. Its [screening program](screen.mjs) tests a proposed rule and its [single-window example](one-edit.py) lies outside every six-block schedule below.
+
 ## A simple sufficient condition
 
 For each exact set of three or four letters present in a window, pick one of them as the anchor. Compare only windows having exactly that letter set and the same anchor positions. Remove the anchor and read the remaining $k$ letters in order.

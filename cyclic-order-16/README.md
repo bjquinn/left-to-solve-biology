@@ -2,6 +2,8 @@
 
 **Austin Quinn (primary author) · BJ Quinn (secondary contributor) · 13 December 2026**
 
+**Update.** The [later proof](../circular-16/) removes the two short-list comparisons and weakens the conditions at longer lengths. This earlier argument and its certificate remain available below.
+
 Choose one position from every sixteen-letter window. As the window moves right one step, the selected position may stay still or move right. Count the shifts on which it moves. All length-17 inputs have equal weight.
 
 [Earlier work](../histogram-16/) allowed all the positions of a designated letter and the counts of the others. Here a sampler can also use the order in which those other letters appear, under the comparisons below. For example, after deleting A the lists CCCCGGGG and CGCGCGCG have the same counts. The new condition allows the rule to distinguish them. It treats CCCCGGGG and CCGGGGCC alike if the positions of A agree.

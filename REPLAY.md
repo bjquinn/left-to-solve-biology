@@ -4,6 +4,24 @@ Austin Quinn (primary author) · BJ Quinn (secondary contributor) · Working dra
 
 Start with the [illustrated overview](DNA-in-one-page.pdf) or [draft 5.2](Forward-Sampling.pdf). Run commands from the directory containing this guide. Check SHA256SUMS before regenerating any outputs. On a system with GNU coreutils, use `sha256sum -c SHA256SUMS`.
 
+## Circular order with no extra short-list agreements
+
+See the [new proof](circular-16/), [routing argument](circular-16/Routing.md) and [recorded checks](circular-16/checks.txt). The [separate ZIP](downloads/Forward-Sampling-Circular-Order.zip) includes all files needed for these checks. The Python and JavaScript proof readers are alternatives. Omit --native to use Python without python-sat.
+
+    python -I -B circular-16/paths.py
+    node circular-16/subsets.mjs
+    python -I -B circular-16/audit.py
+    python -I -B circular-16/weights.py
+    python -I -B circular-16/routes.py
+    python -I -B circular-16/example.py
+    node circular-16/replay.mjs a
+    node circular-16/replay.mjs b
+    node circular-16/replay.mjs c
+    python -I -B circular-16/obstruction.py a --native
+    python -I -B circular-16/obstruction.py b --native
+    python -I -B circular-16/obstruction.py c --native
+    node binary-optimum/crosscheck.mjs
+
 ## Circular order after removing one letter
 
 See the [proof and hypotheses](cyclic-order-16/) and [recorded checks](cyclic-order-16/checks.txt). The path and example programs use the Python standard library. The proof readers independently rebuild the assignment constraints. The faster Python command uses python-sat. Omit --native to use standard Python only.

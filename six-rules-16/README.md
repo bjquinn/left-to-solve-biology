@@ -8,6 +8,8 @@ A sampler sees sixteen bits and chooses a position. As its window slides by one 
 
 [Proof](Proof.md) · [Python selector](six.py) · [Direct check](direct.mjs) · [Reproduction log](checks.txt)
 
+A [later result](../phase-16/) lowers the repeat-weight threshold for the complete formula to 3 and determines exactly when the new table is optimal at every ratio.
+
 ## Example
 
 Give 00 weight 1, 11 weight 12, 10 weight 1, and 01 weight $x$. The new table wins between approximately 467.334 and 869.074. In particular, **the best rule changes between 869 and 870**. The table shows the excess counts above the same baseline for each choice of $x$.

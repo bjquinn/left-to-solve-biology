@@ -4,6 +4,16 @@ Austin Quinn (primary author) · BJ Quinn (secondary contributor) · Working dra
 
 Start with the [illustrated overview](DNA-in-one-page.pdf) or [draft 5.2](Forward-Sampling.pdf). Run commands from the directory containing this guide. Check SHA256SUMS before regenerating any outputs. On a system with GNU coreutils, use `sha256sum -c SHA256SUMS`.
 
+## When the sixth sampling rule helps
+
+The [formula for repeat-weight ratios of at least 3](phase-16/) uses the earlier tables and exclusions below. The [proof](phase-16/Proof.md) includes one new exclusion. See the [recorded output](phase-16/checks.txt) for agreement between direct scores and the rotation census and for two certificate checks.
+
+    python -I -B phase-16/phase.py
+    node phase-16/direct.mjs
+    python -I -B phase-16/test.py
+    node phase-16/replay.mjs residue
+    python -I -B phase-16/verify.py residue
+
 ## Six optimal rules for strongly unequal repeat weights
 
 The [six-rule formula](six-rules-16/) and its [proof](six-rules-16/Proof.md) build on the three sections below. These commands check the table, boundaries and ten exclusions. The [recorded output](six-rules-16/checks.txt) includes the separate Python proof reader.

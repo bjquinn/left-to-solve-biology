@@ -130,7 +130,7 @@ Taking the least expensive of $Q,M,U$ has cost at most $5/t$ above the optimum i
 * At $x=cz^2$, the scaled optimum tends to $\min(4,3+3/c)$.
 * At $x=cz^4$, the scaled optimum tends to $\min(3,2+1/c)$.
 
-These are limits. They do not specify the exact minimizing table at every finite parameter pair.
+These are limits. A [later supplement](../high-change-16/) gives the exact second switch at $x=z^4+z^3$ for $z\ge6$ and the optimal tables on both sides for $x\ge z^4+4$. The exact minimum for some other finite inputs remains open.
 
 ### Proof of the estimate
 

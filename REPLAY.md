@@ -4,6 +4,22 @@ Austin Quinn (primary author) · BJ Quinn (secondary contributor) · Working dra
 
 Start with the [illustrated overview](DNA-in-one-page.pdf) or [draft 5.2](Forward-Sampling.pdf). Run commands from the directory containing this guide. Check SHA256SUMS before regenerating any outputs. On a system with GNU coreutils, use `sha256sum -c SHA256SUMS`.
 
+## The exact switch for large change weights
+
+The [proof and new tables](high-change-16/) use the earlier exclusions described below. Compare the two score calculations, check the boundary cases and replay the eight new exclusions from the root of the research checkout. The [log](high-change-16/checks.txt) includes the Python replays.
+
+    python -I -B high-change-16/compare.py
+    node high-change-16/direct.mjs
+    python -I -B high-change-16/test.py
+    node high-change-16/replay.mjs tail3
+    node high-change-16/replay.mjs tail2
+    node high-change-16/replay.mjs tail1
+    node high-change-16/replay.mjs peak
+    node high-change-16/replay.mjs pair
+    node high-change-16/replay.mjs split
+    node high-change-16/replay.mjs carry
+    node high-change-16/replay.mjs last
+
 ## Unequal repeat weights and optimal priority sampling
 
 The [unequal-weight theorem](unequal-16/) uses the earlier binary exclusions in the two sections below. The [priority formula](unequal-16/Priority.md) follows by summing over the possible fillings of a binary pattern. Run the four numerical checks and the six additional proof checks from the repository root. See the [recorded output](unequal-16/checks.txt) for both proof readers.

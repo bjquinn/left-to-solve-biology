@@ -50,7 +50,7 @@ We count extra moves in units of $a^{17}$. The two [single-exception rules](READ
 
 **When $1\le z<x$ and $x^5\le2$.** A listed exception from the [six-location theorem](README.md) has $j=6$ or 7, including after letter exchange. Its cost is at least $x^6$. If none is present, at least two distinct circles are exceptional, each costing at least $x$. The condition gives $2x\ge x^6$. Table 18725 therefore attains the minimum.
 
-The region $x>z$ with $x^5>2$ is left open here.
+The [alternation supplement](../alternation-16/) settles the remaining case $z=1$ for every $x$. It also proves the $x^6$ formula for $1\le x\le\tau$ for all $z\ge1$, where $\tau$ is approximately 4.511405. For $1<z<x$ with $x>\tau$ it gives bounds.
 
 ## Larger alphabets
 

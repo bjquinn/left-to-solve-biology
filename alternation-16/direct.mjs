@@ -1,0 +1,43 @@
+// Independent check by direct enumeration. No grouping into rotation classes.
+import {readFileSync} from 'node:fs'
+import assert from 'node:assert/strict'
+const tables=['../six-exceptions/21141.bin','../six-exceptions/18725.bin',
+              '../threshold-16/offsets.bin','runs.bin']
+  .map(file=>readFileSync(new URL(file,import.meta.url)))
+for (const t of tables)assert.equal(t.length,65536)
+const cases=[[1,1,1,1],[4,1,1,4],[1,3,1,1],[1,5,1,1],[1,3,3,1],
+             [1,10,10,1],[2,12,4,3],[3,4,12,2],[1,12,1,15]]
+const matrices=cases.map(row=>row.map(BigInt))
+const totals=matrices.map(()=>[0n,...tables.map(()=>0n)])
+for(let i=0;i<131072;i++){
+  const s=i.toString(2).padStart(17,'0')
+  const counts=[0n,0n,0n,0n]
+  for(let k=0;k<17;k++)counts[Number(s[k])*2+Number(s[(k+1)%17])]++
+  assert.equal(counts[1],counts[2])
+  for(const [m,weights] of matrices.entries()){
+    let mass=1n
+    for(let j=0;j<4;j++)mass*=weights[j]**counts[j]
+    totals[m][0]+=mass
+    const flip=weights[0]>weights[3]?65535:0
+    for(const [k,t] of tables.entries()){
+      const u=t[(i>>1)^flip],v=t[(i&65535)^flip]
+      assert(u<=15 && u<=1+v)
+      if(u<=v)totals[m][k+1]+=mass
+    }
+  }
+}
+for(const [m,weights] of matrices.entries()){
+  let [a,b,c,d]=weights
+  if(a>d)[a,d]=[d,a]
+  const [mass,...costs]=totals[m]
+  const k=a**17n+d**17n
+  assert.equal((mass-k)%17n,0n)
+  const base=k+2n*((mass-k)/17n)
+  const f=(j,l=0n)=>a**(17n-2n*j-l)*(b*c)**j*d**l
+  const extra=costs.map(x=>x-base)
+  const fourth=2n*f(5n)+6n*f(4n)+f(4n,1n)+f(4n,2n)+f(4n,3n)+f(4n,4n)
+                +4n*f(3n)+f(3n,6n)+f(3n,7n)
+  assert.deepEqual(extra,[f(7n),f(6n),4n*f(5n)+5n*f(4n)+3n*f(3n),fourth])
+  console.log(cases[m].join(','),'mass',String(mass),'base',String(base),'extras',extra.map(String).join(' '))
+}
+console.log('Direct scores verified for 131072 words and four tables')

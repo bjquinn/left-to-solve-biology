@@ -4,6 +4,21 @@ Austin Quinn (primary author) · BJ Quinn (secondary contributor) · Working dra
 
 Start with the [illustrated overview](DNA-in-one-page.pdf) or [draft 5.2](Forward-Sampling.pdf). Run commands from the directory containing this guide. Check SHA256SUMS before regenerating any outputs. On a system with GNU coreutils, use `sha256sum -c SHA256SUMS`.
 
+## Exact binary minimum for weighted changes on a circle
+
+The [alternation proof](alternation-16/) uses the six exclusions below together with the earlier alternating exclusion. The first three commands verify the table, exact switch comparisons, weighted examples and a four-letter consequence. The [recorded output](alternation-16/checks.txt) includes a second implementation of each new exclusion.
+
+    python -I -B alternation-16/scores.py
+    node alternation-16/direct.mjs
+    node alternation-16/four.mjs
+    node six-exceptions/replay.mjs --alternating
+    node alternation-16/replay.mjs 1
+    node alternation-16/replay.mjs 2-9
+    node alternation-16/replay.mjs 2-10-5
+    node alternation-16/replay.mjs 2-11-1
+    node alternation-16/replay.mjs 3-7
+    node alternation-16/replay.mjs 4-4
+
 ## Six binary exceptions and weights on neighboring letters
 
 The [classification](six-exceptions/) includes three explicit rules. The first command checks the classification. The second checks a different exclusion needed for the [weighted binary result](six-exceptions/Prices.md). Each regenerates the constraints before replaying the deductions. For Python alternatives see the [instructions](six-exceptions/README.md#reproduction).

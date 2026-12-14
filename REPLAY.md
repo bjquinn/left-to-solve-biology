@@ -352,6 +352,17 @@ See the [proof and measurements](projection/) for the prerequisite binary and st
     python -I -B projection/audit.py
     node projection/small.mjs
 
+## Connected changes to a width-16 rule
+
+The [connected edit bound](connected-edits-16/) comes with a [self-contained download](downloads/Forward-Sampling-Connected-Edits.zip) and [recorded output](connected-edits-16/checks.txt). Run these commands at the repository root or at the root of the extracted package. The two middle checks validate the signed prices. The final two check the limit of the price method and demonstrate the connected groups on specific edits.
+
+    python -I -B counterexample-16-1/run.py
+    node binary-optimum/crosscheck.mjs
+    python -I -B connected-edits-16/verify.py
+    node connected-edits-16/audit.mjs
+    python -I -B connected-edits-16/sharp.py
+    python -I -B connected-edits-16/components.py
+
 ## Distance from the width-16 rule
 
 The [new distance bound](edit-bound/) uses the original binary contradiction and the reference table verified above. Run the following with Python 3.10 or later and assertions enabled. These use only the standard library. The optional discovery program needs additional packages and is described in the note.

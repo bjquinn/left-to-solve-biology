@@ -1,0 +1,37 @@
+Local replay on 14 December 2026
+Python 3.12.14 / Node.js v24.22.1
+
+$ python -I -B ../counterexample-16-1/run.py
+{"w": 16, "k": 1, "contexts": 17179869184, "necessary_rows": 156360, "contradiction_at": 5041, "necklace": 2021161084, "charged_at_least": 2021161090}
+{"interval": ["1010580545/8589934592", "1"]}
+
+$ node ../binary-optimum/crosscheck.mjs
+SHA-256 7e25ac28b94ace2800abae84c4077cd80a557cd99882ce0b78846fa6e05d1af4
+{ q: 2, mass: 131072, charged: 15423 }
+{ q: 3, mass: 129140163, charged: 15193028 }
+{ q: 4, mass: 17179869184, charged: 2021161878 }
+
+$ python -I -B verify.py
+Layer 2 masks 12891 tested decisions 2365060
+Active circles 1789 negative 1789 incident masks 21879
+One saving needs 414 full layer needs 25637
+Layer 3 masks 8465 tested decisions 50712633
+Active circles 1148 negative 1148 incident masks 14877
+One saving needs 646 full layer needs 468391
+All closed forward walks and both bounds verified.
+
+$ node audit.mjs
+Distinct two-position patterns 6936 minimum changes at the exceptional mask 4
+Layer 2 masks 12891 windows 2365060 active 1789 classes needing more than coordinate minima for 3+ charges 2
+Layer 3 masks 8465 windows 50712633 active 1148 classes needing more than coordinate minima for 3+ charges 2
+All two-position patterns and full forward-walk bounds verified.
+
+$ python -I -B sharp.py
+Layer 2 walks 84 balanced pairs 103 repair weight 2 loss weight 1 net saving 1 optimal rate 827/2
+Layer 3 walks 84 balanced pairs 103 repair weight 3/2 loss weight 1/2 net saving 1 optimal rate 3871/6
+
+$ python -I -B components.py
+CCGCCTCCGCCTCCGCT local 3 -> 2, edits 143 overall extra moves 86
+Layer 2 components 1 largest (143, 143, -86, 0)
+AACAAGAATAACAAGAT local 3 -> 2, edits 585 overall extra moves 427
+Layer 3 components 1 largest (585, 585, -427, 0)

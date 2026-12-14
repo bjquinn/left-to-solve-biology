@@ -2,7 +2,7 @@
 
 **Austin Quinn (primary author) · BJ Quinn (secondary contributor) · Working draft 5.2 · 13 December 2026**
 
-[Illustrated overview](DNA-in-one-page.pdf) · [Paper](Forward-Sampling.pdf) · [Research package through the first circular-order proof](downloads/Forward-Sampling-Research.zip) · [New circular-order package](downloads/Forward-Sampling-Circular-Order.zip) · [Reproduce the results](REPLAY.md)
+[Illustrated overview](DNA-in-one-page.pdf) · [Paper](Forward-Sampling.pdf) · [Research package through the first circular-order proof](downloads/Forward-Sampling-Research.zip) · [New circular-order package](downloads/Forward-Sampling-Circular-Order.zip) · [Connected edits](downloads/Forward-Sampling-Connected-Edits.zip) · [Reproduce the results](REPLAY.md)
 
 A DNA index can store a few selected fragments as bookmarks. When a window slides one letter, the bookmark can stay put or move forward. How few moves can a rule make? A lower bound by [Kille et al.](https://doi.org/10.1093/bioinformatics/btae736) counts unavoidable moves on circular strings. Their Conjecture 1 asks when that count can be reached simultaneously.
 
@@ -23,6 +23,8 @@ The [counterexample certificate](counterexample-16-1/) rules out equality on two
 The [shorter rotation test](circular-16/Placements.md) drops every comparison at length twelve and many at lengths eight through eleven. For one choice of anchor per letter set, its comparisons involve **2.96% of all four-letter windows**. The [candidate checker](circular-16/screen.mjs) tries different anchors and returns conflicting windows if no choice works. Forwardness still needs a separate check. [Changing a single decision](circular-16/one-edit.py) gives a rule that passes the new test and fails every earlier six-block schedule.
 
 We also [count the independent changes](histogram-16/Switches.md) that preserve the table score. [Weighted inputs](weighted-16/) allow unequal letter frequencies. A [separate calculation](histogram-16/Repeat.md) shows when changes that tie on independent uniform input help if successive symbols are correlated. In a [mixture of two sources](histogram-16/Refresh.md), counting adjacent repeats can reveal which choice to make even when counting every letter and tracking two letters cannot. Both calculations concern individually score-preserving changes to the table. For unrestricted rules, see [two tests on selected windows](support-16/), a [smaller comparison set](support-16/five-copies/), [how many choices must change](edit-bound/) and [a necessary condition independent of the table](projection/). None settles the unrestricted minimum.
+
+[Connected edits](connected-edits-16/) gives a stronger distance bound on a larger set of inputs. Beating the table requires **at least 414 changed answers in one connected group**. Reaching the lower endpoint requires at least **494,028 changed answers** overall. In one [worked example](connected-edits-16/components.py) a repair saves one move on a circle and costs 86 extra moves overall. [Download the proof and examples](downloads/Forward-Sampling-Connected-Edits.zip).
 
 ## Sampling by the spacing of ones
 

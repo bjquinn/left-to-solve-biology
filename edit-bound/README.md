@@ -10,6 +10,8 @@ This concerns edits to a decision table. Each edit changes which position the ru
 
 The result limits local search. It does not prove the table optimal or provide a better rule. The unrestricted interval stays at **2,021,161,090 through 2,021,161,878** changes over 4¹⁷ transitions. The gap counts possible savings in the objective. The 194 and 200,191 figures count different input windows, each of which can affect several transitions.
 
+The [connected edit bound](../connected-edits-16/) raises these thresholds to 414 and 494,028 on larger sets of windows. It also puts the 414 edits in one connected group. The smaller sets here give a complementary test.
+
 ## A bound for each candidate
 
 Fix a total order of the four letters, for example A < C < G < T. Encode a window by marking the occurrences of its least letter with 0 and every other position with 1. The reference answer is byte T[u] in [offsets.bin](../binary-optimum/offsets.bin), indexed by this 16-bit integer u, leftmost bit most significant. Write b for the number of letters above the least letter in the order. The two files below specify sets of masks. Include **every concrete filling** of each mask in the corresponding layer.

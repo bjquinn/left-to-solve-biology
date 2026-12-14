@@ -1,0 +1,93 @@
+node replay.mjs
+Confirmed all six locations by direct enumeration
+{
+  necklaces: 7710,
+  edges: 131070,
+  variables: 1118214,
+  original: 8787858,
+  steps: 77644
+}
+Contradiction verified with string-based clause generation
+
+python -I -B verify.py --native
+18725 00100100100100101 6 [18725, 46811]
+19093 00100101010010101 7 [19093, 44379]
+21141 00101001010010101 7 [21141, 44395]
+Distinct exceptions verified 6
+Guards 2052 Variables 1118214 Clauses 8787858
+Base clauses retained 830962
+Contradiction at step 77643
+
+node replay.mjs --alternating
+Confirmed all six locations by direct enumeration
+{
+  necklaces: 7710,
+  edges: 131070,
+  variables: 1114110,
+  original: 8780684,
+  steps: 62872
+}
+Contradiction verified with string-based clause generation
+
+python -I -B verify.py --native --alternating
+18725 00100100100100101 6 [18725, 46811]
+19093 00100101010010101 7 [19093, 44379]
+21141 00101001010010101 7 [21141, 44395]
+Distinct exceptions verified 6
+Guards 0 Variables 1114110 Clauses 8780684
+Base clauses retained 1116977
+Contradiction at step 62871
+
+python -I -B prices.py
+Extra moves by counts of 01 and 11 [{(7, 0): 1}, {(6, 0): 1}, {(3, 0): 3, (4, 0): 5, (5, 0): 4}]
+Eight runs [21845, 43691]
+(4, 1, 1, 4) x = 1/16 tables [0] baseline numerator 120090191888 extra 64 normalizer 763068593288
+(2, 3, 1, 4) x = 3/4 tables [0] baseline numerator 104916406476 extra 17496 normalizer 762939453126
+(2, 4, 1, 5) x = 1 tables [0, 1] baseline numerator 2664553685437 extra 131072 normalizer 16926659444737
+(2, 8, 1, 9) x = 2 tables [1] baseline numerator 26479866205703801 extra 8388608 normalizer 100000000000000001
+(4, 36, 3, 37) x = 27/4 tables [2] baseline numerator 604899585246501622868249501 extra 1157111702618112 normalizer 1717986918400000000000000001
+(1, 1, 1, 1) x = 1 tables [0, 1] baseline numerator 15422 extra 1 normalizer 131072
+(10, 11, 10, 10) x = 11/10 tables [1] baseline numerator 2323477966724000000000 extra 177156100000000000 normalizer 19748062717154000000000
+
+node prices.mjs
+4,1,1,4 minimum numerator 120090191952 denominator 763068593288
+2,3,1,4 minimum numerator 104916423972 denominator 762939453126
+2,4,1,5 minimum numerator 2664553816509 denominator 16926659444737
+2,8,1,9 minimum numerator 26479866214092409 denominator 100000000000000001
+4,36,3,37 minimum numerator 604899585247658734570867613 denominator 1717986918400000000000000001
+1,1,1,1 minimum numerator 15423 denominator 131072
+10,11,10,10 minimum numerator 2323655122824000000000 denominator 19748062717154000000000
+Direct weighted sums verified on 131072 words for all three tables
+
+python -I -B priority.py
+q 4 repeat weight 1 tables by increasing b [0, 1, 1] lower 2021161090 priority 2021161878 denominator 17179869184 old minus new 0
+q 4 repeat weight 5/4 tables by increasing b [0, 1, 1] lower 97322386645387810580 priority 97322428053654050580 denominator 827240261886336764180 old minus new 18874368000
+q 4 repeat weight 3/2 tables by increasing b [0, 0, 1] lower 1962021834874380 priority 1962022614879756 denominator 16677181699666572 old minus new 7630848
+q 4 repeat weight 2 tables by increasing b [0, 0, 0] lower 89758045376 priority 89758063856 denominator 762939453128 old minus new 6880
+q 4 repeat weight 4 tables by increasing b [0, 0, 0] lower 27428976174880 priority 27428976322720 denominator 232630901407696 old minus new 664832
+q 4 repeat weight 10 tables by increasing b [0, 0, 0] lower 1376523231115339840 priority 1376523231117649840 denominator 8700447464480337640 old minus new 77084000
+q 2 repeat weight 1 tables by increasing b [0] lower 15423 priority 15423 denominator 131072 old minus new 0
+q 2 repeat weight 2 tables by increasing b [0] lower 15424272 priority 15424272 denominator 129140164 old minus new 24
+q 3 repeat weight 1 tables by increasing b [0, 1] lower 15192966 priority 15193028 denominator 129140163 old minus new 0
+q 3 repeat weight 2 tables by increasing b [0, 0] lower 2021508060 priority 2021509068 denominator 17179869186 old minus new 1048
+q 6 repeat weight 1 tables by increasing b [0, 1, 1, 1, 1] lower 1991371699401 priority 1991371719901 denominator 16926659444736 old minus new 0
+q 6 repeat weight 2 tables by increasing b [0, 0, 0, 0, 1] lower 27368296457232 priority 27368297106712 denominator 232630513987212 old minus new 6880
+q 7 repeat weight 1 tables by increasing b [0, 1, 1, 1, 1, 2] lower 27368295763228 priority 27368295821954 denominator 232630513987207 old minus new 8424
+q 7 repeat weight 2 tables by increasing b [0, 0, 0, 0, 1, 1] lower 264917625949172 priority 264917628091596 denominator 2251799813685254 old minus new 6880
+q 10 repeat weight 1 tables by increasing b [0, 1, 1, 1, 1, 2, 2, 2, 2] lower 11764705882352995 priority 11764705882916235 denominator 100000000000000000 old minus new 415120
+q 10 repeat weight 2 tables by increasing b [0, 0, 0, 0, 1, 1, 1, 1, 1] lower 59464356295191440 priority 59464356326493160 denominator 505447028499293780 old minus new 6880
+q 30 repeat weight 1 tables by increasing b [0, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] lower 1519296035294117647059285 priority 1519296035294118108693465 denominator 12914016300000000000000000 old minus new 2310296600
+q 30 repeat weight 2 tables by increasing b [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2] lower 2652954914607381553906320 priority 2652954914607448795254360 denominator 22550116774162743178682940 old minus new 21460447360
+
+node priority.mjs
+Repeat weight 1/1 score 2021161878 mass 17179869184 saved 0
+Repeat weight 3/2 score 1962022614879756 mass 16677181699666572 saved 7630848
+Repeat weight 2/1 score 89758063856 mass 762939453128 saved 6880
+
+python -I -B swaps.py
+Swap inequality cases [('first', 1193), ('large, big tail', 178), ('large, direct', 1060), ('large, small tail', 119), ('small', 376)]
+All orders checked with eight table choices per layer (1, 2, 3)
+All orders checked with eight table choices per layer (1, 3, 8, 21)
+All orders checked with eight table choices per layer (1, 9, 10, 31)
+All orders checked with eight table choices per layer (1, 2, 3, 4, 5)
+All swap and layer tests passed

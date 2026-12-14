@@ -4,6 +4,21 @@ Austin Quinn (primary author) · BJ Quinn (secondary contributor) · Working dra
 
 Start with the [illustrated overview](DNA-in-one-page.pdf) or [draft 5.2](Forward-Sampling.pdf). Run commands from the directory containing this guide. Check SHA256SUMS before regenerating any outputs. On a system with GNU coreutils, use `sha256sum -c SHA256SUMS`.
 
+## Six binary exceptions and weights on neighboring letters
+
+The [classification](six-exceptions/) includes three explicit rules. The first command checks the classification. The second checks a different exclusion needed for the [weighted binary result](six-exceptions/Prices.md). Each regenerates the constraints before replaying the deductions. For Python alternatives see the [instructions](six-exceptions/README.md#reproduction).
+
+    node six-exceptions/replay.mjs
+    node six-exceptions/replay.mjs --alternating
+
+The following commands check examples for the binary formula and the [priority order](six-exceptions/Priority.md) on larger alphabets. The results also use the earlier [frequency threshold proof](threshold-16/). See the [recorded output](six-exceptions/checks.txt).
+
+    python -I -B six-exceptions/prices.py
+    node six-exceptions/prices.mjs
+    python -I -B six-exceptions/priority.py
+    node six-exceptions/priority.mjs
+    python -I -B six-exceptions/swaps.py
+
 ## Letter counts and independent changes at width 16
 
 The [proof](histogram-16/) is separate from draft 5.2. It permits different anchor letters on different supports. The last two commands are alternative replays of the same contradiction, using Python 3.10 or later and Node.js respectively.

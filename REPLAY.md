@@ -4,6 +4,17 @@ Austin Quinn (primary author) · BJ Quinn (secondary contributor) · Working dra
 
 Start with the [illustrated overview](DNA-in-one-page.pdf) or [draft 5.2](Forward-Sampling.pdf). Run commands from the directory containing this guide. Check SHA256SUMS before regenerating any outputs. On a system with GNU coreutils, use `sha256sum -c SHA256SUMS`.
 
+## Letter counts and independent changes at width 16
+
+The [proof](histogram-16/) is separate from draft 5.2. It permits different anchor letters on different supports. The last two commands are alternative replays of the same contradiction, using Python 3.10 or later and Node.js respectively.
+
+    python -I -B histogram-16/weights.py
+    python -I -B histogram-16/audit.py
+    python -I -B histogram-16/switches.py
+    node histogram-16/switches.mjs
+    python -I -B histogram-16/obstruction.py
+    node histogram-16/replay.mjs
+
 ## Exact counts of independent choices
 
 [Supplement on independent choices](independent/). For a quick check of the counting proof use Python 3.12 with assertions. The second command runs both counting programs and the separate synthetic-source checks, using Node.js and Python.

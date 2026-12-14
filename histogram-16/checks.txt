@@ -1,0 +1,65 @@
+Local author checks on 13 December 2026. Python 3.12 and Node.js 24.
+These checks do not constitute peer review.
+
+python -I -B weights.py
+Non-anchor letters 2 total mass 62
+(1, 5) mass 6 units 60 75 90
+(2, 4) mass 15 units 42 66 90
+(3, 3) mass 20 units 36 63 90
+(1, 4) mass 57/7 units 33 44 55
+(2, 3) mass 160/7 units 15 27 39
+(1, 3) mass 97/7 units 12 19 25
+(2, 2) mass 240/7 units 5 10 15
+(1, 2) mass 31 units 8
+All extensions through twelve verified
+Non-anchor letters 3 total mass 540
+(1, 1, 4) mass 30 units 36 60 90
+(1, 2, 3) mass 60 units 17 57 90
+(2, 2, 2) mass 90 units 18 60 90
+(1, 1, 3) mass 72 units 7 15 25
+(1, 2, 2) mass 108 units 5 15 25
+(1, 1, 2) mass 180 units 1 3 6
+(1, 1, 1) mass 540 units 1
+All extensions through twelve verified
+
+python -I -B audit.py
+2 labels pass the explicit assignment test
+3 labels pass the explicit assignment test
+2 letters 15422 + 1 = 15423
+3 letters 15192963 + 65 = 15193028
+4 letters 2021161084 + 794 = 2021161878
+
+python -I -B switches.py
+Larger letters 1 isolated 6033 large blocks 48 single pairs 1
+Larger letters 2 isolated 3755249 large blocks 30528 single pairs 128
+Larger letters 3 isolated 343121149 large blocks 2290032 single pairs 2187
+6227 masks including the constant, 193 edges, 97 left endpoints
+Free mask counts by number of ones [1, 0, 8, 44, 159, 404, 757, 1090, 1221, 1079, 751, 401, 160, 45, 10, 0, 0]
+Larger letters 1 free words 6130 free count classes 6130
+Larger letters 2 free words 3846961 free count classes 55151
+Larger letters 3 free words 352283464 free count classes 287413
+DNA totals 356136556 348695
+A AAAAAAAAAAAACCGA 15 AAAAAAAAAAAACGGA 0
+C CCCCCCCCCCCCAGGC 12 CCCCCCCCCCCCGAGC 13
+G GGGGGGGGGGGGACCG 12 GGGGGGGGGGGGCACG 13
+
+node switches.mjs
+String audit of simultaneous changes 356136556 348695
+
+python -I -B obstruction.py
+base clauses used 724712 contradiction at deduction 15454
+The 89-unit budget is impossible under the stated conditions.
+
+node replay.mjs
+{
+  necklaces: 7710,
+  edges: 131070,
+  variables: 1430134,
+  original: 9475138,
+  steps: 15455
+}
+Contradiction verified with string-based clause generation
+
+python -I -B ../counterexample-16-1/run.py
+{"w": 16, "k": 1, "contexts": 17179869184, "necessary_rows": 156360, "contradiction_at": 5041, "necklace": 2021161084, "charged_at_least": 2021161090}
+{"interval": ["1010580545/8589934592", "1"]}
